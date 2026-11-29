@@ -1,4 +1,3 @@
-import type { ReactNode } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { AsyncView } from '@/common/components/StatusViews'
 import { RecentlyViewedPanel } from '@/features/accommodation/public'
@@ -8,31 +7,11 @@ import {
   stayText,
   useReservation,
 } from '@/features/reservation/public'
-import {
-  CalendarIcon,
-  CircleUserIcon,
-  HeadphonesIcon,
-  HeartIcon,
-  HistoryIcon,
-  LogOutIcon,
-  TicketIcon,
-  UserIcon,
-} from '@/features/mypage/components/MyPageIcons'
+import { CircleUserIcon } from '@/features/mypage/components/MyPageIcons'
+import { MyPageMenu } from '@/features/mypage/components/MyPageMenu'
 import { useMyPageSummary } from '@/features/mypage/hooks/useMyPageSummary'
 import type { MyPageSummary } from '@/features/mypage/types'
 import '@/features/mypage/mypage.css'
-
-/** 왼쪽 메뉴. to가 없는 항목은 아직 화면이 없어서 "준비 중"으로 보여 준다. */
-const MENU_ITEMS: { label: string; icon: ReactNode; to?: string }[] = [
-  { label: '예약 내역', icon: <CalendarIcon />, to: '/me/reservations' },
-  { label: '계정 관리', icon: <UserIcon /> },
-  { label: '찜한 숙소', icon: <HeartIcon /> },
-  { label: '내 쿠폰', icon: <TicketIcon /> },
-  // 헤더 "최근 본 숙소"와 같은 기록(localStorage)·같은 컴포넌트를 쓴다
-  { label: '최근 본 숙소', icon: <HistoryIcon />, to: '/me?tab=recent' },
-  { label: '고객센터', icon: <HeadphonesIcon /> },
-  { label: '로그아웃', icon: <LogOutIcon />, to: '/logout' },
-]
 
 const ROLE_LABELS: Record<MyPageSummary['role'], string> = {
   GUEST: '일반 회원',
@@ -55,37 +34,7 @@ export function MyPage() {
       </div>
 
       <div className="mypage-layout">
-        <nav className="mypage-menu" aria-label="마이페이지 메뉴">
-          <ul>
-            {MENU_ITEMS.map((item) => (
-              <li key={item.label}>
-                {item.to ? (
-                  <Link
-                    to={item.to}
-                    className="mypage-menu-item"
-                    aria-current={
-                      showRecent && item.to === '/me?tab=recent'
-                        ? 'page'
-                        : undefined
-                    }
-                  >
-                    {item.icon}
-                    {item.label}
-                  </Link>
-                ) : (
-                  <span
-                    className="mypage-menu-item is-disabled"
-                    aria-disabled="true"
-                  >
-                    {item.icon}
-                    {item.label}
-                    <small>준비 중</small>
-                  </span>
-                )}
-              </li>
-            ))}
-          </ul>
-        </nav>
+        <MyPageMenu active={showRecent ? 'recent' : undefined} />
 
         <section className="mypage-content">
           {showRecent ? (
@@ -124,15 +73,9 @@ function SummaryContent({ summary }: { summary: MyPageSummary }) {
             {summary.email} · {ROLE_LABELS[summary.role]}
           </small>
         </div>
-        {/* 계정 관리(Should 02) 화면이 생기면 연결한다 */}
-        <button
-          type="button"
-          className="btn btn-small"
-          disabled
-          title="준비 중"
-        >
+        <Link className="btn btn-small" to="/me/account">
           내 정보 수정
-        </button>
+        </Link>
       </div>
 
       <dl className="mypage-stats">
