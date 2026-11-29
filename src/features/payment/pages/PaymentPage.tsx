@@ -1,9 +1,11 @@
+import { useRef, useState } from 'react'
 import { useQuery } from '@tanstack/react-query'
 import { Link, useParams } from 'react-router-dom'
 import { useLoginSession } from '@/features/auth/public'
 import { paymentApi } from '@/features/payment/api/paymentApi'
 import { PreparePaymentButton } from '@/features/payment/components/PreparePaymentButton'
 import { usePreparePayment } from '@/features/payment/hooks/usePreparePayment'
+import { useTossPaymentWidgets } from '@/features/payment/hooks/useTossPaymentWidgets'
 import './payment-page.css'
 
 const formatAmount = (amount: number) => `${amount.toLocaleString('ko-KR')}원`
@@ -54,6 +56,57 @@ function PaymentCheckout({
   })
   const preparePayment = usePreparePayment()
   const reservation = reservationQuery.data
+  const canPrepare = reservation?.status === 'PENDING'
+  const {
+    widgetsRef,
+    ready,
+    error: widgetError,
+  } = useTossPaymentWidgets(canPrepare ? reservation.totalPrice : undefined)
+  const requestingRef = useRef(false)
+  const [requesting, setRequesting] = useState(false)
+  const [requestError, setRequestError] = useState('')
+  const prepared = preparePayment.data
+  const displayedAmount = prepared?.amount ?? reservation?.totalPrice
+
+  async function requestPayment() {
+    const widgets = widgetsRef.current
+    if (!widgets || requestingRef.current) return
+
+    requestingRef.current = true
+    setRequesting(true)
+    setRequestError('')
+    try {
+      const order = await preparePayment.mutateAsync(reservationId)
+      if (widgetsRef.current !== widgets) return
+
+      await widgets.setAmount({ currency: 'KRW', value: order.amount })
+      if (widgetsRef.current !== widgets) return
+      if (order.amount !== displayedAmount) {
+        setRequestError(
+          '결제 금액이 변경됐어요. 금액을 확인한 뒤 다시 눌러 주세요.',
+        )
+        return
+      }
+
+      const paymentPath = `/reservations/${reservationId}/payment`
+      await widgets.requestPayment({
+        orderId: order.orderId,
+        orderName: order.orderName,
+        successUrl: new URL(`${paymentPath}/success`, window.location.origin)
+          .href,
+        failUrl: new URL(`${paymentPath}/fail`, window.location.origin).href,
+      })
+    } catch {
+      if (widgetsRef.current === widgets) {
+        setRequestError(
+          '결제 요청을 진행하지 못했어요. 결제수단과 약관을 확인해 주세요.',
+        )
+      }
+    } finally {
+      requestingRef.current = false
+      setRequesting(false)
+    }
+  }
 
   if (reservationQuery.isPending) {
     return (
@@ -73,8 +126,6 @@ function PaymentCheckout({
     )
   }
 
-  const prepared = preparePayment.data
-  const canPrepare = reservation.status === 'PENDING'
   const deadline = reservation.holdExpiresAt
   const deadlineText = deadline ? deadline.replace('T', ' ').slice(0, 16) : null
 
@@ -96,11 +147,20 @@ function PaymentCheckout({
           <p>예약 정보와 최종 금액을 확인해 주세요.</p>
           {deadlineText && <p>결제 기한 {deadlineText}</p>}
           {canPrepare ? (
-            <PreparePaymentButton
-              amount={prepared?.amount ?? reservation.totalPrice}
-              pending={preparePayment.isPending}
-              onPrepare={() => preparePayment.mutate(reservationId)}
-            />
+            <>
+              <div id="toss-payment-methods" />
+              <div id="toss-payment-agreement" />
+              {widgetError && <p role="alert">{widgetError}</p>}
+              {!ready && !widgetError && (
+                <p role="status">결제수단을 불러오는 중…</p>
+              )}
+              <PreparePaymentButton
+                amount={prepared?.amount ?? reservation.totalPrice}
+                pending={requesting}
+                disabled={!ready}
+                onPrepare={() => void requestPayment()}
+              />
+            </>
           ) : (
             <p role="status">현재 상태에서는 결제를 진행할 수 없어요.</p>
           )}
@@ -108,6 +168,9 @@ function PaymentCheckout({
             <p role="alert">
               결제를 준비하지 못했어요. 예약 상태를 확인하고 다시 시도해 주세요.
             </p>
+          )}
+          {!preparePayment.isError && requestError && (
+            <p role="alert">{requestError}</p>
           )}
           {prepared && (
             <div role="status" className="payment-checkout__result">
