@@ -7,6 +7,7 @@ import {
 } from '@/features/accommodation/public'
 import { accommodationRoutes } from '@/features/accommodation/public'
 import { mainRoutes } from '@/features/mainPage/public'
+import { paymentRoutes } from '@/features/payment/public'
 import {
   authRoutes,
   restoreLogin,
@@ -33,7 +34,12 @@ const router = createBrowserRouter([
   {
     path: '/',
     Component: AppLayout,
-    children: [...mainRoutes, ...accommodationRoutes, ...authRoutes],
+    children: [
+      ...mainRoutes,
+      ...accommodationRoutes,
+      ...authRoutes,
+      ...paymentRoutes,
+    ],
   },
 ])
 

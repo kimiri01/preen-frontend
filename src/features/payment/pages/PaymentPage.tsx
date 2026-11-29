@@ -1,0 +1,165 @@
+import { useQuery } from '@tanstack/react-query'
+import { Link, useParams } from 'react-router-dom'
+import { useLoginSession } from '@/features/auth/public'
+import { paymentApi } from '@/features/payment/api/paymentApi'
+import { PreparePaymentButton } from '@/features/payment/components/PreparePaymentButton'
+import { usePreparePayment } from '@/features/payment/hooks/usePreparePayment'
+import './payment-page.css'
+
+const formatAmount = (amount: number) => `${amount.toLocaleString('ko-KR')}원`
+
+export function PaymentPage() {
+  const { id } = useParams()
+  const reservationId = Number(id)
+  const { member, restoring } = useLoginSession()
+
+  if (!/^[1-9]\d*$/.test(id ?? '') || !Number.isSafeInteger(reservationId)) {
+    return <p className="payment-checkout">예약 번호를 확인해 주세요.</p>
+  }
+  if (restoring) {
+    return (
+      <p className="payment-checkout" role="status">
+        로그인 정보를 확인하는 중…
+      </p>
+    )
+  }
+  if (!member) {
+    return (
+      <section className="payment-checkout">
+        <p>예약을 결제하려면 로그인해 주세요.</p>
+        <Link to="/login">로그인</Link>
+      </section>
+    )
+  }
+
+  return (
+    <PaymentCheckout
+      key={`${member.userId}:${reservationId}`}
+      reservationId={reservationId}
+      userId={member.userId}
+    />
+  )
+}
+
+function PaymentCheckout({
+  reservationId,
+  userId,
+}: {
+  reservationId: number
+  userId: number
+}) {
+  const reservationQuery = useQuery({
+    queryKey: ['payment', 'reservation', reservationId, userId],
+    queryFn: () => paymentApi.getReservation(reservationId),
+  })
+  const preparePayment = usePreparePayment()
+  const reservation = reservationQuery.data
+
+  if (reservationQuery.isPending) {
+    return (
+      <p className="payment-checkout" role="status">
+        예약 정보를 불러오는 중…
+      </p>
+    )
+  }
+  if (!reservation) {
+    return (
+      <section className="payment-checkout">
+        <p role="alert">예약 정보를 불러오지 못했어요.</p>
+        <button type="button" onClick={() => void reservationQuery.refetch()}>
+          다시 시도
+        </button>
+      </section>
+    )
+  }
+
+  const prepared = preparePayment.data
+  const canPrepare = reservation.status === 'PENDING'
+  const deadline = reservation.holdExpiresAt
+  const deadlineText = deadline ? deadline.replace('T', ' ').slice(0, 16) : null
+
+  return (
+    <section className="payment-checkout" aria-labelledby="payment-heading">
+      <header className="payment-checkout__header">
+        <p>
+          예약 정보 → <strong>결제</strong> → 예약 확정
+        </p>
+        <h1 id="payment-heading">결제하기</h1>
+      </header>
+
+      <div className="payment-checkout__grid">
+        <section
+          className="payment-checkout__panel"
+          aria-labelledby="payment-prepare-heading"
+        >
+          <h2 id="payment-prepare-heading">결제 준비</h2>
+          <p>예약 정보와 최종 금액을 확인해 주세요.</p>
+          {deadlineText && <p>결제 기한 {deadlineText}</p>}
+          {canPrepare ? (
+            <PreparePaymentButton
+              amount={prepared?.amount ?? reservation.totalPrice}
+              pending={preparePayment.isPending}
+              onPrepare={() => preparePayment.mutate(reservationId)}
+            />
+          ) : (
+            <p role="status">현재 상태에서는 결제를 진행할 수 없어요.</p>
+          )}
+          {preparePayment.isError && (
+            <p role="alert">
+              결제를 준비하지 못했어요. 예약 상태를 확인하고 다시 시도해 주세요.
+            </p>
+          )}
+          {prepared && (
+            <div role="status" className="payment-checkout__result">
+              <strong>결제 준비가 완료됐어요.</strong>
+              <dl>
+                <div>
+                  <dt>주문번호</dt>
+                  <dd>{prepared.orderId}</dd>
+                </div>
+                <div>
+                  <dt>주문명</dt>
+                  <dd>{prepared.orderName}</dd>
+                </div>
+                <div>
+                  <dt>결제 금액</dt>
+                  <dd>{formatAmount(prepared.amount)}</dd>
+                </div>
+              </dl>
+            </div>
+          )}
+        </section>
+
+        <aside
+          className="payment-checkout__panel payment-checkout__summary"
+          aria-label="예약 요약"
+        >
+          <h2>{reservation.accommodationName}</h2>
+          <p>{reservation.roomName}</p>
+          <dl>
+            <div>
+              <dt>체크인</dt>
+              <dd>{reservation.checkIn}</dd>
+            </div>
+            <div>
+              <dt>체크아웃</dt>
+              <dd>{reservation.checkOut}</dd>
+            </div>
+            <div>
+              <dt>인원</dt>
+              <dd>{reservation.guestCount}명</dd>
+            </div>
+            <div>
+              <dt>총 결제 금액</dt>
+              <dd>
+                <strong>
+                  {formatAmount(prepared?.amount ?? reservation.totalPrice)}
+                </strong>
+              </dd>
+            </div>
+          </dl>
+        </aside>
+      </div>
+    </section>
+  )
+}
