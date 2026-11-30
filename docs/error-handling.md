@@ -397,7 +397,7 @@ export const reservationErrorMessages: Record<string, string> = {
 | `ACCESS_DENIED` | 403 | E | ✅ | |
 | `SESSION_LOOKUP_UNAVAILABLE` | 503 | E | ✅ | 5xx라 표 필수 |
 | `UNAUTHORIZED` / `FORBIDDEN` | 401 / 403 | E | ✅ | `ResponseStatusException` (refresh 대상 아님) |
-| `NOT_FOUND` | 404 | C | ✅ | 숙소·객실 없음 |
+| `NOT_FOUND` | 404 | C | ✅ | `ResponseStatusException`용 (숙소는 이제 `ACCOMMODATION_NOT_FOUND`·`ROOM_NOT_FOUND`) |
 
 ### 인증 (`AUTH_ERROR`, `authErrorMessages`)
 
@@ -435,9 +435,20 @@ export const reservationErrorMessages: Record<string, string> = {
 
 모든 예약 코드가 문구 표에 있어요.
 
-### 숙소 (enum 없음)
+### 숙소 (`AccommodationErrorCode`, 문구 표 없음)
 
-`ResponseStatusException`만 써서 `code`가 `NOT_FOUND`·`FORBIDDEN`·`UNAUTHORIZED`·`INVALID_INPUT`(400)이에요. 모두 공통 문구 표나 서버 message로 처리돼서 도메인 문구 표가 없어요. "숙소 없음"과 "객실 없음"이 같은 `NOT_FOUND`라 코드로 구분할 수 없어요. 필요해지면 백엔드에 `AccommodationErrorCode`를 추가해요.
+| code | HTTP | 방식 | 쓰는 화면 |
+| --- | --- | --- | --- |
+| `ACCOMMODATION_NOT_FOUND` | 404 | C | 숙소 상세 (QueryPage `notFound`) |
+| `ROOM_NOT_FOUND` | 404 | C | 예약 생성·상세 (객실 정보 조회) |
+| `SEARCH_KEYWORD_TOO_LONG`, `INVALID_GUEST_COUNT`, `INCOMPLETE_DATE_RANGE`, `INVALID_DATE_RANGE` | 400 | B | 숙소 검색 |
+| `HOST_ONLY`, `HOST_BUSINESS_NOT_APPROVED` | 403 | B | 호스트 숙소 등록 (프론트 미구현) |
+| `REGION_NOT_FOUND`, `CATEGORY_NOT_FOUND`, `AMENITY_NOT_FOUND` | 400 | B | 호스트 숙소 등록 (프론트 미구현) |
+
+모든 숙소 코드는 서버 message가 사용자용 문구라 도메인 문구 표가 없어요.
+"숙소 없음"과 "객실 없음"을 이제 코드로 구분할 수 있어요.
+로그인 확인(`HostUserResolver`)만 아직 `ResponseStatusException`이라 `UNAUTHORIZED`(401)로 와요.
+`INVALID_DATE_RANGE`는 예약 코드에도 같은 이름이 있어요. 뜻은 같아요 (체크아웃이 체크인보다 뒤가 아님).
 
 ---
 

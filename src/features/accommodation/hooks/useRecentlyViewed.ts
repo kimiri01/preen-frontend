@@ -1,6 +1,7 @@
 import { useSyncExternalStore } from 'react'
 import { keepPreviousData, useQuery } from '@tanstack/react-query'
 import { fetchRecentAccommodations } from '@/features/accommodation/api/accommodationApi'
+import { accommodationKeys } from '@/features/accommodation/queryKeys'
 
 /** 최근 본 숙소 ID 목록을 브라우저(localStorage)에 보관하는 키 */
 const STORAGE_KEY = 'preen:recently-viewed'
@@ -57,7 +58,7 @@ export function useRecentlyViewedIds() {
 export function useRecentlyViewedAccommodations() {
   const ids = useRecentlyViewedIds()
   const query = useQuery({
-    queryKey: ['accommodations', 'recent', ids],
+    queryKey: accommodationKeys.recent(ids),
     queryFn: () => fetchRecentAccommodations(ids),
     enabled: ids.length > 0,
     placeholderData: keepPreviousData,
