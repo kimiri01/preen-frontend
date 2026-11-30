@@ -119,3 +119,25 @@ export interface AccommodationDetailResponse {
   amenities: string[]
 
 }
+
+
+export interface RoomAvailabilityResponse{
+  accommodationId: number
+  checkIn: string  //yyyy-mm-dd
+  checkOut: string
+  nights: number
+  rooms: RoomAvailability[]
+}
+
+export interface RoomAvailability{
+  roomId: number
+  roomName: string
+  capacity: number
+  maxCapacity: number
+  extraPersonFee: number
+  available: boolean
+  /**기간 중 최소 잔여. 예약 불가면 null */
+  remainingRooms: number | null
+  /** 기준 인원 기간 총액. 예약 불가면 null */
+  totalPrice: number | null
+}

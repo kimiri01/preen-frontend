@@ -1,4 +1,5 @@
 export { AccommodationSection } from '@/features/accommodation/components/AccommodationSection'
+
 export { CategoryBar } from '@/features/accommodation/components/CategoryBar'
 export { CategoryMenuPanel } from '@/features/accommodation/components/CategoryMenuPanel'
 export { SearchBar } from '@/features/accommodation/components/SearchBar'
@@ -13,7 +14,7 @@ export type {
   RefundRule,
 } from '@/features/accommodation/types'
 
-
+export {useRoomAvailability} from '@/features/accommodation/hooks/useRoomAvailability'
 
 export { accommodationDetailPath } from '@/features/accommodation/hooks/useSearchConditions'
 export { useAccommodationDetail } from '@/features/accommodation/hooks/useAccommodationDetail'

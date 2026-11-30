@@ -118,6 +118,91 @@
   font-weight: 700;
 }
 
+
+
+/* 숙박 일정·인원 선택 */
+.stay-search {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.stay-search-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.stay-search-head h2 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 400;
+}
+.stay-search-fields {
+  display: flex;
+  align-items: flex-end;
+  gap: 16px;
+}
+.stay-search-fields label {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  gap: 8px;
+}
+.stay-search-fields small {
+  font-size: 13px;
+}
+.stay-search-fields input,
+.stay-search-fields select {
+  padding: 14px 16px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font: inherit;
+  font-size: 15px;
+  color: var(--text);
+  background: var(--paper);
+}
+.stay-search-submit {
+  flex-shrink: 0;
+  padding: 14px 22px;
+  border-radius: 7px;
+  font-size: 15px;
+  color: #fff;
+  background: var(--text);
+}
+.stay-search-submit:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* 객실 선택 */
+.stay-detail-rooms {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.stay-detail-room {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 20px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+.stay-detail-room > div:first-child {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.stay-detail-room-price {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* 모바일: @media는 항상 파일 맨 아래에 둔다 (위 규칙을 덮어써야 하므로) */
 @media (max-width: 768px) {
   .stay-detail {
     padding: 24px 20px 64px;
@@ -125,4 +210,16 @@
   .stay-detail-main-photo {
     aspect-ratio: 4 / 3;
   }
+  .stay-search-fields {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .stay-detail-room {
+    flex-direction: column;
+    align-items: flex-start;
+  }
 }
+
+
+
+

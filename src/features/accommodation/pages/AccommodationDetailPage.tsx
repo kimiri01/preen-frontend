@@ -13,6 +13,10 @@ import {
 } from '@/features/accommodation/utils/imageFallback'
 import '@/features/accommodation/accommodation.css'
 import '@/features/accommodation/accommodationDetail.css'
+import { RoomAvailabilitySection } from '@/features/accommodation/components/RoomAvailabilitySection'
+import { useSearchConditions } from '@/features/accommodation/hooks/useSearchConditions'
+import { RoomSearchForm } from '@/features/accommodation/components/RoomSearchForm'
+
 
 /** 썸네일로 보여 줄 최대 사진 수 */
 const MAX_THUMBNAILS = 5
@@ -40,6 +44,7 @@ export function AccommodationDetailPage() {
   const query = useAccommodationDetail(id)
   const navigate = useNavigate()
   const [selectedImage, setSelectedImage] = useState(0)
+  const { conditions } = useSearchConditions()
 
   // 다른 숙소로 이동하면 첫 번째 사진부터 보여 줍니다.
   useEffect(() => setSelectedImage(0), [id])
@@ -105,6 +110,10 @@ export function AccommodationDetailPage() {
         return (
           <main className="page stay-detail">
             {backButton}
+
+            <RoomSearchForm
+              key={`${conditions.checkIn}-${conditions.checkOut}-${conditions.guestCount}`}
+           />
 
             <section
               className="stay-detail-gallery"
@@ -191,6 +200,12 @@ export function AccommodationDetailPage() {
                 </ul>
               )}
             </section>
+            
+            <RoomAvailabilitySection accommodationId={stay.id}
+            checkIn={conditions.checkIn}
+            checkOut={conditions.checkOut}
+            guestCount={conditions.guestCount}/>
+
           </main>
         )
       }}
