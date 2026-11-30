@@ -1,7 +1,6 @@
 export { AccommodationSection } from '@/features/accommodation/components/AccommodationSection'
 
-
-export { estimateExtraPersonFee} from '@/features/accommodation/utils/estimateExtraPersonFee'
+export { estimateExtraPersonFee } from '@/features/accommodation/utils/estimateExtraPersonFee'
 export { CategoryBar } from '@/features/accommodation/components/CategoryBar'
 export { CategoryMenuPanel } from '@/features/accommodation/components/CategoryMenuPanel'
 export { SearchBar } from '@/features/accommodation/components/SearchBar'
@@ -17,8 +16,10 @@ export type {
   RefundPolicy,
 } from '@/features/accommodation/types'
 
-export {RefundPolicyTable} from '@/features/accommodation/components/RefundPolicyTable'
-export {useRoomAvailability} from '@/features/accommodation/hooks/useRoomAvailability'
+export { RefundPolicyTable } from '@/features/accommodation/components/RefundPolicyTable'
+export { useRoomAvailability } from '@/features/accommodation/hooks/useRoomAvailability'
 
 export { accommodationDetailPath } from '@/features/accommodation/hooks/useSearchConditions'
 export { useAccommodationDetail } from '@/features/accommodation/hooks/useAccommodationDetail'
+
+export { accommodationKeys } from '@/features/accommodation/queryKeys'
