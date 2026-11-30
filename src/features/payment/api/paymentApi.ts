@@ -1,5 +1,4 @@
-import { http } from '@/common/api/http'
-import type { ApiResponse } from '@/common/types/api'
+import { http } from '@/common/http'
 
 export interface ConfirmPaymentRequest {
   orderId: string
@@ -21,7 +20,7 @@ interface PreparePaymentResponse {
   orderName: string
 }
 
-interface PaymentReservationSummary {
+export interface PaymentReservationSummary {
   accommodationName: string
   roomName: string
   checkIn: string
@@ -33,34 +32,26 @@ interface PaymentReservationSummary {
 }
 
 export const paymentApi = {
-  async getReservation(
-    reservationId: number,
-  ): Promise<PaymentReservationSummary> {
-    const response = await http.get<ApiResponse<PaymentReservationSummary>>(
+  getReservation(reservationId: number) {
+    return http.get<PaymentReservationSummary>(
       `/api/reservations/${reservationId}`,
       { auth: true },
     )
-
-    return response.data
   },
 
-  async prepare(reservationId: number): Promise<PreparePaymentResponse> {
-    const response = await http.post<ApiResponse<PreparePaymentResponse>>(
+  prepare(reservationId: number) {
+    return http.post<PreparePaymentResponse>(
       '/api/payments/prepare',
       { reservationId },
       { auth: true },
     )
-
-    return response.data
   },
 
-  async confirm(request: ConfirmPaymentRequest): Promise<PaymentResult> {
-    const response = await http.post<ApiResponse<PaymentResult>>(
+  confirm(request: ConfirmPaymentRequest) {
+    return http.post<PaymentResult>(
       '/api/payments/confirm',
       request,
       { auth: true },
     )
-
-    return response.data
   },
 }

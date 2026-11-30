@@ -1,8 +1,12 @@
 import { useRef, useState } from 'react'
 import { useQuery } from '@tanstack/react-query'
 import { Link, useParams } from 'react-router-dom'
+import { QueryPage } from '@/common/components/QueryPage'
+import { NotFoundView } from '@/common/components/Screens'
+import { EmptyState } from '@/common/components/StatusViews'
+import { getErrorMessage } from '@/common/http'
 import { useLoginSession } from '@/features/auth/public'
-import { paymentApi } from '@/features/payment/api/paymentApi'
+import { paymentApi, type PaymentReservationSummary } from '@/features/payment/api/paymentApi'
 import { PreparePaymentButton } from '@/features/payment/components/PreparePaymentButton'
 import { usePreparePayment } from '@/features/payment/hooks/usePreparePayment'
 import { useTossPaymentWidgets } from '@/features/payment/hooks/useTossPaymentWidgets'
@@ -16,7 +20,7 @@ export function PaymentPage() {
   const { member, restoring } = useLoginSession()
 
   if (!/^[1-9]\d*$/.test(id ?? '') || !Number.isSafeInteger(reservationId)) {
-    return <p className="payment-checkout">예약 번호를 확인해 주세요.</p>
+    return <NotFoundView />
   }
   if (restoring) {
     return (
@@ -54,9 +58,33 @@ function PaymentCheckout({
     queryKey: ['payment', 'reservation', reservationId, userId],
     queryFn: () => paymentApi.getReservation(reservationId),
   })
+  return (
+    <QueryPage
+      query={reservationQuery}
+      loadingLabel="예약 정보를 불러오는 중…"
+      notFound={
+        <EmptyState
+          title="예약 정보를 찾을 수 없어요."
+          action={<Link to="/me/reservations">내 예약 목록</Link>}
+        />
+      }
+    >
+      {(reservation) => (
+        <PaymentForm reservationId={reservationId} reservation={reservation} />
+      )}
+    </QueryPage>
+  )
+}
+
+function PaymentForm({
+  reservationId,
+  reservation,
+}: {
+  reservationId: number
+  reservation: PaymentReservationSummary
+}) {
   const preparePayment = usePreparePayment()
-  const reservation = reservationQuery.data
-  const canPrepare = reservation?.status === 'PENDING'
+  const canPrepare = reservation.status === 'PENDING'
   const {
     widgetsRef,
     ready,
@@ -66,7 +94,7 @@ function PaymentCheckout({
   const [requesting, setRequesting] = useState(false)
   const [requestError, setRequestError] = useState('')
   const prepared = preparePayment.data
-  const displayedAmount = prepared?.amount ?? reservation?.totalPrice
+  const displayedAmount = prepared?.amount ?? reservation.totalPrice
 
   async function requestPayment() {
     const widgets = widgetsRef.current
@@ -108,24 +136,6 @@ function PaymentCheckout({
     }
   }
 
-  if (reservationQuery.isPending) {
-    return (
-      <p className="payment-checkout" role="status">
-        예약 정보를 불러오는 중…
-      </p>
-    )
-  }
-  if (!reservation) {
-    return (
-      <section className="payment-checkout">
-        <p role="alert">예약 정보를 불러오지 못했어요.</p>
-        <button type="button" onClick={() => void reservationQuery.refetch()}>
-          다시 시도
-        </button>
-      </section>
-    )
-  }
-
   const deadline = reservation.holdExpiresAt
   const deadlineText = deadline ? deadline.replace('T', ' ').slice(0, 16) : null
 
@@ -165,9 +175,7 @@ function PaymentCheckout({
             <p role="status">현재 상태에서는 결제를 진행할 수 없어요.</p>
           )}
           {preparePayment.isError && (
-            <p role="alert">
-              결제를 준비하지 못했어요. 예약 상태를 확인하고 다시 시도해 주세요.
-            </p>
+            <p role="alert">{getErrorMessage(preparePayment.error)}</p>
           )}
           {!preparePayment.isError && requestError && (
             <p role="alert">{requestError}</p>

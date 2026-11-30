@@ -1,5 +1,6 @@
 import { useEffect, useRef, type ReactNode } from 'react'
-import { Link, useParams, useSearchParams } from 'react-router-dom'
+import { Link, Navigate, useParams, useSearchParams } from 'react-router-dom'
+import { getErrorMessage } from '@/common/http'
 import { useLoginSession } from '@/features/auth/public'
 import type { ConfirmPaymentRequest } from '@/features/payment/api/paymentApi'
 import { useConfirmPayment } from '@/features/payment/hooks/useConfirmPayment'
@@ -68,7 +69,7 @@ function PaymentConfirmation({
   paymentKey,
   amount,
 }: ConfirmPaymentRequest & { reservationId: number }) {
-  const { mutate, data, isError, isSuccess } = useConfirmPayment()
+  const { mutate, data, error, isError, isSuccess } = useConfirmPayment()
   const requested = useRef(false)
 
   useEffect(() => {
@@ -86,12 +87,7 @@ function PaymentConfirmation({
 
   if (confirmed) {
     return (
-      <PaymentStatusLayout confirmed>
-        <div role="status">
-          <h2>예약이 확정되었습니다.</h2>
-          <p>결제 금액 {data.amount.toLocaleString('ko-KR')}원</p>
-        </div>
-      </PaymentStatusLayout>
+      <Navigate to={`/reservations/${data.reservationId}/complete`} replace />
     )
   }
 
@@ -100,7 +96,11 @@ function PaymentConfirmation({
       <PaymentStatusLayout>
         <div role="alert">
           <h2>예약 확정 결과를 확인하지 못했어요.</h2>
-          <p>결제를 다시 시도하기 전에 예약 상태를 확인해 주세요.</p>
+          <p>
+            {isError
+              ? getErrorMessage(error)
+              : '결제를 다시 시도하기 전에 예약 상태를 확인해 주세요.'}
+          </p>
         </div>
       </PaymentStatusLayout>
     )
@@ -117,33 +117,17 @@ function PaymentConfirmation({
   )
 }
 
-function PaymentStatusLayout({
-  children,
-  confirmed = false,
-}: {
-  children: ReactNode
-  confirmed?: boolean
-}) {
+function PaymentStatusLayout({ children }: { children: ReactNode }) {
   return (
     <section
       className="payment-checkout"
       aria-labelledby="payment-status-heading"
     >
       <header className="payment-checkout__header">
-        <h1 id="payment-status-heading">
-          {confirmed ? '예약 완료' : '결제 확인'}
-        </h1>
+        <h1 id="payment-status-heading">결제 확인</h1>
         <p>
-          01 예약 정보 →{' '}
-          {confirmed ? (
-            <>
-              02 결제 → <strong aria-current="step">03 예약 확정</strong>
-            </>
-          ) : (
-            <>
-              <strong aria-current="step">02 결제</strong> → 03 예약 확정
-            </>
-          )}
+          01 예약 정보 → <strong aria-current="step">02 결제</strong> → 03 예약
+          확정
         </p>
       </header>
 
