@@ -6,12 +6,12 @@ import {
   useQueryClient,
 } from '@tanstack/react-query'
 import { parseKstDateTime } from '@/common/utils/date'
-import { inventoryKeys } from '@/features/reservation/tempUtils'
 import { reservationApi } from '@/features/reservation/api/reservationApi'
 import type {
   Reservation,
   ReservationStatus,
 } from '@/features/reservation/types'
+import { roomAvailabilityKeys } from '@/features/accommodation/hooks/useRoomAvailability'
 
 
 
@@ -58,8 +58,8 @@ export function useInvalidateReservations() {
         void queryClient.invalidateQueries({
             queryKey:
                 accommodationId!==undefined
-                    ? inventoryKeys.availabilityOf(accommodationId)
-                    :inventoryKeys.all,
+                    ? roomAvailabilityKeys.byAccommodation(accommodationId)
+                    :roomAvailabilityKeys.all,
             })
     }
 }

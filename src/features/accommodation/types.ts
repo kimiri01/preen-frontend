@@ -93,6 +93,14 @@ export interface FavoriteBinding {
   toggle: (accommodationId: number) => void
 }
 
+export interface RefundPolicy {
+  id: number
+  version: string
+  policyText: string | null
+  /**일수 내림차순 */
+  rules: RefundRule[]
+}
+
 
 export interface RefundRule {
   /** 체크인 N일 전까지 */
@@ -117,6 +125,11 @@ export interface AccommodationDetailResponse {
   imageUrls: string[]
   /** 시설/서비스 이름 목록 (예: 와이파이). 없으면 빈 배열 */
   amenities: string[]
+    /** HH:mm:ss */
+  checkInTime: string
+  checkOutTime: string
+  /** 없으면 null */
+  refundPolicy: RefundPolicy | null
 
 }
 
