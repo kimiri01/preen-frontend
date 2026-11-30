@@ -5,6 +5,7 @@ import { ReservationDetailPage } from '@/features/reservation/pages/ReservationD
 import { ReservationNewPage } from '@/features/reservation/pages/ReservationNewPage'
 import { ReservationSuccessPage } from '@/features/reservation/pages/ReservationSuccessPage'
 import { RequireLogin } from '@/features/auth/public'
+import { paymentRoutes } from '@/features/payment/routes'
 
 export const reservationRoutes: RouteObject[] = [
   // {
@@ -23,7 +24,9 @@ export const reservationRoutes: RouteObject[] = [
   // 예약 정책(방향 B): 로그인만 확인하고 호스트·게스트 모두 예약 화면에 들어갈 수 있다.
   // 호스트가 본인 숙소를 예약하는 것만 예약 생성 시점에 서버가 막는다(SELF_RESERVATION_NOT_ALLOWED).
   Component: RequireLogin,
-    children:[ {
+        children:[
+      ...paymentRoutes,
+      {
         path: 'reservations/new',
         Component: ReservationNewPage,
       },
