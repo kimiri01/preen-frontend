@@ -4,6 +4,7 @@ import {
   fetchAccommodations,
   MAX_PAGE_SIZE,
 } from '@/features/accommodation/api/accommodationApi'
+import { accommodationKeys } from '@/features/accommodation/queryKeys'
 import { useCategories } from '@/features/accommodation/hooks/useCategories'
 import { useRegions } from '@/features/accommodation/hooks/useRegions'
 import type {
@@ -55,7 +56,7 @@ export function useAccommodations(
 
   const size = filter.type === 'category' ? CARDS_PER_CATEGORY : MAX_PAGE_SIZE
   const accommodationsQuery = useQuery({
-    queryKey: ['accommodations', { categoryId, regionId, size }],
+    queryKey: accommodationKeys.filtered({ categoryId, regionId, size }),
     queryFn: () => fetchAccommodations({ categoryId, regionId, size }),
     enabled: filter.type !== 'all' && lookup === 'success' && !isCodeMissing,
     placeholderData: keepPreviousData,

@@ -1,5 +1,6 @@
 import { useQuery } from '@tanstack/react-query'
 import { fetchAccommodationDetail } from '@/features/accommodation/api/accommodationDetailApi'
+import { accommodationKeys } from '@/features/accommodation/queryKeys'
 
 /** 주소창의 숙소 ID(문자)를 숫자로 바꿉니다. 1 이상의 정수가 아니면 null입니다. */
 export function parseAccommodationId(value: string | undefined): number | null {
@@ -14,7 +15,7 @@ export function parseAccommodationId(value: string | undefined): number | null {
  */
 export function useAccommodationDetail(id: number | null) {
   return useQuery({
-    queryKey: ['accommodation-detail', id],
+    queryKey: accommodationKeys.detail(id),
     queryFn: ({ signal }) => fetchAccommodationDetail(id as number, signal),
     enabled: id !== null,
   })
