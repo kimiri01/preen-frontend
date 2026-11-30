@@ -7,6 +7,7 @@ import {
 } from '@tanstack/react-query'
 import { parseKstDateTime } from '@/common/utils/date'
 import { reservationApi } from '@/features/reservation/api/reservationApi'
+import { reservationKeys } from '@/features/reservation/queryKeys'
 import type {
   Reservation,
   ReservationStatus,
@@ -15,13 +16,8 @@ import { roomAvailabilityKeys } from '@/features/accommodation/hooks/useRoomAvai
 
 
 
-export const reservationKeys = {
-  all: ['reservation'] as const,
-  mine: (page: number, status?: ReservationStatus) =>
-    [...reservationKeys.all, 'mine', status ?? 'ALL', page] as const,
-  host: (page: number) => [...reservationKeys.all, 'host', page] as const,
-  detail: (id: number) => [...reservationKeys.all, 'detail', id] as const,
-}
+/** 키 정의는 queryKeys.ts로 옮겼습니다. 예전 import 경로도 계속 쓸 수 있게 다시 내보냅니다. */
+export { reservationKeys }
 
 
 /** status를 넘기면 그 상태의 예약만 (서버에서 필터 후 페이지 나눔) */

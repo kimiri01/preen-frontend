@@ -3,6 +3,7 @@ import {
   CARDS_PER_CATEGORY,
   fetchAccommodationsByCategory,
 } from '@/features/accommodation/api/accommodationApi'
+import { accommodationKeys } from '@/features/accommodation/queryKeys'
 import type { Accommodation } from '@/features/accommodation/types'
 
 export interface CategoryGroup {
@@ -27,7 +28,7 @@ export function useAccommodationsByCategory(
   enabled: boolean,
 ): UseAccommodationsByCategoryResult {
   const query = useQuery({
-    queryKey: ['accommodations', 'by-category', { size: CARDS_PER_CATEGORY }],
+    queryKey: accommodationKeys.byCategory(CARDS_PER_CATEGORY),
     queryFn: () => fetchAccommodationsByCategory(CARDS_PER_CATEGORY),
     enabled,
   })
