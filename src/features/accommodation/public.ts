@@ -1,7 +1,7 @@
 export { AccommodationSection } from '@/features/accommodation/components/AccommodationSection'
 
 
-export { estimateExtraPersonFee} from '@/features/accommodation/components/estimateExtraPersonFee'
+export { estimateExtraPersonFee} from '@/features/accommodation/utils/estimateExtraPersonFee'
 export { CategoryBar } from '@/features/accommodation/components/CategoryBar'
 export { CategoryMenuPanel } from '@/features/accommodation/components/CategoryMenuPanel'
 export { SearchBar } from '@/features/accommodation/components/SearchBar'

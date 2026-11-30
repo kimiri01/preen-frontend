@@ -153,4 +153,8 @@ export interface RoomAvailability{
   remainingRooms: number | null
   /** 기준 인원 기간 총액. 예약 불가면 null */
   totalPrice: number | null
+    /** 객실 기본 1박 요금 */
+  nightlyPrice: number
+  /** 대표 사진. 없으면 null */
+  imageUrl: string | null
 }
