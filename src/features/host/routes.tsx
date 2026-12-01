@@ -1,7 +1,7 @@
 import type { RouteObject } from 'react-router-dom'
 import { Navigate } from 'react-router-dom'
 import { HostLayout } from '@/features/host/components/HostLayout'
-import { RouteError } from '@/features/reservation/public'
+import { RouteError } from '@/common/components/Screens'
 import { HostDashboardPage } from './pages/HostDashBoardPage'
 import { HostAccommodationsPage } from './pages/HostAccommodationsPage'
 import { HostRoomsPage } from './pages/HostRoomsPage'
