@@ -23,3 +23,7 @@ export { accommodationDetailPath } from '@/features/accommodation/hooks/useSearc
 export { useAccommodationDetail } from '@/features/accommodation/hooks/useAccommodationDetail'
 
 export { accommodationKeys } from '@/features/accommodation/queryKeys'
+export {
+  getImageSrc,
+  handleImageError,
+} from '@/features/accommodation/utils/imageFallback'

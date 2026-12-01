@@ -5,6 +5,7 @@ import type {
   CreateReservationRequest,
   Reservation,
   ReservationStatus,
+  ReservationSummaryResponse,
 } from '@/features/reservation/types'
 
 export const RESERVATION_PAGE_SIZE = 10
@@ -28,8 +29,6 @@ export const RESERVATION_PAGE_SIZE = 10
 
 // }
 
-
-
 /** common/http의 http는 ApiResponse에서 data만 꺼내 돌려준다. 실패는 ApiError로 던진다. */
 export const reservationApi = {
   create: (body: CreateReservationRequest) =>
@@ -45,7 +44,7 @@ export const reservationApi = {
       size: String(RESERVATION_PAGE_SIZE),
     })
     if (status) params.set('status', status)
-    return http.get<PageResponse<Reservation>>(
+    return http.get<PageResponse<ReservationSummaryResponse>>(
       `/api/reservations/me?${params}`,
       { auth: true },
     )

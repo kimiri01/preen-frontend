@@ -102,7 +102,7 @@ export function useHoldRemaining(
 }
 
 export function isHoldExpired(
-  reservation: Reservation,
+  reservation: Pick<Reservation, 'status' | 'holdExpiresAt'>,
   now: number = Date.now(),
 ): boolean {
   return (
