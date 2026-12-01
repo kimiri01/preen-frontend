@@ -1,8 +1,9 @@
 import { useRef, useState, type FormEvent } from 'react'
 import { useMutation } from '@tanstack/react-query'
-import { HttpError } from '@/common/api/http'
+import { getErrorMessage } from '@/common/http'
 import { SIGNUP_TERMS_VERSION } from '@/features/auth/data/signupTerms'
 import { signup } from '@/features/auth/api/signup'
+import { authErrorMessages } from '@/features/auth/errorMessages'
 
 export function useSignupDetails(
   email: string,
@@ -43,9 +44,12 @@ export function useSignupDetails(
     agreements[0] &&
     agreements[1]
 
+  // 가입 폼을 검사하고, 가입용 토큰과 입력 정보를 서버에 보냄.
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
+
     if (!valid || busy.current || !event.currentTarget.checkValidity()) return
+
     busy.current = true
     setError('')
     try {
@@ -61,23 +65,12 @@ export function useSignupDetails(
         marketingAgreed: agreements[2],
         termsVersion: SIGNUP_TERMS_VERSION,
       })
+
       setPassword('')
       setConfirmation('')
       onComplete()
     } catch (cause) {
-      if (
-        cause instanceof HttpError &&
-        typeof cause.data === 'object' &&
-        cause.data !== null &&
-        'message' in cause.data &&
-        typeof cause.data.message === 'string'
-      ) {
-        setError(cause.data.message)
-      } else {
-        setError(
-          '회원가입 요청을 완료하지 못했습니다. 서버 연결을 확인한 후 다시 시도해 주세요.',
-        )
-      }
+      setError(getErrorMessage(cause, authErrorMessages))
     } finally {
       busy.current = false
     }
@@ -105,7 +98,7 @@ export function useSignupDetails(
     agreements,
     toggleAgreement,
     toggleAll,
-    maxBirthDate: latestBirthDate,
+    birthValid,
     submit,
     error,
     pending: mutation.isPending,

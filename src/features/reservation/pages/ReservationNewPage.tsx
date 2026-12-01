@@ -1,48 +1,43 @@
 import { useState, type FormEvent } from 'react'
-import { Link, useNavigate, useSearchParams } from 'react-router-dom'
+import { Link, useNavigate, useSearchParams} from 'react-router-dom'
 //import { useSession } from '@/common/auth/session'
 import { FormField } from '@/features/reservation/components/FormField'
-import { NotFoundView } from '@/features/reservation/components/Screens'
+import { NotFoundView } from '@/common/components/Screens'
 import { ErrorState, LoadingBlock } from '@/common/components/StatusViews'
 import { addDays, isIsoDate, todayKst } from '@/common/utils/date'
-import {
-  errorCodeOf,
-  fieldErrorsOf,
-  getErrorMessage,
-} from '@/common/utils/error'
+import { fieldErrorsOf, getErrorMessage, isErrorCode } from '@/common/http'
 import { formatFullDate, formatTime } from '@/common/utils/format'
 import {
   //RefundPolicyTable,
-  //accommodationDetailPath,
-//  accommodationListPath,
+  accommodationDetailPath,
+  accommodationListPath,
   //useAccommodationDetail,
 } from '@/features/accommodation/public'
 //import {
 //  estimateExtraPersonFee,
 //  useAvailability,
 //} from '@/features/inventory/public'
-import { reservationApi } from '@/features/reservation/api/reservationApi'
 import {
   CheckoutLayout,
   StaySummaryCard,
 } from '@/features/reservation/components/Checkout'
 import {
-  INVENTORY_SOLD_OUT,
-  RESERVATION_ROOM_NOT_AVAILABLE,
+  RESERVATION_ERROR,
   reservationErrorMessages,
 } from '@/features/reservation/errorMessages'
-import { useInvalidateReservations } from '@/features/reservation/hooks/useReservations'
+import { useCreateReservation } from '@/features/reservation/hooks/useReservations'
 
 
 import {
   MockRefundPolicyTable as RefundPolicyTable,
-  mockAccommodationDetailPath as accommodationDetailPath,
-  mockAccommodationListPath as accommodationListPath,
   mockEstimateExtraPersonFee as estimateExtraPersonFee,
   useMockAccommodationDetail as useAccommodationDetail,
   useMockAvailability as useAvailability,
-  useMockSession as useSession,
+
 } from '@/features/reservation/mockDeps'
+
+import { useLoginSession } from '@/features/auth/public'
+
 
 
 
@@ -56,8 +51,15 @@ function positiveInt(value: string | null) {
 export function ReservationNewPage() {
   const [params] = useSearchParams()
   const navigate = useNavigate()
-  const session = useSession()
-  const invalidate = useInvalidateReservations()
+
+
+  const {member } = useLoginSession()
+
+  const [guestName, setGuestName ]= useState(member?.name ?? '')
+  const [ guestPhone, setGuestPhone ] = useState('')
+
+
+
   const accommodationId = positiveInt(params.get('accommodationId'))
   const roomId = positiveInt(params.get('roomId'))
   const guestCount = positiveInt(params.get('guestCount'))
@@ -78,14 +80,14 @@ export function ReservationNewPage() {
     checkIn,
     checkOut,
   )
-  const [guestName, setGuestName] = useState(session.user?.name ?? '')
-  const [guestPhone, setGuestPhone] = useState(session.user?.phone ?? '')
   const [errors, setErrors] = useState<Record<string, string>>({})
   const [formError, setFormError] = useState('')
   const [soldOut, setSoldOut] = useState(false)
   const [agreed, setAgreed] = useState(false)
-  const [submitting, setSubmitting] = useState(false)
+  const createReservation = useCreateReservation(accommodationId)
+  const submitting = createReservation.isPending
 
+  
   if (!valid) {
     return (
       <NotFoundView
@@ -132,7 +134,7 @@ export function ReservationNewPage() {
         <small>
           {room && guestCount > room.maxCapacity
             ? `이 객실의 최대 인원은 ${room.maxCapacity}명입니다.`
-            : reservationErrorMessages[INVENTORY_SOLD_OUT]}
+            : reservationErrorMessages[RESERVATION_ERROR.SOLD_OUT]}
         </small>
         <div className="actions">
           <Link className="btn btn-primary" to={backPath}>
@@ -158,7 +160,7 @@ export function ReservationNewPage() {
   const freeCancelUntil =
     freeCancelDays !== undefined ? addDays(checkIn, -freeCancelDays) : undefined
 
-  const handleSubmit = async (event: FormEvent) => {
+  const handleSubmit = (event: FormEvent) => {
     event.preventDefault()
     const next: Record<string, string> = {}
     const name = guestName.trim()
@@ -171,33 +173,36 @@ export function ReservationNewPage() {
     setFormError('')
     if (Object.keys(next).length > 0) return
 
-    setSubmitting(true)
-    try {
-      const reservation = await reservationApi.create({
+    createReservation.mutate(
+      {
         roomId,
         checkIn,
         checkOut,
         guestCount,
         ...(name ? { guestName: name } : {}),
         ...(phone ? { guestPhone: phone } : {}),
-      })
-      invalidate(accommodationId)
-      navigate(`/reservations/${reservation.id}/payment`, { replace: true })
-    } catch (error) {
-      invalidate(accommodationId)
-      const code = errorCodeOf(error)
-      if (
-        code === INVENTORY_SOLD_OUT ||
-        code === RESERVATION_ROOM_NOT_AVAILABLE
-      ) {
-        setSoldOut(true)
-        return
-      }
-      setErrors(fieldErrorsOf(error))
-      setFormError(getErrorMessage(error, reservationErrorMessages))
-    } finally {
-      setSubmitting(false)
-    }
+      },
+      {
+        onSuccess: (reservation) => {
+          navigate(`/reservations/${reservation.id}/payment`, { replace: true })
+        },
+        onError: (error) => {
+          // 전용 UI(D): 매진이면 입력값을 유지한 채 매진 안내로 바꾼다.
+          if (
+            isErrorCode(
+              error,
+              RESERVATION_ERROR.SOLD_OUT,
+              RESERVATION_ERROR.ROOM_NOT_AVAILABLE,
+            )
+          ) {
+            setSoldOut(true)
+            return
+          }
+          setErrors(fieldErrorsOf(error))
+          setFormError(getErrorMessage(error, reservationErrorMessages))
+        },
+      },
+    )
   }
 
   return (

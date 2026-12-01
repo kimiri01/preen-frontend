@@ -13,3 +13,8 @@ export type {
   RefundRule,
   
 } from '@/features/accommodation/types'
+
+
+
+export { accommodationDetailPath } from '@/features/accommodation/hooks/useSearchConditions'
+export { useAccommodationDetail } from '@/features/accommodation/hooks/useAccommodationDetail'

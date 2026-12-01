@@ -1,3 +1,4 @@
+import { useRegionLabel } from '@/features/accommodation/hooks/useRegionLabel'
 import type { Accommodation } from '@/features/accommodation/types'
 import {
   getImageSrc,
@@ -12,17 +13,15 @@ interface AccommodationCardProps {
   onView: (id: number) => void
 }
 
-/**
- * 숙소 카드 한 장 (기능명세서 STAY-001 "숙소 카드 표시")
- * 대표 사진 · 숙소명 · 지역/주소 · 최저 1박 요금을 보여 줍니다.
- * 사진이 없거나 깨지면 "이미지 업로드" 안내 이미지가 나옵니다.
- */
+/** 숙소 카드 한 장 (대표 사진·숙소명·지역·최저 1박 요금) */
 export function AccommodationCard({
   accommodation,
   isFavorite,
   onToggleFavorite,
   onView,
 }: AccommodationCardProps) {
+  // [kny] 카테고리 바와 같은 지역 이름(예: 제주도)으로 표시
+  const toRegionLabel = useRegionLabel()
   return (
     <article className="stay">
       <div className="photo">
@@ -62,7 +61,7 @@ export function AccommodationCard({
       </h3>
       <small>
         {accommodation.regionName
-          ? `${accommodation.regionName} · ${accommodation.location}`
+          ? `${toRegionLabel(accommodation.regionId, accommodation.regionName)} · ${accommodation.location}`
           : accommodation.location}
       </small>
       <p className="stay-price">
@@ -74,7 +73,6 @@ export function AccommodationCard({
             <span> / 1박</span>
           </>
         ) : (
-          // 서버가 아직 요금을 주지 않는 숙소(판매 중인 객실 없음)
           <span>가격 정보 없음</span>
         )}
       </p>

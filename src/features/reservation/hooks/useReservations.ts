@@ -1,28 +1,30 @@
 import { useEffect, useState } from 'react'
 import {
   keepPreviousData,
+  useMutation,
   useQuery,
   useQueryClient,
 } from '@tanstack/react-query'
 import { parseKstDateTime } from '@/common/utils/date'
 import { inventoryKeys } from '@/features/reservation/tempUtils'
 import { reservationApi } from '@/features/reservation/api/reservationApi'
-import type { Reservation } from '@/features/reservation/types'
+import { reservationKeys } from '@/features/reservation/queryKeys'
+import type {
+  Reservation,
+  ReservationStatus,
+} from '@/features/reservation/types'
 
 
 
-export const reservationKeys = {
-  all: ['reservation'] as const,
-  mine: (page: number) => [...reservationKeys.all, 'mine', page] as const,
-  host: (page: number) => [...reservationKeys.all, 'host', page] as const,
-  detail: (id: number) => [...reservationKeys.all, 'detail', id] as const,
-}
+/** 키 정의는 queryKeys.ts로 옮겼습니다. 예전 import 경로도 계속 쓸 수 있게 다시 내보냅니다. */
+export { reservationKeys }
 
 
-export function useMyReservations(page: number) {
+/** status를 넘기면 그 상태의 예약만 (서버에서 필터 후 페이지 나눔) */
+export function useMyReservations(page: number, status?: ReservationStatus) {
   return useQuery({
-    queryKey: reservationKeys.mine(page),
-    queryFn: () => reservationApi.mine(page),
+    queryKey: reservationKeys.mine(page, status),
+    queryFn: () => reservationApi.mine(page, status),
     placeholderData: keepPreviousData,
   })
 }
@@ -58,6 +60,26 @@ export function useInvalidateReservations() {
     }
 }
 
+/** 예약 생성. 성공·실패 모두 목록과 예약 가능 여부를 다시 불러온다. */
+export function useCreateReservation(accommodationId: number | undefined) {
+  const invalidate = useInvalidateReservations()
+  return useMutation({
+    mutationFn: reservationApi.create,
+    retry: false,
+    onSettled: () => invalidate(accommodationId),
+  })
+}
+
+/** 예약 취소. 성공하면 목록·상세와 예약 가능 여부를 무효화한다. */
+export function useCancelReservation() {
+  const invalidate = useInvalidateReservations()
+  return useMutation({
+    mutationFn: ({ id }: { id: number; accommodationId: number }) =>
+      reservationApi.cancel(id),
+    retry: false,
+    onSuccess: (_result, { accommodationId }) => invalidate(accommodationId),
+  })
+}
 
 /**
  * PENDING 예약의 결제 제한 시간까지 남은 ms. PENDING이 아니면 null.

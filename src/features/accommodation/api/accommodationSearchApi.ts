@@ -1,5 +1,5 @@
-import { http } from '@/common/api/http'
-import type { ApiResponse, PageResponse } from '@/common/types/api'
+import { http } from '@/common/http'
+import type { PageResponse } from '@/common/types/api'
 import type {
   AccommodationSummaryResponse,
   SearchRequest,
@@ -15,7 +15,6 @@ export function toQueryString(request: SearchRequest): string {
   if (request.regionId) params.set('regionId', String(request.regionId))
   if (request.keyword) params.set('keyword', request.keyword)
   if (request.guestCount) params.set('guestCount', String(request.guestCount))
-  // 서버는 checkIn·checkOut을 함께 받아야 하므로 둘 다 있을 때만 보낸다.
   if (request.checkIn && request.checkOut) {
     params.set('checkIn', request.checkIn)
     params.set('checkOut', request.checkOut)
@@ -23,14 +22,12 @@ export function toQueryString(request: SearchRequest): string {
   return params.toString()
 }
 
-export async function searchAccommodations(
+export function searchAccommodations(
   request: SearchRequest,
   signal?: AbortSignal,
 ): Promise<PageResponse<AccommodationSummaryResponse>> {
-  const response = await http.get<
-    ApiResponse<PageResponse<AccommodationSummaryResponse>>
-  >(`/api/accommodations?${toQueryString(request)}`, { signal })
-
-  // 목록 행(AccommodationRow)이 서버 응답 모양을 그대로 쓰므로 변환하지 않는다.
-  return response.data
+  return http.get<PageResponse<AccommodationSummaryResponse>>(
+    `/api/accommodations?${toQueryString(request)}`,
+    { signal },
+  )
 }

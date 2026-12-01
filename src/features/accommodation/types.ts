@@ -7,6 +7,8 @@ export interface Accommodation {
   image: string
   /** 지역 이름 (예: 제주도). 카드에 주소와 함께 표시 */
   regionName: string
+  /** [kny] 지역 ID. 화면용 지역 이름(예: 제주도)을 ID로 찾을 때 씀. 예시 데이터에는 없음 */
+  regionId?: number
   /** 카테고리 이름 (예: 호텔). 카드 이미지 위 배지로 표시 */
   categoryName: string
 }
@@ -50,12 +52,7 @@ export interface CategoryAccommodationsResponse {
   accommodations: AccommodationSummaryResponse[]
 }
 
-/**
- * 카테고리 바에서 고른 조회 조건입니다. 한 번에 하나만 적용됩니다.
- * - all      : 전체 숙소
- * - category : 숙박 유형 하나 (categoryCode 예: HOTEL)
- * - region   : "지역으로 찾기". regionCode가 null이면 아직 지역을 고르지 않은 상태
- */
+/** 카테고리 바에서 고른 조회 조건 (전체 / 숙박 유형 / 지역) */
 export type AccommodationFilter =
   | { type: 'all' }
   | { type: 'category'; categoryCode: string }
@@ -96,11 +93,13 @@ export interface FavoriteBinding {
   toggle: (accommodationId: number) => void
 }
 
+
 export interface RefundRule {
   /** 체크인 N일 전까지 */
   daysBefore: number
   /** 0~1 */
   refundRate: number
+
 }
 
 /** [kny] 숙소 상세페이지 (GET /api/accommodations/{id} 응답) */

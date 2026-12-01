@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
-import { ErrorState, LoadingBlock } from '@/common/components/StatusViews'
-import { getErrorMessage, statusOf } from '@/common/utils/error'
+import { QueryPage } from '@/common/components/QueryPage'
+import { EmptyState } from '@/common/components/StatusViews'
+import { getErrorMessage } from '@/common/http'
 import {
   formatFullDate,
   formatPrice,
@@ -9,19 +10,17 @@ import {
   formatShortDate,
 } from '@/common/utils/format'
 import { nightsBetween } from '@/common/utils/date'
-import { reservationApi } from '@/features/reservation/api/reservationApi'
 import { HoldCountdown } from '@/features/reservation/components/ReservationParts'
 import { reservationErrorMessages } from '@/features/reservation/errorMessages'
 import {
   isHoldExpired,
+  useCancelReservation,
   useHoldRemaining,
-  useInvalidateReservations,
   useReservation,
 } from '@/features/reservation/hooks/useReservations'
-import type { CancelResult } from '@/features/reservation/types'
+import type { CancelResult, Reservation } from '@/features/reservation/types'
 import { ConfirmDialog } from '@/features/reservation/components/Dialog'
-import { useToast } from '@/features/reservation/components/Toast'
-import { NotFoundView } from '@/features/reservation/components/Screens'
+import { NotFoundView } from '@/common/components/Screens'
 import { MockRefundPolicyTable as RefundPolicyTable } from '@/features/reservation/mockDeps'
 import { ReservationSummaryCard } from '@/features/reservation/components/Checkout'
 import { useMockAccommodationDetail } from '@/features/reservation/tempUtils'
@@ -38,42 +37,60 @@ export function ReservationDetailPage() {
   const id = Number(params.id)
   const valid = Number.isInteger(id) && id > 0
   const query = useReservation(valid ? id : undefined)
-  const invalidate = useInvalidateReservations()
-  const toast = useToast()
-  const remaining = useHoldRemaining(query.data)
+  const { refetch } = query
+
+  // 주소 id 오류는 QueryPage 전에 거른다. (비활성 query는 계속 로딩 상태)
+  if (!valid) return <NotFoundView />
+
+  return (
+    <QueryPage
+      query={query}
+      errorMessages={reservationErrorMessages}
+      notFound={
+        <EmptyState
+          title="예약을 찾을 수 없습니다"
+          action={
+            <Link className="btn" to="/me/reservations">
+              내 예약 목록
+            </Link>
+          }
+        />
+      }
+    >
+      {(reservation) => (
+        // refetch는 TanStack이 주는 안정된 함수를 그대로 넘긴다. (새 함수로 감싸면 useEffect가 매 렌더 다시 돈다)
+        <ReservationDetail reservation={reservation} refetch={refetch} />
+      )}
+    </QueryPage>
+  )
+}
+
+/** 예약 데이터가 있을 때의 화면. 데이터에 의존하는 hook이 있어 페이지와 분리했다. */
+function ReservationDetail({
+  reservation,
+  refetch,
+}: {
+  reservation: Reservation
+  refetch: () => Promise<unknown>
+}) {
+  const remaining = useHoldRemaining(reservation)
   const [confirmOpen, setConfirmOpen] = useState(false)
-  const [cancelling, setCancelling] = useState(false)
+  const cancelReservation = useCancelReservation()
+  const cancelling = cancelReservation.isPending
   const [cancelResult, setCancelResult] = useState<CancelResult | null>(null)
+  const [cancelError, setCancelError] = useState('')
   const [isPlaying, setIsPlaying] = useState(false)
   const [demoReviewed, setDemoReviewed] = useState(false)
   const expired = remaining === 0
-  const { refetch } = query
 
   // 숙소 상세 mock (체크인/아웃 시각, 주소, 이미지 등)
-  const accomDetail = useMockAccommodationDetail(query.data?.accommodationId ?? 0)
+  const accomDetail = useMockAccommodationDetail(reservation.accommodationId)
 
   // 제한 시간이 끝나면 예약을 다시 조회한다.
   useEffect(() => {
     if (expired) void refetch()
   }, [expired, refetch])
 
-  if (!valid) return <NotFoundView />
-  if (query.isPending) return <LoadingBlock fullPage />
-  if (query.isError) {
-    if (statusOf(query.error) === 404)
-      return <NotFoundView title="예약을 찾을 수 없습니다" />
-    return (
-      <main className="narrow">
-        <ErrorState
-          error={query.error}
-          messages={reservationErrorMessages}
-          onRetry={() => void refetch()}
-        />
-      </main>
-    )
-  }
-
-  const reservation = query.data
   const wasPaid = reservation.status === 'CONFIRMED'
   const isExpired = isHoldExpired(reservation)
   const cancellable =
@@ -105,20 +122,20 @@ export function ReservationDetailPage() {
     }
   }
 
-  const handleCancel = async () => {
-    setCancelling(true)
-    try {
-      const result = await reservationApi.cancel(reservation.id)
-      setCancelResult(result)
-      invalidate(reservation.accommodationId)
-      toast.show('예약을 취소했습니다.', 'success')
-    } catch (error) {
-      toast.show(getErrorMessage(error, reservationErrorMessages), 'error')
-      void refetch()
-    } finally {
-      setCancelling(false)
-      setConfirmOpen(false)
-    }
+  const handleCancel = () => {
+    setCancelError('')
+    cancelReservation.mutate(
+      { id: reservation.id, accommodationId: reservation.accommodationId },
+      {
+        // 성공 안내는 아래 "환불 안내" 박스와 바뀐 예약 상태가 대신한다.
+        onSuccess: (result) => setCancelResult(result),
+        onError: (error) => {
+          setCancelError(getErrorMessage(error, reservationErrorMessages))
+          void refetch()
+        },
+        onSettled: () => setConfirmOpen(false),
+      },
+    )
   }
 
   // ===== Must 21: 이용 완료 예약 상세 화면 =====
@@ -479,6 +496,13 @@ export function ReservationDetailPage() {
             )}
             <p>이후 취소 시 숙소 규정에 따른 취소 수수료가 발생합니다.</p>
           </div>
+
+          {/* 예약 취소 실패 안내 */}
+          {cancelError && (
+            <p className="form-error" role="alert">
+              {cancelError}
+            </p>
+          )}
 
           {/* 관리 버튼 */}
           <div className="actions" style={{ display: 'flex', flexWrap: 'wrap', gap: '12px' }}>
