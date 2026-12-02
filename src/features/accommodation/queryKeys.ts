@@ -32,6 +32,11 @@ export const accommodationKeys = {
     [...accommodationKeys.all, 'by-category', { size }] as const,
   /** 최근 본 숙소 (GET /api/accommodations/recent) */
   recent: (ids: number[]) => [...accommodationKeys.all, 'recent', ids] as const,
+  /** 로그인 회원들의 최근 본 숙소 전체. 기록 후 무효화용 */
+  myRecentAll: () => [...accommodationKeys.all, 'my-recent'] as const,
+  /** 로그인 회원별 최근 본 숙소 (GET /api/me/recently-viewed). 회원이 바뀌면 다른 키가 되도록 회원 번호를 넣습니다. */
+  myRecent: (userId: number) =>
+    [...accommodationKeys.myRecentAll(), userId] as const,
 
   /** 숙소 상세 (GET /api/accommodations/{id}) */
   detail: (id: number | null) =>

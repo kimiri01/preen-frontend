@@ -9,7 +9,9 @@ import type {
 } from '@/features/accommodation/types'
 
 /** 서버 응답 항목 이름을 화면(숙소 카드)에서 쓰는 이름으로 바꿉니다. */
-function toAccommodation(item: AccommodationSummaryResponse): Accommodation {
+export function toAccommodation(
+  item: AccommodationSummaryResponse,
+): Accommodation {
   return {
     id: item.id,
     name: item.name,
@@ -28,9 +30,7 @@ export const CARDS_PER_CATEGORY = 6
 /** 서버가 한 번에 돌려주는 최대 숙소 수 (기능명세서 COMMON-004: size 최대 50) */
 export const MAX_PAGE_SIZE = 50
 
-
 export const SERVER_SUPPORTS_KEYWORD_AND_DATES = true
-
 
 /** 숙박 유형 카테고리 목록 조회 */
 export function fetchCategories(): Promise<Category[]> {
@@ -101,4 +101,22 @@ export async function fetchRecentAccommodations(
     `/api/accommodations/recent?ids=${ids.join(',')}`,
   )
   return items.map(toAccommodation)
+}
+
+/** [kny] 로그인 회원의 최근 본 숙소 조회. 서버가 최근에 본 순서(최대 10개)로 돌려줍니다. */
+export async function fetchMyRecentAccommodations(): Promise<Accommodation[]> {
+  const items = await http.get<AccommodationSummaryResponse[]>(
+    '/api/me/recently-viewed',
+    { auth: true },
+  )
+  return items.map(toAccommodation)
+}
+
+/** [kny] 로그인 회원의 최근 본 숙소에 방금 본 숙소를 기록합니다. */
+export function saveMyRecentlyViewed(accommodationId: number) {
+  return http.post<void>(
+    '/api/me/recently-viewed',
+    { accommodationId },
+    { auth: true },
+  )
 }

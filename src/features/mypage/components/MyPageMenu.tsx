@@ -26,7 +26,12 @@ const MENU_ITEMS: {
     to: '/me/reservations',
   },
   { key: 'account', label: '계정 관리', icon: <UserIcon />, to: '/me/account' },
-  { key: 'favorites', label: '찜한 숙소', icon: <HeartIcon /> },
+  {
+    key: 'favorites',
+    label: '찜한 숙소',
+    icon: <HeartIcon />,
+    to: '/me/favorites',
+  },
   // 헤더 "최근 본 숙소"와 같은 기록(localStorage)·같은 컴포넌트를 쓴다
   {
     key: 'recent',

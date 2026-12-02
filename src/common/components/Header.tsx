@@ -113,7 +113,8 @@ export function Header({ menuPanels = {}, memberName, restoring, }: HeaderProps)
           </svg>
           최근 본 숙소
         </button>
-        <button type="button">
+        {/* [kny] 마이페이지 "찜한 숙소"로 이동. 비로그인이면 RequireLogin이 로그인 화면으로 보낸다 */}
+        <Link to="/me/favorites">
           <svg
             xmlns="http://www.w3.org/2000/svg"
             width="18"
@@ -130,7 +131,7 @@ export function Header({ menuPanels = {}, memberName, restoring, }: HeaderProps)
             <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path>
           </svg>
           찜
-        </button>
+        </Link>
         {memberName !== null ? (
           <>
             <Link to="/me">

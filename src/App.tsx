@@ -8,6 +8,7 @@ import {
 } from '@/features/accommodation/public'
 import { accommodationRoutes } from '@/features/accommodation/public'
 import { mainRoutes } from '@/features/mainPage/public'
+import { FavoriteBindingProvider } from '@/features/favorite/public'
 
 import {
   authRoutes,
@@ -18,16 +19,19 @@ import {
 function AppLayout() {
   const { member, restoring, notice } = useLoginSession()
 
+  // [kny] 메인·검색 목록·찜한 숙소의 하트가 서버 찜(로그인 회원별)과 연결되도록 전체를 감싼다
   return (
-    <Layout
-      headerMenuPanels={{
-        category: <CategoryMenuPanel />,
-        recent: <RecentlyViewedPanel />,
-      }}
-      memberName={member?.name ?? null}
-      restoring={restoring}
-      notice={notice}
-    />
+    <FavoriteBindingProvider>
+      <Layout
+        headerMenuPanels={{
+          category: <CategoryMenuPanel />,
+          recent: <RecentlyViewedPanel />,
+        }}
+        memberName={member?.name ?? null}
+        restoring={restoring}
+        notice={notice}
+      />
+    </FavoriteBindingProvider>
   )
 }
 
