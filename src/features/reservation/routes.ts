@@ -5,7 +5,7 @@ import { ReservationDetailPage } from '@/features/reservation/pages/ReservationD
 import { ReservationNewPage } from '@/features/reservation/pages/ReservationNewPage'
 import { ReservationSuccessPage } from '@/features/reservation/pages/ReservationSuccessPage'
 import { RequireLogin } from '@/features/auth/public'
-import { paymentRoutes } from '@/features/payment/routes'
+import { paymentRoutes } from '@/features/payment/public'
 
 export const reservationRoutes: RouteObject[] = [
   // {

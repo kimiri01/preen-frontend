@@ -1,6 +1,5 @@
-
 import type { RouteObject } from 'react-router-dom'
-import PaymentPreparePage from './PaymentPreparePage'
+import { PaymentPreparePage } from '@/features/payment/PaymentPreparePage'
 
 export const paymentRoutes: RouteObject[] = [
   {

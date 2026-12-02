@@ -1,0 +1,76 @@
+
+/* 결제 준비 영역 */
+.payment-prepare {
+  padding: 28px;
+  border: 1px solid #e2e5e9;
+  border-radius: 12px;
+  background: #fff;
+  color: #263747;
+}
+
+.payment-prepare h2 {
+  margin: 0 0 24px;
+  font-size: 22px;
+  font-weight: 600;
+}
+
+.payment-prepare > p {
+  margin: 14px 0;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.payment-prepare strong {
+  color: #b45309;
+  font-size: 20px;
+  font-variant-numeric: tabular-nums;
+}
+
+.payment-prepare > button {
+  width: 100%;
+  margin-top: 24px;
+  padding: 16px;
+  border: none;
+  border-radius: 8px;
+  background: #263747;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.payment-prepare > button:hover:not(:disabled) {
+  background: #3c5063;
+}
+
+.payment-prepare > button:disabled {
+  background: #a5aab0;
+  cursor: not-allowed;
+}
+
+.payment-prepare [role='alert'] {
+  color: #b91c1c;
+  font-size: 14px;
+}
+
+/* 결제 준비 결과 */
+.payment-prepare > section {
+  margin-top: 24px;
+  padding: 20px;
+  border: 1px solid #e2e5e9;
+  border-radius: 8px;
+  background: #f7f8fa;
+  overflow-wrap: anywhere;
+}
+
+.payment-prepare > section h3 {
+  margin-bottom: 16px;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.payment-prepare > section p {
+  margin: 10px 0;
+  font-size: 14px;
+}
