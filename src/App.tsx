@@ -32,6 +32,7 @@ function AppLayout() {
 }
 
 import { reservationRoutes } from './features/reservation/routes'
+import { myPageRoutes } from '@/features/mypage/public'
 
 
 const router = createBrowserRouter([
@@ -50,6 +51,7 @@ const router = createBrowserRouter([
           ...accommodationRoutes,
           ...authRoutes,
           ...reservationRoutes,
+          ...myPageRoutes,
           // 없는 주소: 헤더를 남긴 채 404 화면 (없으면 최상위 RouteError가 받아 헤더가 사라짐)
           { path: '*', Component: NotFoundView },
         ],

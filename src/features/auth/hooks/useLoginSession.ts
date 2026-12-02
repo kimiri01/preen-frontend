@@ -114,6 +114,14 @@ export async function signIn(request: LoginRequest) {
   }
 }
 
+/**
+ * [kny] 서버에서 세션이 이미 끝난 경우(마이페이지 비밀번호 변경 등) 화면의 로그인 상태만 정리한다.
+ * notice는 헤더 아래 안내 문구로 보인다.
+ */
+export function clearLoginSession(notice?: string) {
+  clearSession(notice)
+}
+
 export async function signOut() {
   await loginApi.logout()
   clearSession()
