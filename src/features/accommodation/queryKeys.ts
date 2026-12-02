@@ -36,4 +36,11 @@ export const accommodationKeys = {
   /** 숙소 상세 (GET /api/accommodations/{id}) */
   detail: (id: number | null) =>
     [...accommodationKeys.all, 'detail', id] as const,
+
+  /** 이 숙소의 모든 기간 객실 재고. 예약 생성·취소 후 무효화용 */
+  availabilityOf: (id: number) =>
+    [...accommodationKeys.all, 'availability', id] as const,
+  /** 기간별 객실 재고 (GET /api/accommodations/{id}/availability) */
+  availability: (id: number | null, checkIn: string, checkOut: string) =>
+    [...accommodationKeys.availabilityOf(id ?? 0), checkIn, checkOut] as const,
 }

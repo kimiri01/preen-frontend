@@ -21,9 +21,12 @@ import {
 import type { CancelResult, Reservation } from '@/features/reservation/types'
 import { ConfirmDialog } from '@/features/reservation/components/Dialog'
 import { NotFoundView } from '@/common/components/Screens'
-import { MockRefundPolicyTable as RefundPolicyTable } from '@/features/reservation/mockDeps'
+import { 
+  RefundPolicyTable,
+  useAccommodationDetail } from '@/features/accommodation/public'
+
 import { ReservationSummaryCard } from '@/features/reservation/components/Checkout'
-import { useMockAccommodationDetail } from '@/features/reservation/tempUtils'
+
 import '@/features/reservation/reservation.css'
 
 function fullDateWithWeekdayAndTime(iso: string, time: string = '15:00') {
@@ -84,7 +87,7 @@ function ReservationDetail({
   const expired = remaining === 0
 
   // 숙소 상세 mock (체크인/아웃 시각, 주소, 이미지 등)
-  const accomDetail = useMockAccommodationDetail(reservation.accommodationId)
+  const accomDetail = useAccommodationDetail(reservation.accommodationId)
 
   // 제한 시간이 끝나면 예약을 다시 조회한다.
   useEffect(() => {

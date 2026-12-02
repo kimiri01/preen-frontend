@@ -13,6 +13,20 @@ import {
 } from '@/features/accommodation/utils/imageFallback'
 import '@/features/accommodation/accommodation.css'
 import '@/features/accommodation/accommodationDetail.css'
+import { RoomAvailabilitySection } from '@/features/accommodation/components/RoomAvailabilitySection'
+import { useSearchConditions } from '@/features/accommodation/hooks/useSearchConditions'
+import { RoomSearchForm } from '@/features/accommodation/components/RoomSearchForm'
+import { formatTime } from '@/common/utils/format'
+import { StayDetailTabs } from '@/features/accommodation/components/StayDetailTabs'
+
+
+const DETAIL_TABS = [
+  { id: 'stay-rooms', label: '객실 선택' },
+  { id: 'stay-intro', label: '숙소 소개' },
+  { id: 'stay-amenities', label: '시설/서비스' },
+  { id: 'stay-location', label: '위치·이용 안내' },
+]
+
 
 /** 썸네일로 보여 줄 최대 사진 수 */
 const MAX_THUMBNAILS = 5
@@ -40,6 +54,7 @@ export function AccommodationDetailPage() {
   const query = useAccommodationDetail(id)
   const navigate = useNavigate()
   const [selectedImage, setSelectedImage] = useState(0)
+  const { conditions } = useSearchConditions()
 
   // 다른 숙소로 이동하면 첫 번째 사진부터 보여 줍니다.
   useEffect(() => setSelectedImage(0), [id])
@@ -106,8 +121,26 @@ export function AccommodationDetailPage() {
           <main className="page stay-detail">
             {backButton}
 
-            <section
-              className="stay-detail-gallery"
+
+             <section className="stay-detail-summary">
+              {badges.length > 0 && (
+                <p className="stay-detail-badges">
+                  {badges.map((badge) => (
+                    <span key={badge}>{badge}</span>
+                  ))}
+                </p>
+              )}
+              <h1>{stay.name}</h1>
+              <p className="muted">{stay.address}</p>
+            </section>
+
+
+            <RoomSearchForm
+              key={`${conditions.checkIn}-${conditions.checkOut}-${conditions.guestCount}`}
+           />
+
+           
+            <section className="stay-detail-gallery"
               aria-label={`${stay.name} 사진`}
             >
               <div className="stay-detail-main-photo">
@@ -140,19 +173,16 @@ export function AccommodationDetailPage() {
               )}
             </section>
 
-            <section className="stay-detail-summary">
-              {badges.length > 0 && (
-                <p className="stay-detail-badges">
-                  {badges.map((badge) => (
-                    <span key={badge}>{badge}</span>
-                  ))}
-                </p>
-              )}
-              <h1>{stay.name}</h1>
-              <p className="muted">{stay.address}</p>
-            </section>
+          
 
-            <section
+            <StayDetailTabs tabs={DETAIL_TABS} />
+
+            <RoomAvailabilitySection accommodationId={stay.id}
+            checkIn={conditions.checkIn}
+            checkOut={conditions.checkOut}
+            guestCount={conditions.guestCount}/>
+
+            <section id="stay-intro"
               className="stay-detail-section"
               aria-labelledby="stay-detail-intro-title"
             >
@@ -176,7 +206,7 @@ export function AccommodationDetailPage() {
               )}
             </section>
 
-            <section
+            <section id="stay-amenities"
               className="stay-detail-section"
               aria-labelledby="stay-detail-amenity-title"
             >
@@ -191,6 +221,39 @@ export function AccommodationDetailPage() {
                 </ul>
               )}
             </section>
+
+            <section id="stay-location"
+              className="stay-detail-section"
+              aria-labelledby="stay-detail-location-title"
+            >
+              <h2 id="stay-detail-location-title">위치 · 이용 안내</h2>
+              <div className="stay-detail-location">
+                <div>
+                  <strong>{stay.name}</strong>
+                  <p className="muted">{stay.address}</p>
+                  <button
+                    type="button"
+                    className="btn"
+                    onClick={() => void navigator.clipboard.writeText(stay.address)}
+                  >
+                    주소 복사
+                  </button>
+                </div>
+                <dl className="stay-detail-rules">
+                  <div>
+                    <dt>체크인</dt>
+                    <dd>{formatTime(stay.checkInTime)} 이후</dd>
+                  </div>
+                  <div>
+                    <dt>체크아웃</dt>
+                    <dd>{formatTime(stay.checkOutTime)} 이전</dd>
+                  </div>
+                </dl>
+              </div>
+            </section>
+            
+       
+
           </main>
         )
       }}
