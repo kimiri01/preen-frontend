@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from 'react'
 import { Link, useNavigate, useSearchParams} from 'react-router-dom'
-//import { useSession } from '@/common/auth/session'
+
+
 import { FormField } from '@/features/reservation/components/FormField'
 import { NotFoundView } from '@/common/components/Screens'
 import { ErrorState, LoadingBlock } from '@/common/components/StatusViews'
@@ -8,15 +9,14 @@ import { addDays, isIsoDate, todayKst } from '@/common/utils/date'
 import { fieldErrorsOf, getErrorMessage, isErrorCode } from '@/common/http'
 import { formatFullDate, formatTime } from '@/common/utils/format'
 import {
-  //RefundPolicyTable,
+  RefundPolicyTable,
   accommodationDetailPath,
   accommodationListPath,
-  //useAccommodationDetail,
+  useAccommodationDetail,
+  useRoomAvailability,
+  estimateExtraPersonFee
 } from '@/features/accommodation/public'
-//import {
-//  estimateExtraPersonFee,
-//  useAvailability,
-//} from '@/features/inventory/public'
+
 import {
   CheckoutLayout,
   StaySummaryCard,
@@ -27,14 +27,6 @@ import {
 } from '@/features/reservation/errorMessages'
 import { useCreateReservation } from '@/features/reservation/hooks/useReservations'
 
-
-import {
-  MockRefundPolicyTable as RefundPolicyTable,
-  mockEstimateExtraPersonFee as estimateExtraPersonFee,
-  useMockAccommodationDetail as useAccommodationDetail,
-  useMockAvailability as useAvailability,
-
-} from '@/features/reservation/mockDeps'
 
 import { useLoginSession } from '@/features/auth/public'
 
@@ -74,9 +66,9 @@ export function ReservationNewPage() {
   const valid =
     !!accommodationId && !!roomId && !!guestCount && !!checkIn && !!checkOut
 
-  const detail = useAccommodationDetail(valid ? accommodationId : undefined)
-  const availability = useAvailability(
-    valid ? accommodationId : undefined,
+  const detail = useAccommodationDetail(valid ? accommodationId : null)
+  const availability = useRoomAvailability(
+    valid ? accommodationId : null,
     checkIn,
     checkOut,
   )
@@ -117,11 +109,11 @@ export function ReservationNewPage() {
     checkOut,
     guestCount,
   })
-  const room = availability.data.find((item) => item.roomId === roomId)
+  const room = availability.data.rooms.find((item) => item.roomId === roomId)
   const unavailable =
     !room ||
     !room.available ||
-    room.totalPrice === undefined ||
+    room.totalPrice === null ||
     guestCount > room.maxCapacity
 
   const listPath = accommodationListPath({ checkIn, checkOut, guestCount })
@@ -149,8 +141,9 @@ export function ReservationNewPage() {
   }
 
   // 미리보기. 확정 금액은 예약 생성 응답의 요금 항목과 totalPrice다.
+  const nights = availability.data.nights
   const roomPrice = room.totalPrice as number
-  const extraFee = estimateExtraPersonFee(guestCount, room)
+  const extraFee = estimateExtraPersonFee(guestCount,room, nights)
 
   // 전액 환불 규칙 중 체크인에 가장 가까운 날까지를 무료 취소 기한으로 안내한다.
   const freeCancelDays = detail.data.refundPolicy?.rules
@@ -213,12 +206,12 @@ export function ReservationNewPage() {
         <StaySummaryCard
           image={detail.data.imageUrls[0]}
           name={detail.data.name}
-          caption={`${detail.data.regionName} · ${room.roomName}`}
+          caption={[detail.data.regionName, room.roomName].filter(Boolean).join(' · ')}
           checkIn={checkIn}
           checkOut={checkOut}
           guestCount={guestCount}
           prices={[
-            { label: `객실 요금 (${room.nights}박)`, amount: roomPrice },
+            { label: `객실 요금 (${nights}박)`, amount: roomPrice },
             ...(extraFee > 0
               ? [
                   {
@@ -282,7 +275,7 @@ export function ReservationNewPage() {
         <details>
           <summary>환불정책 자세히 보기</summary>
           <RefundPolicyTable
-            policyText={detail.data.refundPolicy?.policyText}
+            policyText={detail.data.refundPolicy?.policyText ?? undefined}
             rules={detail.data.refundPolicy?.rules}
           />
         </details>

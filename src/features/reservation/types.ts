@@ -16,6 +16,25 @@ export interface RefundPolicySnapshot {
   rules?: RefundRule[]
 }
 
+/** 내 예약 목록 한 줄 (GET /api/reservations/me). 상세(Reservation)보다 필드가 적다 */
+export interface ReservationSummaryResponse {
+  id: number
+  reservationNo: string
+  accommodationId: number
+  accommodationName: string
+  /** 숙소 대표 사진. 없으면 null */
+  accommodationImageUrl: string | null
+  roomId: number
+  roomName: string
+  checkIn: string
+  checkOut: string
+  guestCount: number
+  guestName: string
+  totalPrice: number
+  status: ReservationStatus
+  holdExpiresAt?: string
+}
+
 /** 값이 null인 필드는 응답에서 빠진다. */
 export interface Reservation {
   id: number

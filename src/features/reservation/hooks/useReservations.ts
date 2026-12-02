@@ -14,12 +14,10 @@ import type {
   Reservation,
   ReservationStatus,
 } from '@/features/reservation/types'
-
-
+import { accommodationKeys } from '@/features/accommodation/public'
 
 /** 키 정의는 queryKeys.ts로 옮겼습니다. 예전 import 경로도 계속 쓸 수 있게 다시 내보냅니다. */
 export { reservationKeys }
-
 
 /** status를 넘기면 그 상태의 예약만 (서버에서 필터 후 페이지 나눔) */
 export function useMyReservations(page: number, status?: ReservationStatus) {
@@ -52,16 +50,16 @@ export function useReservation(id: number | undefined) {
 
 /** 예약 생성·취소, 결제 승인 뒤: 내 예약 목록·상세와 해당 숙소의 예약 가능 여부를 무효화한다. */
 export function useInvalidateReservations() {
-    const queryClient = useQueryClient()
-    return (accommodationId? : number) => {
-        void queryClient.invalidateQueries({queryKey: reservationKeys.all})
-        void queryClient.invalidateQueries({
-            queryKey:
-                accommodationId!==undefined
-                    ? inventoryKeys.availabilityOf(accommodationId)
-                    :inventoryKeys.all,
-            })
-    }
+  const queryClient = useQueryClient()
+  return (accommodationId?: number) => {
+    void queryClient.invalidateQueries({ queryKey: reservationKeys.all })
+    void queryClient.invalidateQueries({
+      queryKey:
+        accommodationId !== undefined
+          ? accommodationKeys.availabilityOf(accommodationId)
+          : accommodationKeys.all,
+    })
+  }
 }
 
 /** 예약 생성. 성공·실패 모두 목록과 예약 가능 여부를 다시 불러온다. */
@@ -109,7 +107,7 @@ export function useHoldRemaining(
 }
 
 export function isHoldExpired(
-  reservation: Reservation,
+  reservation: Pick<Reservation, 'status' | 'holdExpiresAt'>,
   now: number = Date.now(),
 ): boolean {
   return (

@@ -93,6 +93,14 @@ export interface FavoriteBinding {
   toggle: (accommodationId: number) => void
 }
 
+export interface RefundPolicy {
+  id: number
+  version: string
+  policyText: string | null
+  /**일수 내림차순 */
+  rules: RefundRule[]
+}
+
 
 export interface RefundRule {
   /** 체크인 N일 전까지 */
@@ -117,5 +125,36 @@ export interface AccommodationDetailResponse {
   imageUrls: string[]
   /** 시설/서비스 이름 목록 (예: 와이파이). 없으면 빈 배열 */
   amenities: string[]
+    /** HH:mm:ss */
+  checkInTime: string
+  checkOutTime: string
+  /** 없으면 null */
+  refundPolicy: RefundPolicy | null
 
+}
+
+
+export interface RoomAvailabilityResponse{
+  accommodationId: number
+  checkIn: string  //yyyy-mm-dd
+  checkOut: string
+  nights: number
+  rooms: RoomAvailability[]
+}
+
+export interface RoomAvailability{
+  roomId: number
+  roomName: string
+  capacity: number
+  maxCapacity: number
+  extraPersonFee: number
+  available: boolean
+  /**기간 중 최소 잔여. 예약 불가면 null */
+  remainingRooms: number | null
+  /** 기준 인원 기간 총액. 예약 불가면 null */
+  totalPrice: number | null
+    /** 객실 기본 1박 요금 */
+  nightlyPrice: number
+  /** 대표 사진. 없으면 null */
+  imageUrl: string | null
 }
