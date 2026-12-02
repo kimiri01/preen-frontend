@@ -1,8 +1,6 @@
+import { ComingSoon } from '@/common/components/Screens'
+
+/** 백엔드 API가 생기기 전까지 준비 중 화면 */
 export function HostSettlementPage() {
-  return (
-    <div className="host-page">
-      <h2>정산</h2>
-      <p>정산 내역 및 관리 페이지입니다.</p>
-    </div>
-  )
+  return <ComingSoon title="정산" />
 }

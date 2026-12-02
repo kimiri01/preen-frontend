@@ -1,425 +1,4 @@
-/* ==========================================================================
-   호스트 센터(Host Center) 레이아웃 및 좌측 사이드바 스타일
-   (디자인 시안 PREEN_demo-export5.html 기반)
-   ========================================================================== */
-
-/* 전체 셸 (상단 헤더 + 본문 영역) */
-.host-shell {
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  background-color: #ffffff;
-  color: #30363d;
-  font-family: 'Gowun Dodum', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-}
-
-/* 1. 상단 운영 워크스페이스 헤더 */
-.host-header {
-  height: 80px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 0 32px;
-  border-bottom: 1px solid #e5e7eb;
-  background-color: #ffffff;
-  flex-shrink: 0;
-  box-sizing: border-box;
-}
-
-.host-header-brand {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-}
-
-.host-header-brand h1 {
-  margin: 0;
-  font-size: 28px;
-  font-weight: 800;
-  letter-spacing: 1px;
-  font-family: Manrope, sans-serif;
-}
-
-.host-header-brand h1 a {
-  color: #30363d;
-  text-decoration: none;
-}
-
-.host-header-badge {
-  font-size: 12px;
-  color: #7b828a;
-  letter-spacing: 1.3px;
-  font-weight: 500;
-}
-
-.host-header-user {
-  display: flex;
-  align-items: center;
-  gap: 20px;
-}
-
-.host-header-user .host-name {
-  font-size: 13px;
-  color: #30363d;
-}
-
-.host-header-user .btn-logout {
-  background: none;
-  border: none;
-  padding: 0;
-  color: #7b828a;
-  font-size: 13px;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  transition: color 0.15s;
-}
-
-.host-header-user .btn-logout:hover {
-  color: #30363d;
-}
-
-/* 2. 본문 컨테이너 (좌측 내비게이션 + 우측 메인 콘텐츠) */
-.host-body {
-  display: flex;
-  flex: 1;
-  min-height: calc(100vh - 80px);
-}
-
-/* 3. 좌측 역할별 내비게이션 (시안 좌측 박스 디자인) */
-.host-side {
-  width: 224px;
-  min-width: 224px;
-  border-right: 1px solid #e5e7eb;
-  background-color: #ffffff;
-  padding: 30px 18px;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  box-sizing: border-box;
-  flex-shrink: 0;
-}
-
-.host-nav-section-title {
-  font-size: 12px;
-  color: #7b828a;
-  font-weight: 400;
-}
-
-.host-nav {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-/* 내비게이션 메뉴 링크 */
-.host-nav a,
-.host-nav button {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 14px 12px;
-  border-radius: 6px;
-  text-decoration: none;
-  font-size: 14px;
-  color: #30363d;
-  background-color: #ffffff;
-  border: none;
-  cursor: pointer;
-  transition: all 0.15s ease-in-out;
-  text-align: left;
-  width: 100%;
-  box-sizing: border-box;
-}
-
-.host-nav a:hover,
-.host-nav button:hover {
-  background-color: #f6f8f7;
-  color: #30363d;
-}
-
-/* 메뉴 아이콘 기본 스타일 */
-.host-nav a svg,
-.host-nav button svg {
-  width: 19px;
-  height: 19px;
-  flex-shrink: 0;
-  stroke: #7b828a;
-  fill: none;
-  transition: stroke 0.15s ease-in-out;
-}
-
-/* 활성화된 메뉴 (Active State - 시안의 대시보드 박스 효과) */
-.host-nav a.active {
-  background-color: #eef3ef !important;
-  color: #4d7764 !important;
-  font-weight: 400;
-}
-
-.host-nav a.active svg {
-  stroke: #4d7764 !important;
-}
-
-/* 하단 부가 링크 및 안내 영역 */
-.host-side-footer {
-  padding: 26px 8px;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.host-scope-notice {
-  font-size: 12px;
-  color: #7b828a;
-}
-
-/* 4. 우측 콘텐츠 영역 */
-.host-main {
-  flex: 1;
-  padding: 32px 40px;
-  background-color: #ffffff;
-  min-width: 0;
-  box-sizing: border-box;
-}
-
-/* 반응형 모바일/태블릿 대응 */
-@media (max-width: 860px) {
-  .host-body {
-    flex-direction: column;
-  }
-  .host-side {
-    width: 100%;
-    min-width: 100%;
-    border-right: none;
-    border-bottom: 1px solid #e5e7eb;
-    padding: 16px;
-  }
-  .host-nav {
-    flex-direction: row;
-    flex-wrap: wrap;
-    gap: 6px;
-  }
-  .host-nav a,
-  .host-nav button {
-    width: auto;
-    padding: 8px 12px;
-  }
-}
-
-/* ==========================================================================
-   호스트 내 숙소 목록 페이지 (HostAccommodationsPage) 스타일
-   ========================================================================== */
-
-.host-accommodations-page {
-  padding: 8px 0 24px;
-}
-
-.host-page-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  margin-bottom: 28px;
-  gap: 16px;
-}
-
-.host-page-header h2 {
-  margin: 0 0 6px 0;
-  font-size: 24px;
-  font-weight: 700;
-  color: #111827;
-}
-
-.host-page-header p {
-  margin: 0;
-  color: #6b7280;
-  font-size: 14px;
-}
-
-.btn-host-new {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  background-color: #4d7764;
-  color: #ffffff;
-  padding: 10px 18px;
-  border-radius: 6px;
-  text-decoration: none;
-  font-size: 14px;
-  font-weight: 500;
-  white-space: nowrap;
-  transition: background-color 0.15s;
-}
-
-.btn-host-new:hover {
-  background-color: #3f6252;
-}
-
-/* 필터 바 & 검색창 */
-.host-filter-bar {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 12px;
-  margin-bottom: 20px;
-  padding-bottom: 16px;
-  border-bottom: 1px solid #e5e7eb;
-}
-
-.host-filter-chips {
-  display: flex;
-  gap: 8px;
-  flex-wrap: wrap;
-}
-
-.filter-chip {
-  border: 1px solid #e5e7eb;
-  background-color: #ffffff;
-  color: #6b7280;
-  padding: 6px 14px;
-  border-radius: 16px;
-  font-size: 13px;
-  cursor: pointer;
-  font-weight: 400;
-  transition: all 0.15s ease;
-}
-
-.filter-chip:hover {
-  border-color: #d1d5db;
-  color: #374151;
-}
-
-.filter-chip.active {
-  border-color: #4d7764;
-  background-color: #eef3ef;
-  color: #4d7764;
-  font-weight: 600;
-}
-
-.host-search-box {
-  position: relative;
-  min-width: 220px;
-}
-
-.host-search-input {
-  width: 100%;
-  padding: 8px 12px 8px 34px;
-  font-size: 13px;
-  border: 1px solid #d1d5db;
-  border-radius: 6px;
-  outline: none;
-  box-sizing: border-box;
-  transition: border-color 0.15s;
-}
-
-.host-search-input:focus {
-  border-color: #4d7764;
-}
-
-.host-search-icon {
-  position: absolute;
-  left: 10px;
-  top: 50%;
-  transform: translateY(-50%);
-  color: #9ca3af;
-  font-size: 14px;
-  pointer-events: none;
-}
-
-/* 검색 결과 없음 */
-.host-no-results {
-  padding: 60px 0;
-  text-align: center;
-  color: #6b7280;
-  font-size: 14px;
-}
-
-/* 숙소 카드 목록 */
-.host-accommodation-list {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-}
-
-.host-card-item {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 20px;
-  border: 1px solid #e5e7eb;
-  border-radius: 10px;
-  background-color: #ffffff;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
-  transition: border-color 0.15s ease, box-shadow 0.15s ease;
-}
-
-.host-card-item:hover {
-  border-color: #d1d5db;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
-}
-
-.host-card-info {
-  display: flex;
-  align-items: center;
-  gap: 20px;
-  min-width: 0;
-}
-
-.host-card-thumbnail {
-  width: 120px;
-  height: 84px;
-  border-radius: 8px;
-  object-fit: cover;
-  flex-shrink: 0;
-  background-color: #f3f4f6;
-}
-
-.host-card-details {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  min-width: 0;
-}
-
-.host-card-title-row {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.host-card-title {
-  margin: 0;
-  font-size: 17px;
-  font-weight: 600;
-  color: #111827;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.host-card-meta {
-  color: #6b7280;
-  font-size: 13px;
-}
-
-.host-card-guide {
-  font-size: 12px;
-  margin-top: 2px;
-}
-
-.host-card-guide.ready {
-  color: #2563eb;
-}
-
-.host-card-guide.warn {
-  color: #dc2626;
-}
-
-/* 상태 뱃지 */
+/* 공개 상태 배지 (reservation 화면도 이 클래스를 쓴다) */
 .badge {
   font-size: 11px;
   font-weight: 600;
@@ -444,31 +23,892 @@
   color: #6b7280;
 }
 
-/* 관리 액션 버튼 */
-.host-card-actions {
+/* ==========================================================================
+   호스트 센터 V2 레이아웃 (HostLayout, pen.dev "Host V2" 시안)
+   색·메뉴 크기는 HostLayout의 antd 테마에, 나머지 배치는 여기에 둔다
+   ========================================================================== */
+
+.host-v2 {
+  min-height: 100vh;
+  color: #30363d;
+}
+
+/* 상단 헤더 */
+.host-v2-header {
   display: flex;
   align-items: center;
-  gap: 10px;
-  flex-shrink: 0;
+  justify-content: space-between;
+  border-bottom: 1px solid #e5e7eb;
+  line-height: normal;
 }
 
-.btn-host-manage {
+.host-v2-brand {
+  display: flex;
+  align-items: baseline;
+  gap: 20px;
+  color: #30363d;
+  text-decoration: none;
+}
+
+.host-v2-brand strong {
+  font-size: 30px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.host-v2-brand span,
+.host-v2-profile-brand span {
+  font-size: 12px;
+  color: #7b828a;
+  letter-spacing: 1.3px;
+}
+
+.host-v2-user {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  font-size: 13px;
+  color: #7b828a;
+}
+
+.host-v2-user > span {
+  color: #30363d;
+}
+
+.host-v2-logout {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #7b828a;
+  text-decoration: none;
+}
+
+.host-v2-logout:hover {
+  color: #30363d;
+}
+
+/* 왼쪽 사이드바 */
+.host-v2-sider {
+  border-right: 1px solid #e5e7eb;
+}
+
+.host-v2-sider-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  min-height: calc(100vh - 80px);
+  padding: 26px 16px;
+  box-sizing: border-box;
+}
+
+.host-v2-sider .ant-menu {
+  border-inline-end: 0 !important;
+  background: transparent;
+}
+
+.host-v2-sider .ant-menu-item-group-title {
+  padding: 0 0 8px;
+}
+
+.host-v2-sider .ant-menu-item-selected {
+  font-weight: 700;
+}
+
+.host-v2-sider .ant-menu-item .ant-menu-item-icon {
+  color: #7b828a;
+}
+
+.host-v2-sider .ant-menu-item-selected .ant-menu-item-icon {
+  color: #4d7764;
+}
+
+/* 프로필 */
+.host-v2-profile {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 6px;
+}
+
+.host-v2-avatar.ant-avatar {
+  background: #eef3ef;
+  color: #4d7764;
+  font-size: 15px;
+}
+
+.host-v2-profile-brand {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+}
+
+.host-v2-profile-brand strong {
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.host-v2-profile-name {
+  font-size: 15px;
+}
+
+/* 숙소별 관리 그룹 */
+.host-v2-stay-group {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 10px;
+  border-radius: 10px;
+  background: #fafbfa;
+}
+
+.host-v2-group-label {
+  padding-bottom: 6px;
+  font-size: 12px;
+  color: #7b828a;
+}
+
+.host-v2-stay-select.ant-select {
+  width: 100%;
+  height: 42px;
+}
+
+.host-v2-stay-box {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  height: 42px;
+  padding: 0 12px;
+  border: 1px solid #d4d8dc;
+  border-radius: 8px;
+  background: #ffffff;
+  font-size: 14px;
+}
+
+.host-v2-stay-box.is-muted {
+  color: #a9aeb3;
+}
+
+.host-v2-stay-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.host-v2-stay-icon {
+  flex-shrink: 0;
+  color: #4d7764;
+}
+
+.host-v2-stay-box .host-v2-stay-icon + .host-v2-stay-name {
+  flex: 1;
+}
+
+.host-v2-stay-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.host-v2-stay-meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 4px 10px;
+  font-size: 12px;
+  color: #7b828a;
+}
+
+.host-v2-stay-meta .ant-tag {
+  margin: 0;
+  border-radius: 999px;
+}
+
+.host-v2-stay-option .host-v2-stay-meta {
+  padding: 2px 0 0;
+}
+
+.host-v2-stay-popup-title {
+  padding: 8px 12px 6px;
+  font-size: 12px;
+  color: #7b828a;
+}
+
+.host-v2-stay-new {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 4px;
+  padding: 10px 12px;
+  border-top: 1px solid #e5e7eb;
+  color: #4d7764;
+  font-size: 13px;
+  text-decoration: none;
+}
+
+.host-v2-stay-empty {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-bottom: 8px;
+}
+
+.host-v2-stay-empty p {
+  margin: 4px 4px 0;
+  font-size: 12px;
+  color: #7b828a;
+}
+
+.host-v2-stay-empty a {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin: 0 4px;
+  font-size: 13px;
+  color: #4d7764;
+  text-decoration: none;
+}
+
+/* 하단 접근 범위 안내 */
+.host-v2-scope {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: auto;
+  padding: 0 6px;
+  font-size: 12px;
+  color: #7b828a;
+}
+
+/* 본문 */
+.host-v2-content {
+  min-width: 0;
+  padding: 32px 40px;
+}
+
+/* ==========================================================================
+   호스트 V2 공통 화면 요소 (페이지 머리, 안내, 폼 배치)
+   ========================================================================== */
+
+.host-v2-page {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  max-width: 1240px;
+}
+
+.host-v2-banner-link {
   display: inline-flex;
   align-items: center;
-  justify-content: center;
-  padding: 8px 18px;
-  font-size: 13px;
-  font-weight: 500;
-  color: #374151;
-  background-color: #f9fafb;
-  border: 1px solid #d1d5db;
-  border-radius: 6px;
-  text-decoration: none;
-  transition: all 0.15s ease;
+  gap: 4px;
+  white-space: nowrap;
 }
 
-.btn-host-manage:hover {
-  background-color: #f3f4f6;
-  border-color: #9ca3af;
-  color: #111827;
+.host-v2-page-header {
+  display: flex;
+  flex-direction: column;
+  /*전역 header 스타일(사이트 상단 헤더용) 덮어쓰기*/
+  align-items: stretch; /* 가운데 정렬 해제 */
+  justify-content: flex-start; /* 경로·제목 사이 벌어짐 해제 */
+  min-height: 0; /* 96px 최소 높이 해제 */
+  padding: 0; /* 위 20px·좌우 64px 여백 해제 */
+  border-bottom: none;
+  gap: 12px;
+}
+
+/* 전역 header button 규칙이 antd 버튼 글자 크기를 바꾸지 않게 한다 */
+.host-v2-page-header .host-v2-title-extra button {
+  font-size: inherit;
+}
+
+.host-v2-title-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.host-v2-title {
+  margin: 0;
+  font-size: 28px;
+  font-weight: 700;
+  color: #30363d;
+}
+
+.host-v2-description {
+  margin: 6px 0 0;
+  font-size: 14px;
+  color: #7b828a;
+}
+
+.host-v2-title-extra {
+  display: flex;
+  gap: 8px;
+}
+
+.host-v2-count {
+  display: inline-block;
+  min-width: 28px;
+  padding: 0 8px;
+  border-radius: 999px;
+  background: #eef3ef;
+  color: #4d7764;
+  font-size: 14px;
+  text-align: center;
+  vertical-align: middle;
+}
+
+.host-v2-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.host-v2-search.ant-input-affix-wrapper {
+  flex: 1;
+  min-width: 240px;
+}
+
+.host-v2-filter-select.ant-select {
+  min-width: 150px;
+}
+
+.host-v2-muted {
+  color: #7b828a;
+}
+
+.host-v2-warn {
+  color: #b0443c;
+}
+
+.host-v2-hint {
+  margin: 0 0 12px;
+  font-size: 13px;
+  color: #7b828a;
+}
+
+.host-v2-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 0;
+  padding: 14px 16px;
+  border-radius: 10px;
+  background: #f7f8f7;
+  font-size: 13px;
+  color: #7b828a;
+}
+
+.host-v2-note svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.host-v2-full {
+  width: 100%;
+}
+
+.host-v2-gap-top {
+  margin-top: 16px;
+}
+
+.host-v2-gap-bottom {
+  margin-bottom: 16px;
+}
+
+.host-v2-icon-title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0 0 6px;
+}
+
+.host-v2-section-title {
+  margin: 24px 0 8px;
+  font-size: 14px;
+}
+
+/* 폼 화면: 왼쪽 입력, 오른쪽 안내 */
+.host-v2-form-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  gap: 24px;
+  align-items: start;
+}
+
+.host-v2-form-main {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+
+.host-v2-form-side {
+  position: sticky;
+  top: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.host-v2-form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.host-v2-section-head {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.host-v2-section-no {
+  font-size: 13px;
+  font-weight: 700;
+  color: #4d7764;
+}
+
+.host-v2-room-card {
+  margin-bottom: 12px;
+}
+
+.host-v2-checklist,
+.host-v2-steps,
+.host-v2-todo {
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 13px;
+}
+
+.host-v2-checklist li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #7b828a;
+}
+
+.host-v2-checklist li.is-done {
+  color: #4d7764;
+}
+
+.host-v2-steps {
+  padding-left: 18px;
+  list-style: decimal;
+  color: #7b828a;
+}
+
+.host-v2-todo li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.host-v2-upload-button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: #7b828a;
+}
+
+/* 표 */
+.host-v2-cell-main {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.host-v2-room-thumb {
+  width: 48px;
+  height: 36px;
+  border-radius: 6px;
+  object-fit: cover;
+}
+
+.host-v2-cell-stack {
+  display: flex;
+  flex-direction: column;
+}
+
+.host-v2-cell-stack small {
+  color: #7b828a;
+}
+
+.host-v2-clickable-row {
+  cursor: pointer;
+}
+
+.host-v2-date-filter {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+  font-size: 13px;
+  color: #7b828a;
+}
+
+.host-v2-date-filter .ant-input {
+  width: 150px;
+}
+
+/* 내 숙소 목록 카드 */
+.host-v2-stay-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.host-v2-stay-card {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 16px;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+}
+
+.host-v2-stay-card-photo {
+  width: 128px;
+  height: 88px;
+  flex-shrink: 0;
+  border-radius: 8px;
+  object-fit: cover;
+  background: #f7f8f7;
+}
+
+.host-v2-stay-card-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.host-v2-stay-card-body p {
+  margin: 4px 0 0;
+  font-size: 13px;
+}
+
+.host-v2-stay-card-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 16px;
+}
+
+.host-v2-stay-card-actions {
+  display: flex;
+  gap: 8px;
+}
+
+/* 숙소 상태 카드 (정보 수정) */
+.host-v2-status-card .ant-alert {
+  margin-top: 12px;
+}
+
+.host-v2-status-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.host-v2-status-row p {
+  margin: 4px 0 0;
+  font-size: 13px;
+}
+
+.host-v2-status-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* 대시보드 */
+.host-v2-stat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 12px;
+}
+
+/* 요금 및 재고 달력 표 */
+.host-v2-selection {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 8px;
+  background: #eef3ef;
+  color: #4d7764;
+  font-size: 13px;
+}
+
+.host-v2-rate-room-select.ant-select {
+  min-width: 220px;
+}
+
+/* 달력 + 오른쪽 편집 패널 (V1 Should 14 시안) */
+.host-v2-rate-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  gap: 24px;
+  align-items: start;
+}
+
+.host-v2-cal {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  user-select: none;
+}
+
+.host-v2-cal-weekdays,
+.host-v2-cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.host-v2-cal-weekdays span {
+  font-size: 12px;
+  color: #7b828a;
+  text-align: center;
+}
+
+.host-v2-cal-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  min-height: 86px;
+  padding: 9px;
+  border: 1px solid #e5e7eb;
+  border-radius: 5px;
+  background: #ffffff;
+  text-align: left;
+}
+
+button.host-v2-cal-cell {
+  cursor: pointer;
+}
+
+/* 전역 button:hover 투명도 대신 테두리로 표시한다 */
+button.host-v2-cal-cell:hover {
+  opacity: 1;
+  border-color: #a9c2b3;
+}
+
+.host-v2-cal-cell.is-blank {
+  background: #fafafa;
+}
+
+.host-v2-cal-cell.is-inactive {
+  background: #f7f7f8;
+}
+
+button.host-v2-cal-cell.is-past {
+  cursor: default;
+  opacity: 0.5;
+}
+
+button.host-v2-cal-cell.is-past:hover {
+  border-color: #e5e7eb;
+}
+
+.host-v2-cal-cell.is-selected,
+button.host-v2-cal-cell.is-selected:hover {
+  border-color: #4d7764;
+  background: #edf4ee;
+}
+
+.host-v2-cal-day {
+  font-size: 13px;
+  color: #30363d;
+}
+
+.host-v2-cal-day.is-sat,
+.host-v2-cal-weekdays .is-sat {
+  color: #4a6fa5;
+}
+
+.host-v2-cal-day.is-sun,
+.host-v2-cal-weekdays .is-sun {
+  color: #b0443c;
+}
+
+.host-v2-cal-cell small {
+  font-size: 11px;
+  line-height: 1.2;
+}
+
+.host-v2-cal-price {
+  color: #7b828a;
+}
+
+.host-v2-cal-cell .is-ok,
+.host-v2-legend .is-ok {
+  color: #4d7764;
+}
+
+.host-v2-cal-cell .is-danger,
+.host-v2-legend .is-danger {
+  color: #b05252;
+}
+
+.host-v2-rate-panel {
+  position: sticky;
+  top: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.host-v2-rate-panel.is-empty {
+  align-items: center;
+  justify-content: center;
+  min-height: 240px;
+  border: 1px dashed #e5e7eb;
+  border-radius: 8px;
+  color: #7b828a;
+  font-size: 13px;
+  text-align: center;
+}
+
+.host-v2-rate-panel-title {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 700;
+  color: #30363d;
+}
+
+.host-v2-rate-panel-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+  font-size: 13px;
+  color: #7b828a;
+}
+
+.host-v2-rate-panel-facts {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0 0 20px;
+  padding: 12px 14px;
+  border-radius: 6px;
+  background: #f7f8f7;
+  font-size: 13px;
+}
+
+.host-v2-rate-panel-facts div {
+  display: flex;
+  justify-content: space-between;
+}
+
+.host-v2-rate-panel-facts dt {
+  color: #7b828a;
+}
+
+.host-v2-rate-panel-facts dd {
+  margin: 0;
+  color: #30363d;
+}
+
+.host-v2-rate-note {
+  padding: 18px;
+  border-radius: 6px;
+  background: #f1f6f3;
+}
+
+.host-v2-rate-note strong {
+  font-weight: 400;
+  font-size: 15px;
+  color: #4d7764;
+}
+
+.host-v2-rate-note p {
+  margin: 8px 0 0;
+  font-size: 13px;
+  line-height: 1.7;
+  color: #7b828a;
+}
+
+.host-v2-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  font-size: 12px;
+  color: #7b828a;
+}
+
+.host-v2-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.host-v2-legend i {
+  width: 12px;
+  height: 12px;
+  border: 1px solid #e5e7eb;
+  border-radius: 3px;
+  background: #ffffff;
+}
+
+.host-v2-legend i.is-selected {
+  background: #dce8e0;
+}
+
+.host-v2-legend i.is-inactive {
+  background: #f7f7f8;
+}
+
+/* 호스트 등록 (사이드바 없는 단독 화면) */
+.host-v2-onboarding {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 40px 24px 64px;
+  color: #30363d;
+}
+
+.host-v2-onboarding .host-v2-brand {
+  margin-bottom: 32px;
+}
+
+.host-v2-onboarding-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  gap: 24px;
+  align-items: start;
+  margin-top: 24px;
+}
+
+@media (max-width: 1080px) {
+  .host-v2-form-grid,
+  .host-v2-onboarding-grid,
+  .host-v2-rate-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .host-v2-form-side,
+  .host-v2-rate-panel {
+    position: static;
+  }
+
+  .host-v2-stay-card {
+    flex-wrap: wrap;
+  }
 }

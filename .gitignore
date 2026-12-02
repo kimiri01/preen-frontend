@@ -12,3 +12,5 @@ preen_screens.html
 capture_all.js
 generate_pdf.js
 *.png
+
+.pen/

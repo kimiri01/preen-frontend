@@ -1,8 +1,6 @@
+import { ComingSoon } from '@/common/components/Screens'
+
+/** 백엔드 API가 생기기 전까지 준비 중 화면 */
 export function HostInquiriesPage() {
-  return (
-    <div className="host-page">
-      <h2>고객 문의</h2>
-      <p>고객 문의 및 답변 관리 페이지입니다.</p>
-    </div>
-  )
+  return <ComingSoon title="고객 문의" />
 }
