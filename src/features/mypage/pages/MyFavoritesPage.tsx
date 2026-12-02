@@ -38,7 +38,8 @@ export function MyFavoritesPage() {
             empty={
               <div className="mypage-trip-empty">
                 <p>
-                  아직 찜한 숙소가 없어요. 관심 있는 숙소의 하트를 눌러 찜해 주세요.
+                  아직 찜한 숙소가 없어요. 관심 있는 숙소의 하트를 눌러 찜해
+                  주세요.
                 </p>
                 <Link className="btn btn-small" to="/accommodations">
                   숙소 둘러보기
