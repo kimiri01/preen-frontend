@@ -7,7 +7,6 @@ import {
 } from '@tanstack/react-query'
 import { parseKstDateTime } from '@/common/utils/date'
 import { useLoginSession } from '@/features/auth/public'
-import { inventoryKeys } from '@/features/reservation/tempUtils'
 import { reservationApi } from '@/features/reservation/api/reservationApi'
 import { reservationKeys } from '@/features/reservation/queryKeys'
 import type {
