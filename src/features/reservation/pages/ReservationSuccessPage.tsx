@@ -39,6 +39,17 @@ export function ReservationSuccessPage() {
 }
 
 function ReservationSuccess({ reservation }: { reservation: Reservation }) {
+  if (reservation.status !== 'CONFIRMED' && reservation.status !== 'COMPLETED') {
+    return (
+      <main className="narrow">
+        <EmptyState
+          title="예약 확정 상태를 확인할 수 없어요."
+          action={<Link className="btn" to={`/me/reservations/${reservation.id}`}>예약 상세 보기</Link>}
+        />
+      </main>
+    )
+  }
+
   return (
     <main className="checkout">
       <div className="checkout-heading">
@@ -80,9 +91,7 @@ function ReservationSuccess({ reservation }: { reservation: Reservation }) {
             <div>
               <dt>예약 상태</dt>
               <dd style={{ color: '#4d7764', fontWeight: 500 }}>
-                {reservation.status === 'CONFIRMED' || reservation.status === 'COMPLETED'
-                  ? '예약 확정'
-                  : reservation.status}
+                예약 확정
               </dd>
             </div>
             <div>
@@ -92,14 +101,12 @@ function ReservationSuccess({ reservation }: { reservation: Reservation }) {
                 {reservation.guestPhone && ` · ${reservation.guestPhone}`}
               </dd>
             </div>
-            <div>
-              <dt>결제 수단</dt>
-              <dd>신용카드 · 일시불</dd>
-            </div>
-            <div>
-              <dt>결제 완료 시각</dt>
-              <dd>{formatDateTime(reservation.createdAt)}</dd>
-            </div>
+            {reservation.approvedAt && (
+              <div>
+                <dt>결제 완료 시각</dt>
+                <dd>{formatDateTime(reservation.approvedAt)}</dd>
+              </div>
+            )}
           </dl>
 
           <div className="checkout-note" style={{ width: '100%' }}>

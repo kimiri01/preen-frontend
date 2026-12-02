@@ -54,6 +54,7 @@ export interface Reservation {
   holdExpiresAt?: string
   cancelledAt?: string
   createdAt: string
+  approvedAt?: string | null
   priceItems: PriceItem[]
   refundPolicy?: RefundPolicySnapshot
 }
