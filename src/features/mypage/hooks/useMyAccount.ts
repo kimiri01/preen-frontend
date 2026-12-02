@@ -1,12 +1,15 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
-import { clearLoginSession } from '@/features/auth/public'
+import { clearLoginSession, useLoginSession } from '@/features/auth/public'
 import { myPageApi } from '@/features/mypage/api/myPageApi'
 import { myPageKeys } from '@/features/mypage/queryKeys'
 
 export function useMyProfile() {
+  const { member } = useLoginSession()
+  const userId = member?.userId ?? null
   return useQuery({
-    queryKey: myPageKeys.profile(),
+    queryKey: myPageKeys.profile(userId ?? 0),
     queryFn: myPageApi.profile,
+    enabled: userId !== null,
     staleTime: 0,
   })
 }
@@ -14,12 +17,16 @@ export function useMyProfile() {
 /** 내 정보 저장. 성공하면 마이페이지 인사말(이름)도 새로 불러온다. */
 export function useUpdateMyProfile() {
   const queryClient = useQueryClient()
+  const { member } = useLoginSession()
+  const userId = member?.userId ?? 0
   return useMutation({
     mutationFn: myPageApi.updateProfile,
     retry: false,
     onSuccess: (profile) => {
-      queryClient.setQueryData(myPageKeys.profile(), profile)
-      void queryClient.invalidateQueries({ queryKey: myPageKeys.summary() })
+      queryClient.setQueryData(myPageKeys.profile(userId), profile)
+      void queryClient.invalidateQueries({
+        queryKey: myPageKeys.summary(userId),
+      })
     },
   })
 }
