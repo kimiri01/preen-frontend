@@ -20,25 +20,7 @@ interface PreparePaymentResponse {
   orderName: string
 }
 
-export interface PaymentReservationSummary {
-  accommodationName: string
-  roomName: string
-  checkIn: string
-  checkOut: string
-  guestCount: number
-  totalPrice: number
-  status: string
-  holdExpiresAt?: string
-}
-
 export const paymentApi = {
-  getReservation(reservationId: number) {
-    return http.get<PaymentReservationSummary>(
-      `/api/reservations/${reservationId}`,
-      { auth: true },
-    )
-  },
-
   prepare(reservationId: number) {
     return http.post<PreparePaymentResponse>(
       '/api/payments/prepare',

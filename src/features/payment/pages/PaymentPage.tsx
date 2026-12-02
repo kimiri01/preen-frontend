@@ -1,15 +1,15 @@
 import { useRef, useState } from 'react'
-import { useQuery } from '@tanstack/react-query'
 import { Link, useParams } from 'react-router-dom'
 import { QueryPage } from '@/common/components/QueryPage'
 import { NotFoundView } from '@/common/components/Screens'
 import { EmptyState } from '@/common/components/StatusViews'
 import { getErrorMessage } from '@/common/http'
 import { useLoginSession } from '@/features/auth/public'
-import { paymentApi, type PaymentReservationSummary } from '@/features/payment/api/paymentApi'
+import { paymentErrorMessages } from '@/features/payment/errorMessages'
 import { PreparePaymentButton } from '@/features/payment/components/PreparePaymentButton'
 import { usePreparePayment } from '@/features/payment/hooks/usePreparePayment'
 import { useTossPaymentWidgets } from '@/features/payment/hooks/useTossPaymentWidgets'
+import { useReservation, type Reservation } from '@/features/reservation/public'
 import './payment-page.css'
 
 const formatAmount = (amount: number) => `${amount.toLocaleString('ko-KR')}원`
@@ -17,47 +17,22 @@ const formatAmount = (amount: number) => `${amount.toLocaleString('ko-KR')}원`
 export function PaymentPage() {
   const { id } = useParams()
   const reservationId = Number(id)
-  const { member, restoring } = useLoginSession()
+  const { member } = useLoginSession()
 
   if (!/^[1-9]\d*$/.test(id ?? '') || !Number.isSafeInteger(reservationId)) {
     return <NotFoundView />
   }
-  if (restoring) {
-    return (
-      <p className="payment-checkout" role="status">
-        로그인 정보를 확인하는 중…
-      </p>
-    )
-  }
-  if (!member) {
-    return (
-      <section className="payment-checkout">
-        <p>예약을 결제하려면 로그인해 주세요.</p>
-        <Link to="/login">로그인</Link>
-      </section>
-    )
-  }
 
   return (
     <PaymentCheckout
-      key={`${member.userId}:${reservationId}`}
+      key={`${member?.userId}:${reservationId}`}
       reservationId={reservationId}
-      userId={member.userId}
     />
   )
 }
 
-function PaymentCheckout({
-  reservationId,
-  userId,
-}: {
-  reservationId: number
-  userId: number
-}) {
-  const reservationQuery = useQuery({
-    queryKey: ['payment', 'reservation', reservationId, userId],
-    queryFn: () => paymentApi.getReservation(reservationId),
-  })
+function PaymentCheckout({ reservationId }: { reservationId: number }) {
+  const reservationQuery = useReservation(reservationId)
   return (
     <QueryPage
       query={reservationQuery}
@@ -81,7 +56,7 @@ function PaymentForm({
   reservation,
 }: {
   reservationId: number
-  reservation: PaymentReservationSummary
+  reservation: Reservation
 }) {
   const preparePayment = usePreparePayment()
   const canPrepare = reservation.status === 'PENDING'
@@ -175,7 +150,9 @@ function PaymentForm({
             <p role="status">현재 상태에서는 결제를 진행할 수 없어요.</p>
           )}
           {preparePayment.isError && (
-            <p role="alert">{getErrorMessage(preparePayment.error)}</p>
+            <p role="alert">
+              {getErrorMessage(preparePayment.error, paymentErrorMessages)}
+            </p>
           )}
           {!preparePayment.isError && requestError && (
             <p role="alert">{requestError}</p>

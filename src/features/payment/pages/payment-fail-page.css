@@ -1,0 +1,50 @@
+.payment-failure {
+  display: flex;
+  min-height: 420px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.payment-failure__icon {
+  display: grid;
+  width: 48px;
+  height: 48px;
+  place-items: center;
+  border: 3px solid currentColor;
+  border-radius: 50%;
+  font-size: 28px;
+  line-height: 1;
+}
+
+.payment-failure h2 {
+  margin: 0;
+  font-size: 28px;
+}
+
+.payment-failure p {
+  margin: 0;
+}
+
+.payment-failure__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+
+.payment-failure__actions .payment-checkout__button {
+  width: auto;
+  margin: 0;
+  padding: 14px 22px;
+  text-decoration: none;
+}
+
+.payment-failure__actions .payment-failure__secondary {
+  border: 1px solid #e5e7eb;
+  background: #fff;
+  color: #30363d;
+}
