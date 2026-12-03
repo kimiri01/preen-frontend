@@ -5,7 +5,8 @@ export const GENERIC_ERROR_MESSAGE = '잠시 후 다시 시도해 주세요.'
 /** 서버 응답이 없을 때 쓰는 문구 */
 const clientErrorMessages: Record<string, string> = {
   [CLIENT_ERROR_CODE.NETWORK_ERROR]: '네트워크 연결을 확인해 주세요.',
-  [CLIENT_ERROR_CODE.TIMEOUT]: '응답이 늦어지고 있어요. 잠시 후 다시 시도해 주세요.',
+  [CLIENT_ERROR_CODE.TIMEOUT]:
+    '응답이 늦어지고 있어요. 잠시 후 다시 시도해 주세요.',
   [CLIENT_ERROR_CODE.CANCELED]: '요청이 취소되었습니다.',
   [CLIENT_ERROR_CODE.INVALID_RESPONSE]: GENERIC_ERROR_MESSAGE,
   [CLIENT_ERROR_CODE.UNKNOWN]: GENERIC_ERROR_MESSAGE,
@@ -33,17 +34,15 @@ export const commonErrorMessages: Record<string, string> = {
   IMAGE_TOO_LARGE: '5MB 이하의 이미지만 올릴 수 있습니다.',
 }
 
-
-
 export function getErrorMessage(
-    error: unknown,
-    messages: Record<string, string> ={},
+  error: unknown,
+  messages: Record<string, string> = {},
 ): string {
-    // http 밖에서 난 에러(코드 버그 등)는 일반 문구
-    if(!isApiError(error)) return GENERIC_ERROR_MESSAGE
+  // http 밖에서 난 에러(코드 버그 등)는 일반 문구
+  if (!isApiError(error)) return GENERIC_ERROR_MESSAGE
 
-    const {code, status, message } = error
-    if(status ===0) return clientErrorMessages[code] ?? GENERIC_ERROR_MESSAGE
+  const { code, status, message } = error
+  if (status === 0) return clientErrorMessages[code] ?? GENERIC_ERROR_MESSAGE
 
   const mapped = messages[code] ?? commonErrorMessages[code]
   if (mapped) return mapped
@@ -74,4 +73,3 @@ export function fieldErrorsOf(error: unknown): Record<string, string> {
 }
 
 export type { ApiError }
-

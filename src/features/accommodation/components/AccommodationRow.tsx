@@ -55,7 +55,8 @@ export function AccommodationRow({
       </div>
       <div className="stay-row-info">
         <small>
-          {toRegionLabel(accommodation.regionId, accommodation.regionName)} · {accommodation.categoryName}
+          {toRegionLabel(accommodation.regionId, accommodation.regionName)} ·{' '}
+          {accommodation.categoryName}
         </small>
         <h3>
           <Link to={to}>{accommodation.name}</Link>

@@ -6,8 +6,7 @@ import { AccommodationRow } from '@/features/accommodation/components/Accommodat
 // import { CategoryTiles } from '@/features/accommodation/components/CategoryTiles'
 import { SearchBar } from '@/features/accommodation/components/SearchBar'
 import { useFavoriteBinding } from '@/features/accommodation/favoriteBinding'
-import {
-  useAccommodationSearch} from '@/features/accommodation/hooks/useAccommodationSearch'
+import { useAccommodationSearch } from '@/features/accommodation/hooks/useAccommodationSearch'
 
 import { useCategories } from '@/features/accommodation/hooks/useCategories'
 import { useRegions } from '@/features/accommodation/hooks/useRegions'
@@ -40,7 +39,6 @@ export function toSearchRequest(c: SearchConditions): SearchRequest {
   }
 }
 
-
 const ALL_HEADING = {
   title: '전체 숙소',
   description:
@@ -53,8 +51,7 @@ const WEEKEND_HEADING = {
 }
 const REGION_HEADING = {
   title: '지역으로 찾기',
-  description:
-    '떠나고 싶은 지역을 먼저 고르고, 그 지역의 숙소를 비교해보세요.',
+  description: '떠나고 싶은 지역을 먼저 고르고, 그 지역의 숙소를 비교해보세요.',
 }
 /** 시안의 유형별 소개 문구. 이름이 없는 카테고리는 기본 문구를 쓴다. */
 const CATEGORY_DESCRIPTIONS: Record<string, string> = {
@@ -84,9 +81,8 @@ export function AccommodationListPage() {
     : region
   const provinces = regions.data?.filter((item) => !item.parentId) ?? []
   const districts =
-    regions.data?.filter(
-      (item) => province && item.parentId === province.id,
-    ) ?? []
+    regions.data?.filter((item) => province && item.parentId === province.id) ??
+    []
 
   const heading =
     conditions.view === 'weekend'
@@ -106,7 +102,9 @@ export function AccommodationListPage() {
       ? '이번 주말'
       : !conditions.view && category
         ? category.name
-        : (region ? regionLabel(region) : '전체 지역')
+        : region
+          ? regionLabel(region)
+          : '전체 지역'
 
   const unsupported =
     !SERVER_SUPPORTS_KEYWORD_AND_DATES &&
@@ -286,9 +284,7 @@ export function AccommodationListPage() {
           >
             <ul
               className={
-                query.isPlaceholderData
-                  ? 'plain-list is-stale'
-                  : 'plain-list'
+                query.isPlaceholderData ? 'plain-list is-stale' : 'plain-list'
               }
             >
               {items.map((accommodation) => (

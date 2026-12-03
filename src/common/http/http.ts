@@ -1,8 +1,7 @@
-import {request} from './client'
+import { request } from './client'
 import type { HttpRequestOptions } from './types'
 
 type Options = Omit<HttpRequestOptions, 'method' | 'body'>
-
 
 export const http = {
   get: <T>(path: string, options?: Options) =>

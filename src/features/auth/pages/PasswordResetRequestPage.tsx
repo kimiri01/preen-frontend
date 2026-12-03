@@ -7,7 +7,10 @@ import { requestPasswordReset } from '@/features/auth/api/passwordReset'
 import '@/features/auth/login.css'
 
 export function PasswordResetRequestPage() {
-  const request = useMutation({ mutationFn: requestPasswordReset, retry: false })
+  const request = useMutation({
+    mutationFn: requestPasswordReset,
+    retry: false,
+  })
 
   function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
@@ -22,7 +25,9 @@ export function PasswordResetRequestPage() {
   return (
     <main className="login-page">
       <h2>비밀번호 재설정</h2>
-      <p className="login-description">가입한 이메일로 재설정 링크를 보내드려요.</p>
+      <p className="login-description">
+        가입한 이메일로 재설정 링크를 보내드려요.
+      </p>
 
       <form className="login-form" onSubmit={submit}>
         <label>
@@ -36,12 +41,17 @@ export function PasswordResetRequestPage() {
             placeholder="preen@example.com"
           />
         </label>
-        <button className="login-primary" type="submit" disabled={request.isPending}>
+        <button
+          className="login-primary"
+          type="submit"
+          disabled={request.isPending}
+        >
           {request.isPending ? '보내는 중…' : '재설정 링크 보내기'}
         </button>
         {request.isSuccess && (
           <p className="login-description" role="status">
-            가입된 이메일이라면 재설정 링크를 보내드렸어요. 받은편지함을 확인해 주세요.
+            가입된 이메일이라면 재설정 링크를 보내드렸어요. 받은편지함을 확인해
+            주세요.
           </p>
         )}
         {request.isError && (
