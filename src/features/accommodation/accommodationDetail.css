@@ -50,7 +50,7 @@
 /* 유형/지역 · 이름 · 주소 */
 .stay-detail-summary {
   padding-bottom: 28px;
-  border-bottom: 1px solid var(--border);
+  /* border-bottom: 1px solid var(--border); */
 }
 .stay-detail-summary h1 {
   margin: 8px 0;
@@ -118,11 +118,227 @@
   font-weight: 700;
 }
 
+
+
+/* 숙박 일정·인원 선택 */
+.stay-search {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.stay-search-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.stay-search-head h2 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 400;
+}
+.stay-search-fields {
+  display: flex;
+  align-items: flex-end;
+  gap: 16px;
+}
+.stay-search-fields label {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  gap: 8px;
+}
+.stay-search-fields small {
+  font-size: 13px;
+}
+.stay-search-fields input,
+.stay-search-fields select {
+  padding: 14px 16px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font: inherit;
+  font-size: 15px;
+  color: var(--text);
+  background: var(--paper);
+}
+.stay-search-submit {
+  flex-shrink: 0;
+  padding: 14px 22px;
+  border-radius: 7px;
+  font-size: 15px;
+  color: #fff;
+  background: var(--text);
+}
+.stay-search-submit:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* 객실 선택 */
+.stay-detail-rooms {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* 객실 카드 */
+.stay-rooms-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 16px;
+}
+.stay-rooms-head h2 {
+  margin: 0;
+}
+.stay-room {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 24px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+.stay-room-photo {
+  width: 128px;
+  height: 84px;
+  flex-shrink: 0;
+  border-radius: 8px;
+  object-fit: cover;
+  background: var(--surface);
+}
+.stay-room-info {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  gap: 10px;
+}
+.stay-room-info strong {
+  font-size: 23px;
+  font-weight: 400;
+}
+.stay-room-info small {
+  font-size: 14px;
+}
+.stay-room-open {
+  color: #4d7764;
+}
+.stay-room-price {
+  display: flex;
+  flex-shrink: 0;
+  flex-direction: column;
+  gap: 14px;
+  width: 230px;
+}
+.stay-room-price > span {
+  font-size: 22px;
+}
+.stay-room-price small {
+  font-size: 13px;
+}
+.stay-room-btn {
+  align-self: flex-start;
+  padding: 14px 22px;
+  border: 1px solid var(--text);
+  border-radius: 7px;
+  font-size: 15px;
+  color: #fff;
+  background: var(--text);
+}
+.stay-room-btn-closed {
+  border-color: var(--border);
+  color: var(--text);
+  background: var(--paper);
+  cursor: not-allowed;
+}
+
+/* 섹션 바로가기 탭 */
+.stay-detail-tabs {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  gap: 32px;
+  border-bottom: 1px solid var(--border);
+  background: var(--paper);
+}
+.stay-detail-tabs button {
+  margin-bottom: -1px;
+  padding: 12px 0;
+  border-bottom: 2px solid transparent;
+  font-size: 15px;
+  color: var(--muted);
+}
+.stay-detail-tabs button[aria-current='true'] {
+  border-bottom-color: var(--text);
+  color: var(--text);
+}
+
+/* 탭으로 이동했을 때 섹션 제목이 고정된 탭 바에 가려지지 않게 */
+#stay-rooms,
+#stay-intro,
+#stay-amenities,
+#stay-location {
+  scroll-margin-top: 64px;
+}
+
+/* 위치 · 이용 안내 */
+.stay-detail-location {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 32px;
+}
+.stay-detail-location p {
+  margin: 8px 0 16px;
+}
+.stay-detail-rules {
+  margin: 0;
+}
+.stay-detail-rules div {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+}
+.stay-detail-rules dt {
+  color: var(--muted);
+}
+.stay-detail-rules dd {
+  margin: 0;
+}
+
+
+
+/* 모바일: @media는 항상 파일 맨 아래에 둔다 (위 규칙을 덮어써야 하므로) */
 @media (max-width: 768px) {
   .stay-detail {
     padding: 24px 20px 64px;
   }
   .stay-detail-main-photo {
     aspect-ratio: 4 / 3;
+  }
+  .stay-search-fields {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .stay-room {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .stay-room-photo {
+    width: 100%;
+    height: 180px;
+  }
+  .stay-room-price {
+    width: auto;
+  }
+  .stay-detail-tabs {
+    overflow-x: auto;
+    gap: 24px;
+  }
+  .stay-detail-location {
+    grid-template-columns: 1fr;
   }
 }
