@@ -1,9 +1,12 @@
 import type { ReactNode } from 'react'
-import { formatFullDate, formatPrice, formatShortDate } from '@/common/utils/format'
+import {
+  formatFullDate,
+  formatPrice,
+  formatShortDate,
+} from '@/common/utils/format'
 import { useAccommodationDetail } from '@/features/accommodation/public'
 import type { Reservation } from '@/features/reservation/types'
 import '@/features/reservation/reservation.css'
-
 
 export const FALLBACK_IMAGE = '/images/generated.png'
 

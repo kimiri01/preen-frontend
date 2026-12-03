@@ -22,7 +22,10 @@ const fallbackRegions: MenuItem[] = regionItems.map((item) => ({
 
 /** 코드 → 화면 이름. 서버 이름(예: 강원)보다 카테고리 바와 같은 이름(예: 강원도)을 우선 씁니다. */
 const fixedLabels = new Map(
-  [...fallbackCategories, ...fallbackRegions].map((item) => [item.code, item.label]),
+  [...fallbackCategories, ...fallbackRegions].map((item) => [
+    item.code,
+    item.label,
+  ]),
 )
 
 /** "전체 카테고리" 메뉴의 숙박 유형 목록 (서버가 꺼져 있으면 고정 목록) */

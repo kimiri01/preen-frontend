@@ -90,7 +90,8 @@ export function AsyncView({
   loadingLabel?: string
   children: ReactNode
 }) {
-  if (isPending) return <LoadingBlock fullPage={fullPage} label={loadingLabel} />
+  if (isPending)
+    return <LoadingBlock fullPage={fullPage} label={loadingLabel} />
   if (isError) {
     if (notFound !== undefined && isNotFound(error)) return <>{notFound}</>
     return (

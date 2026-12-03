@@ -7,6 +7,7 @@ export function RequireLogin() {
   const location = useLocation()
 
   if (restoring) return null // 새로고침 직후 로그인 복원 중
-  if (!member) return <Navigate to="/login" replace state={{ from: location }} />
+  if (!member)
+    return <Navigate to="/login" replace state={{ from: location }} />
   return <Outlet />
 }

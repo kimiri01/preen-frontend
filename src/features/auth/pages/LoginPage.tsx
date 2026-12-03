@@ -11,9 +11,10 @@ export function LoginPage() {
 
   //로그인 페이지로 튕긴 사용자를 다시 원래 페이지로 이동시킵니다.
   const location = useLocation()
-  const from = (location.state as { from?: { pathname: string; search: string } } | null)?.from
+  const from = (
+    location.state as { from?: { pathname: string; search: string } } | null
+  )?.from
   const redirectTo = from ? from.pathname + from.search : '/'
-
 
   const busy = useRef(false)
   const [pending, setPending] = useState(false)
@@ -95,7 +96,8 @@ export function LoginPage() {
           {pending ? '로그인 중…' : '로그인'}
         </button>
         <p className="login-description">
-          비밀번호를 잊으셨나요? <Link to="/password-reset/request">비밀번호 재설정</Link>
+          비밀번호를 잊으셨나요?{' '}
+          <Link to="/password-reset/request">비밀번호 재설정</Link>
         </p>
         <p className="login-description">
           아직 회원이 아니신가요? <Link to="/signup">회원가입</Link>

@@ -52,7 +52,9 @@ export function SignupDetailsForm({
           <p
             id="signup-birth-help"
             className={
-              form.birthDate && !form.birthValid ? 'signup-error' : 'signup-notice'
+              form.birthDate && !form.birthValid
+                ? 'signup-error'
+                : 'signup-notice'
             }
           >
             만 14세 이상부터 가입할 수 있습니다.

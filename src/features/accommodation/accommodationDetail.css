@@ -118,8 +118,6 @@
   font-weight: 700;
 }
 
-
-
 /* 숙박 일정·인원 선택 */
 .stay-search {
   display: flex;
@@ -308,8 +306,6 @@
 .stay-detail-rules dd {
   margin: 0;
 }
-
-
 
 /* 모바일: @media는 항상 파일 맨 아래에 둔다 (위 규칙을 덮어써야 하므로) */
 @media (max-width: 768px) {

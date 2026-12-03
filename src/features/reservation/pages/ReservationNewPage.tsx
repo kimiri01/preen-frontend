@@ -1,6 +1,5 @@
 import { useState, type FormEvent } from 'react'
-import { Link, useNavigate, useSearchParams} from 'react-router-dom'
-
+import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 
 import { FormField } from '@/features/reservation/components/FormField'
 import { NotFoundView } from '@/common/components/Screens'
@@ -14,7 +13,7 @@ import {
   accommodationListPath,
   useAccommodationDetail,
   useRoomAvailability,
-  estimateExtraPersonFee
+  estimateExtraPersonFee,
 } from '@/features/accommodation/public'
 
 import {
@@ -27,11 +26,7 @@ import {
 } from '@/features/reservation/errorMessages'
 import { useCreateReservation } from '@/features/reservation/hooks/useReservations'
 
-
 import { useLoginSession } from '@/features/auth/public'
-
-
-
 
 const PHONE_PATTERN = /^[0-9\-+ ]{9,20}$/
 
@@ -44,13 +39,10 @@ export function ReservationNewPage() {
   const [params] = useSearchParams()
   const navigate = useNavigate()
 
+  const { member } = useLoginSession()
 
-  const {member } = useLoginSession()
-
-  const [guestName, setGuestName ]= useState(member?.name ?? '')
-  const [ guestPhone, setGuestPhone ] = useState('')
-
-
+  const [guestName, setGuestName] = useState(member?.name ?? '')
+  const [guestPhone, setGuestPhone] = useState('')
 
   const accommodationId = positiveInt(params.get('accommodationId'))
   const roomId = positiveInt(params.get('roomId'))
@@ -79,7 +71,6 @@ export function ReservationNewPage() {
   const createReservation = useCreateReservation(accommodationId)
   const submitting = createReservation.isPending
 
-  
   if (!valid) {
     return (
       <NotFoundView
@@ -143,7 +134,7 @@ export function ReservationNewPage() {
   // 미리보기. 확정 금액은 예약 생성 응답의 요금 항목과 totalPrice다.
   const nights = availability.data.nights
   const roomPrice = room.totalPrice as number
-  const extraFee = estimateExtraPersonFee(guestCount,room, nights)
+  const extraFee = estimateExtraPersonFee(guestCount, room, nights)
 
   // 전액 환불 규칙 중 체크인에 가장 가까운 날까지를 무료 취소 기한으로 안내한다.
   const freeCancelDays = detail.data.refundPolicy?.rules
@@ -161,7 +152,8 @@ export function ReservationNewPage() {
     if (name.length > 50) next.guestName = '예약자 이름은 50자 이하여야 합니다.'
     if (phone && !PHONE_PATTERN.test(phone))
       next.guestPhone = '전화번호 형식이 올바르지 않습니다.'
-    if (!agreed) next.agreed = '예약 및 취소 규정과 개인정보 제공에 동의해 주세요.'
+    if (!agreed)
+      next.agreed = '예약 및 취소 규정과 개인정보 제공에 동의해 주세요.'
     setErrors(next)
     setFormError('')
     if (Object.keys(next).length > 0) return
@@ -206,7 +198,9 @@ export function ReservationNewPage() {
         <StaySummaryCard
           image={detail.data.imageUrls[0]}
           name={detail.data.name}
-          caption={[detail.data.regionName, room.roomName].filter(Boolean).join(' · ')}
+          caption={[detail.data.regionName, room.roomName]
+            .filter(Boolean)
+            .join(' · ')}
           checkIn={checkIn}
           checkOut={checkOut}
           guestCount={guestCount}
@@ -270,7 +264,9 @@ export function ReservationNewPage() {
               무료 취소: {formatFullDate(freeCancelUntil)}까지
             </p>
           )}
-          <p>예약하면 객실이 10분 동안 선점됩니다. 그 안에 결제를 마쳐 주세요.</p>
+          <p>
+            예약하면 객실이 10분 동안 선점됩니다. 그 안에 결제를 마쳐 주세요.
+          </p>
         </div>
         <details>
           <summary>환불정책 자세히 보기</summary>

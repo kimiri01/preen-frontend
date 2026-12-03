@@ -7,7 +7,8 @@ export function HostRoute() {
   const location = useLocation()
 
   if (restoring) return null
-  if (!member) return <Navigate to="/login" replace state={{ from: location }} />
+  if (!member)
+    return <Navigate to="/login" replace state={{ from: location }} />
   if (member.role !== 'HOST') return <Navigate to="/" replace />
   return <Outlet />
 }

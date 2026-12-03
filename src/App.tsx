@@ -38,7 +38,6 @@ function AppLayout() {
 import { reservationRoutes } from './features/reservation/routes'
 import { myPageRoutes } from '@/features/mypage/public'
 
-
 const router = createBrowserRouter([
   {
     path: '/',

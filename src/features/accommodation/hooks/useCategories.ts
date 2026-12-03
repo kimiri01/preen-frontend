@@ -7,6 +7,7 @@ export function useCategories() {
   return useQuery({
     queryKey: accommodationKeys.categories(),
     queryFn: fetchCategories,
-    select: (categories) => categories.filter((category) => category.code !== null),
+    select: (categories) =>
+      categories.filter((category) => category.code !== null),
   })
 }
