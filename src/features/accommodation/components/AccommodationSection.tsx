@@ -4,8 +4,8 @@ import '@/features/accommodation/accommodation.css'
 import { AccommodationCard } from '@/features/accommodation/components/AccommodationCard'
 import { useAccommodations } from '@/features/accommodation/hooks/useAccommodations'
 import { useAccommodationsByCategory } from '@/features/accommodation/hooks/useAccommodationsByCategory'
-import { useFavorites } from '@/features/accommodation/hooks/useFavorites'
-import { addRecentlyViewed } from '@/features/accommodation/hooks/useRecentlyViewed'
+import { useFavoriteBinding } from '@/features/accommodation/favoriteBinding'
+import { useAddRecentlyViewed } from '@/features/accommodation/hooks/useRecentlyViewed'
 import { accommodationDetailPath } from '@/features/accommodation/hooks/useSearchConditions'
 import type {
   Accommodation,
@@ -19,8 +19,10 @@ interface AccommodationSectionProps {
 
 /** 선택한 조건(전체·카테고리·지역)에 맞는 숙소 목록 카드 뷰 */
 export function AccommodationSection({ filter }: AccommodationSectionProps) {
-  const { favorites, toggleFavorite } = useFavorites()
+  // [kny] 찜 상태는 favorite 기능이 넣어 주는 값(로그인 회원의 서버 찜)을 씁니다.
+  const favorites = useFavoriteBinding()
   const navigate = useNavigate()
+  const addRecentlyViewed = useAddRecentlyViewed()
   // [kny] 카드를 누르면 "최근 본 숙소"에 기록하고 상세페이지로 이동합니다.
   const viewAccommodation = (id: number) => {
     addRecentlyViewed(id)
@@ -42,8 +44,8 @@ export function AccommodationSection({ filter }: AccommodationSectionProps) {
         <AccommodationCard
           key={accommodation.id}
           accommodation={accommodation}
-          isFavorite={favorites.has(accommodation.id)}
-          onToggleFavorite={toggleFavorite}
+          isFavorite={favorites.isFavorite(accommodation.id)}
+          onToggleFavorite={favorites.toggle}
           onView={viewAccommodation}
         />
       ))}

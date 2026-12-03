@@ -6,7 +6,7 @@ import {
   parseAccommodationId,
   useAccommodationDetail,
 } from '@/features/accommodation/hooks/useAccommodationDetail'
-import { addRecentlyViewed } from '@/features/accommodation/hooks/useRecentlyViewed'
+import { useAddRecentlyViewed } from '@/features/accommodation/hooks/useRecentlyViewed'
 import {
   getImageSrc,
   handleImageError,
@@ -60,10 +60,12 @@ export function AccommodationDetailPage() {
   useEffect(() => setSelectedImage(0), [id])
 
   // 상세 정보를 실제로 불러온 숙소만 "최근 본 숙소"에 기록합니다. (없는 숙소 ID는 기록하지 않음)
+  // 로그인 회원은 서버에, 비로그인은 브라우저에 기록합니다.
   const loadedId = query.data?.id
+  const addRecentlyViewed = useAddRecentlyViewed()
   useEffect(() => {
     if (loadedId != null) addRecentlyViewed(loadedId)
-  }, [loadedId])
+  }, [loadedId, addRecentlyViewed])
 
   // 앱 안에서 들어왔으면 이전 화면으로, 주소로 바로 들어왔으면 메인으로 돌아갑니다.
   const goBack = () => {

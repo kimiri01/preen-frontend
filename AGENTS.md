@@ -35,7 +35,7 @@ npm run build
 
 ## 1. 디렉터리와 import
 
-- 기능 코드는 `src/features/<기능명>/`에 둔다. 현재 기능: `accommodation`, `auth`, `mainPage`, `reservation`.
+- 기능 코드는 `src/features/<기능명>/`에 둔다. 현재 기능: `accommodation`, `auth`, `favorite`, `mainPage`, `mypage`, `reservation`.
 - 여러 기능이 같이 쓰는 코드만 `src/common/`에 둔다.
 - `src/common/`은 `src/features/`를 import하지 않는다.
 - 다른 기능의 코드는 그 기능의 `public.ts`에서만 가져온다. 다른 기능 내부 파일을 직접 import하지 않는다.

@@ -1,5 +1,6 @@
 export { authRoutes } from '@/features/auth/routes'
 export {
+  clearLoginSession,
   restoreLogin,
   useLoginSession,
 } from '@/features/auth/hooks/useLoginSession'
