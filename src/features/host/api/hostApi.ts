@@ -17,6 +17,7 @@ import type {
   RegisterBusinessResponse,
   RoomRequest,
   RoomResponse,
+  RoomStatusUpdateRequest,
   SetInventoriesRequest,
 } from '@/features/host/types'
 
@@ -82,6 +83,19 @@ export function updateRoom(
 ) {
   return http.patch<RoomResponse>(
     `${STAYS}/${accommodationId}/rooms/${roomId}`,
+    body,
+    AUTH,
+  )
+}
+
+/** 판매 켜기·끄기. 같은 상태로 보내도 오류 없이 그대로 응답한다 */
+export function updateRoomStatus(
+  accommodationId: number,
+  roomId: number,
+  body: RoomStatusUpdateRequest,
+) {
+  return http.patch<RoomResponse>(
+    `${STAYS}/${accommodationId}/rooms/${roomId}/status`,
     body,
     AUTH,
   )

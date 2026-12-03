@@ -1,14 +1,27 @@
 import { useState } from 'react'
-import { Button, Segmented, Table, Tag } from 'antd'
+import {
+  Alert,
+  Button,
+  Segmented,
+  Space,
+  Switch,
+  Table,
+  Tag,
+  Tooltip,
+} from 'antd'
 import type { TableColumnsType } from 'antd'
 import { Pencil, Plus, Zap } from 'lucide-react'
 import { NotFoundView } from '@/common/components/Screens'
 import { QueryPage } from '@/common/components/QueryPage'
+import { getErrorMessage } from '@/common/http'
 import { HostPageHeader } from '@/features/host/components/HostPageHeader'
 import { RoomFormModal } from '@/features/host/components/RoomFormModal'
 import { StayStatusBanner } from '@/features/host/components/StayStatusBanner'
 import { hostErrorMessages } from '@/features/host/errorMessages'
-import { useHostAccommodation } from '@/features/host/hooks/useHostQueries'
+import {
+  useHostAccommodation,
+  useUpdateRoomStatus,
+} from '@/features/host/hooks/useHostQueries'
 import { useStayParam } from '@/features/host/hooks/useStayParam'
 import type {
   HostAccommodationDetail,
@@ -40,9 +53,13 @@ function RoomsView({ stay }: { stay: HostAccommodationDetail }) {
   // undefined: 닫힘, null: 새 객실, RoomResponse: 수정
   const [editing, setEditing] = useState<RoomResponse | null | undefined>()
 
+  const statusChange = useUpdateRoomStatus(stay.id)
+
   const activeCount = stay.rooms.filter(
     (room) => room.status === 'ACTIVE',
   ).length
+  const isLastActiveOfListed =
+    stay.listingStatus === 'LISTED' && activeCount <= 1
   const rooms =
     filter === 'ALL'
       ? stay.rooms
@@ -82,11 +99,40 @@ function RoomsView({ stay }: { stay: HostAccommodationDetail }) {
     {
       title: '판매 상태',
       dataIndex: 'status',
-      render: (status: RoomResponse['status']) => (
-        <Tag color={ROOM_STATUS_TAG[status].color} variant="filled">
-          {ROOM_STATUS_TAG[status].label}
-        </Tag>
-      ),
+      render: (status: RoomResponse['status'], room) => {
+        // 공개 중 숙소의 마지막 판매 객실은 서버가 LAST_ACTIVE_ROOM으로 막으므로 미리 비활성화한다
+        const locked = isLastActiveOfListed && status === 'ACTIVE'
+        const pending =
+          statusChange.isPending && statusChange.variables.roomId === room.id
+        return (
+          <Space size={8}>
+            <Tooltip
+              title={
+                locked
+                  ? '공개 중인 숙소의 마지막 판매 객실은 중지할 수 없어요. 숙소를 먼저 숨겨 주세요.'
+                  : undefined
+              }
+            >
+              <Switch
+                size="small"
+                checked={status === 'ACTIVE'}
+                loading={pending}
+                disabled={locked || (statusChange.isPending && !pending)}
+                aria-label={`${room.name} 판매 ${status === 'ACTIVE' ? '중지' : '시작'}`}
+                onChange={(checked) =>
+                  statusChange.mutate({
+                    roomId: room.id,
+                    status: checked ? 'ACTIVE' : 'INACTIVE',
+                  })
+                }
+              />
+            </Tooltip>
+            <Tag color={ROOM_STATUS_TAG[status].color} variant="filled">
+              {ROOM_STATUS_TAG[status].label}
+            </Tag>
+          </Space>
+        )
+      },
     },
     {
       title: '관리',
@@ -135,6 +181,21 @@ function RoomsView({ stay }: { stay: HostAccommodationDetail }) {
         ]}
       />
 
+      {statusChange.isError && (
+        <Alert
+          type="error"
+          showIcon
+          title={getErrorMessage(statusChange.error, hostErrorMessages)}
+        />
+      )}
+      {statusChange.isSuccess && (
+        <Alert
+          type="success"
+          showIcon
+          title={`${statusChange.data.name} 객실이 ${ROOM_STATUS_TAG[statusChange.data.status].label} 상태로 바뀌었어요.`}
+        />
+      )}
+
       <Table<RoomResponse>
         rowKey="id"
         columns={columns}
@@ -145,8 +206,8 @@ function RoomsView({ stay }: { stay: HostAccommodationDetail }) {
 
       <p className="host-v2-note">
         <Zap size={16} />
-        객실 추가·수정은 심사 없이 바로 반영돼요. 숙소명·주소처럼 숙소 정보는
-        숙소 정보 수정에서 바꿔요. 판매 켜기·끄기는 아직 지원하지 않아요.
+        객실 추가·수정과 판매 켜기·끄기는 심사 없이 바로 반영돼요.
+        숙소명·주소처럼 숙소 정보는 숙소 정보 수정에서 바꿔요.
       </p>
 
       <RoomFormModal

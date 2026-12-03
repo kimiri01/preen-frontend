@@ -96,6 +96,11 @@ export interface RoomRequest {
   imageUrls: string[]
 }
 
+/** 객실 판매 상태 변경 요청 (PATCH .../rooms/{roomId}/status) */
+export interface RoomStatusUpdateRequest {
+  status: RoomStatus
+}
+
 /** 숙소 수정 요청. null·생략 항목은 그대로, imageUrls·amenityIds는 보내면 통째로 교체 */
 export interface AccommodationUpdateRequest {
   regionId?: number

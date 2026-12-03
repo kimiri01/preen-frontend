@@ -19,6 +19,7 @@ import {
   updateListingStatus,
   updateRefundPolicy,
   updateRoom,
+  updateRoomStatus,
   uploadImage,
 } from '@/features/host/api/hostApi'
 import type { ListingAction } from '@/features/host/api/hostApi'
@@ -30,6 +31,7 @@ import type {
   RefundPolicyRequest,
   RegisterBusinessRequest,
   RoomRequest,
+  RoomStatus,
   SetInventoriesRequest,
 } from '@/features/host/types'
 import { applyNewToken } from '@/features/auth/public'
@@ -130,6 +132,15 @@ export function useSaveRoom(accommodationId: number) {
       roomId === undefined
         ? createRoom(accommodationId, body)
         : updateRoom(accommodationId, roomId, body),
+    onSuccess: invalidate,
+  })
+}
+
+export function useUpdateRoomStatus(accommodationId: number) {
+  const invalidate = useInvalidateHost()
+  return useMutation({
+    mutationFn: ({ roomId, status }: { roomId: number; status: RoomStatus }) =>
+      updateRoomStatus(accommodationId, roomId, { status }),
     onSuccess: invalidate,
   })
 }
