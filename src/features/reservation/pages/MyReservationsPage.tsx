@@ -9,7 +9,8 @@ import {
 import type { ReservationStatus } from '@/features/reservation/types'
 import '@/features/reservation/reservation.css'
 
-type FilterStatus = 'ALL' | Extract<ReservationStatus, 'CONFIRMED' | 'COMPLETED' | 'CANCELLED'>
+type FilterStatus =
+  'ALL' | Extract<ReservationStatus, 'CONFIRMED' | 'COMPLETED' | 'CANCELLED'>
 
 const FILTER_TABS: { key: FilterStatus; label: string }[] = [
   { key: 'ALL', label: '전체' },
@@ -53,7 +54,14 @@ export function MyReservationsPage() {
 
   return (
     <main className="medium">
-      <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', marginBottom: '8px' }}>
+      <div
+        style={{
+          display: 'flex',
+          flexDirection: 'column',
+          gap: '8px',
+          marginBottom: '8px',
+        }}
+      >
         <h2>내 예약</h2>
         <p className="muted" style={{ fontSize: '15px' }}>
           숙소명·숙박 일정·예약 상태를 확인하세요.

@@ -22,8 +22,7 @@ export function RoomSearchForm() {
   const [guestCount, setGuestCount] = useState(conditions.guestCount ?? 2)
 
   const nights = nightsBetween(checkIn, checkOut)
-  const valid =
-    checkIn >= today && nights >= 1 && nights <= MAX_NIGHTS
+  const valid = checkIn >= today && nights >= 1 && nights <= MAX_NIGHTS
 
   // 체크인을 바꿔서 체크아웃이 맞지 않게 되면 다음 날로 맞춘다.
   const changeCheckIn = (value: string) => {

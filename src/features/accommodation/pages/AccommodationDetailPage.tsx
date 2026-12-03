@@ -19,14 +19,12 @@ import { RoomSearchForm } from '@/features/accommodation/components/RoomSearchFo
 import { formatTime } from '@/common/utils/format'
 import { StayDetailTabs } from '@/features/accommodation/components/StayDetailTabs'
 
-
 const DETAIL_TABS = [
   { id: 'stay-rooms', label: '객실 선택' },
   { id: 'stay-intro', label: '숙소 소개' },
   { id: 'stay-amenities', label: '시설/서비스' },
   { id: 'stay-location', label: '위치·이용 안내' },
 ]
-
 
 /** 썸네일로 보여 줄 최대 사진 수 */
 const MAX_THUMBNAILS = 5
@@ -123,8 +121,7 @@ export function AccommodationDetailPage() {
           <main className="page stay-detail">
             {backButton}
 
-
-             <section className="stay-detail-summary">
+            <section className="stay-detail-summary">
               {badges.length > 0 && (
                 <p className="stay-detail-badges">
                   {badges.map((badge) => (
@@ -136,13 +133,12 @@ export function AccommodationDetailPage() {
               <p className="muted">{stay.address}</p>
             </section>
 
-
             <RoomSearchForm
               key={`${conditions.checkIn}-${conditions.checkOut}-${conditions.guestCount}`}
-           />
+            />
 
-           
-            <section className="stay-detail-gallery"
+            <section
+              className="stay-detail-gallery"
               aria-label={`${stay.name} 사진`}
             >
               <div className="stay-detail-main-photo">
@@ -175,16 +171,17 @@ export function AccommodationDetailPage() {
               )}
             </section>
 
-          
-
             <StayDetailTabs tabs={DETAIL_TABS} />
 
-            <RoomAvailabilitySection accommodationId={stay.id}
-            checkIn={conditions.checkIn}
-            checkOut={conditions.checkOut}
-            guestCount={conditions.guestCount}/>
+            <RoomAvailabilitySection
+              accommodationId={stay.id}
+              checkIn={conditions.checkIn}
+              checkOut={conditions.checkOut}
+              guestCount={conditions.guestCount}
+            />
 
-            <section id="stay-intro"
+            <section
+              id="stay-intro"
               className="stay-detail-section"
               aria-labelledby="stay-detail-intro-title"
             >
@@ -208,7 +205,8 @@ export function AccommodationDetailPage() {
               )}
             </section>
 
-            <section id="stay-amenities"
+            <section
+              id="stay-amenities"
               className="stay-detail-section"
               aria-labelledby="stay-detail-amenity-title"
             >
@@ -224,7 +222,8 @@ export function AccommodationDetailPage() {
               )}
             </section>
 
-            <section id="stay-location"
+            <section
+              id="stay-location"
               className="stay-detail-section"
               aria-labelledby="stay-detail-location-title"
             >
@@ -236,7 +235,9 @@ export function AccommodationDetailPage() {
                   <button
                     type="button"
                     className="btn"
-                    onClick={() => void navigator.clipboard.writeText(stay.address)}
+                    onClick={() =>
+                      void navigator.clipboard.writeText(stay.address)
+                    }
                   >
                     주소 복사
                   </button>
@@ -253,9 +254,6 @@ export function AccommodationDetailPage() {
                 </dl>
               </div>
             </section>
-            
-       
-
           </main>
         )
       }}

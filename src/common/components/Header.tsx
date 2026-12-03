@@ -20,7 +20,11 @@ interface HeaderProps {
 
 const MENU_PANEL_ID = 'header-menu-panel'
 
-export function Header({ menuPanels = {}, memberName, restoring, }: HeaderProps) {
+export function Header({
+  menuPanels = {},
+  memberName,
+  restoring,
+}: HeaderProps) {
   const [openMenu, setOpenMenu] = useState<MenuKey | null>(null)
   const [panelLeft, setPanelLeft] = useState(0)
   const navRef = useRef<HTMLElement>(null)

@@ -21,9 +21,10 @@ import {
 import type { CancelResult, Reservation } from '@/features/reservation/types'
 import { ConfirmDialog } from '@/features/reservation/components/Dialog'
 import { NotFoundView } from '@/common/components/Screens'
-import { 
+import {
   RefundPolicyTable,
-  useAccommodationDetail } from '@/features/accommodation/public'
+  useAccommodationDetail,
+} from '@/features/accommodation/public'
 
 import { ReservationSummaryCard } from '@/features/reservation/components/Checkout'
 
@@ -149,10 +150,10 @@ function ReservationDetail({
       <main className="reservation-detail-page">
         {/* 1. 상단 타이틀 영역 (Must 21 시안) */}
         <div className="reservation-detail-header">
-          
           <h2>이용 완료 예약 상세</h2>
           <p className="muted" style={{ fontSize: '15px' }}>
-            본인이 이용 완료한 예약에서만 숙소에 어울리는 한 곡을 남길 수 있어요.
+            본인이 이용 완료한 예약에서만 숙소에 어울리는 한 곡을 남길 수
+            있어요.
           </p>
         </div>
 
@@ -164,16 +165,29 @@ function ReservationDetail({
               <strong style={{ color: '#4D7764' }}>
                 시스템 자동 전환 · 예약 확정 → 이용 완료
               </strong>
-              <p style={{ color: '#7B828A', fontSize: '13px', lineHeight: '22px', margin: 0 }}>
-                숙소 현지 체크아웃 예정 시각 {reservation.checkOut} {checkOutTime} (Asia/Seoul)이 지나면
-                시스템이 자동으로 이용 완료 처리합니다. 취소 예약은 대상에서 제외합니다.
+              <p
+                style={{
+                  color: '#7B828A',
+                  fontSize: '13px',
+                  lineHeight: '22px',
+                  margin: 0,
+                }}
+              >
+                숙소 현지 체크아웃 예정 시각 {reservation.checkOut}{' '}
+                {checkOutTime} (Asia/Seoul)이 지나면 시스템이 자동으로 이용 완료
+                처리합니다. 취소 예약은 대상에서 제외합니다.
               </p>
             </div>
 
             {/* 이용 완료 뱃지 & 숙소명 */}
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
+            <div
+              style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}
+            >
               <div>
-                <span className="badge badge-ok" style={{ padding: '6px 10px', fontSize: '12px' }}>
+                <span
+                  className="badge badge-ok"
+                  style={{ padding: '6px 10px', fontSize: '12px' }}
+                >
                   이용 완료
                 </span>
               </div>
@@ -191,7 +205,8 @@ function ReservationDetail({
               <div>
                 <span>숙박 일정</span>
                 <strong>
-                  {formatShortDate(reservation.checkIn)} — {formatShortDate(reservation.checkOut)} · {nights}박
+                  {formatShortDate(reservation.checkIn)} —{' '}
+                  {formatShortDate(reservation.checkOut)} · {nights}박
                 </strong>
               </div>
               <div>
@@ -215,7 +230,13 @@ function ReservationDetail({
             {/* 음악 리뷰 섹션 (미등록 상태 vs 등록 완료 상태) */}
             {!demoReviewed ? (
               <div className="music-review-box">
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                <div
+                  style={{
+                    display: 'flex',
+                    justifyContent: 'space-between',
+                    alignItems: 'center',
+                  }}
+                >
                   <h3>머문 순간을, 한 곡으로.</h3>
                   <button
                     type="button"
@@ -233,8 +254,8 @@ function ReservationDetail({
                   </button>
                 </div>
                 <p className="music-review-desc">
-                  그날의 분위기에 어울리는 한 곡과 숙소에 대한 별점을 함께 남겨주세요. 텍스트
-                  리뷰는 작성하지 않습니다.
+                  그날의 분위기에 어울리는 한 곡과 숙소에 대한 별점을 함께
+                  남겨주세요. 텍스트 리뷰는 작성하지 않습니다.
                 </p>
                 <Link
                   to={`/reservations/${reservation.id}/review`}
@@ -251,11 +272,23 @@ function ReservationDetail({
                 >
                   음악 리뷰 남기기
                 </Link>
-                <div className="checkout-note" style={{ width: '100%', margin: 0 }}>
-                  <strong style={{ color: '#4D7764' }}>예약 1건당 한 곡만 등록해요</strong>
-                  <p style={{ color: '#7B828A', fontSize: '13px', lineHeight: '22px', margin: 0 }}>
-                    본인의 이용 완료 예약에만 리뷰 남기기가 표시됩니다. 곡 1개와 별점을 선택한 뒤
-                    등록하면 같은 예약 상세로 돌아옵니다.
+                <div
+                  className="checkout-note"
+                  style={{ width: '100%', margin: 0 }}
+                >
+                  <strong style={{ color: '#4D7764' }}>
+                    예약 1건당 한 곡만 등록해요
+                  </strong>
+                  <p
+                    style={{
+                      color: '#7B828A',
+                      fontSize: '13px',
+                      lineHeight: '22px',
+                      margin: 0,
+                    }}
+                  >
+                    본인의 이용 완료 예약에만 리뷰 남기기가 표시됩니다. 곡 1개와
+                    별점을 선택한 뒤 등록하면 같은 예약 상세로 돌아옵니다.
                   </p>
                 </div>
                 <small style={{ color: '#7B828A', fontSize: '12px' }}>
@@ -264,8 +297,20 @@ function ReservationDetail({
               </div>
             ) : (
               <div className="music-review-box reviewed">
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                  <div style={{ color: '#4D7764', fontSize: '18px', fontWeight: 600 }}>
+                <div
+                  style={{
+                    display: 'flex',
+                    justifyContent: 'space-between',
+                    alignItems: 'center',
+                  }}
+                >
+                  <div
+                    style={{
+                      color: '#4D7764',
+                      fontSize: '18px',
+                      fontWeight: 600,
+                    }}
+                  >
                     등록 완료 · 동일한 예약 상세
                   </div>
                   <button
@@ -322,12 +367,22 @@ function ReservationDetail({
                       onClick={() => setIsPlaying(!isPlaying)}
                     >
                       {isPlaying ? (
-                        <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor">
+                        <svg
+                          width="12"
+                          height="12"
+                          viewBox="0 0 24 24"
+                          fill="currentColor"
+                        >
                           <rect x="6" y="4" width="4" height="16" />
                           <rect x="14" y="4" width="4" height="16" />
                         </svg>
                       ) : (
-                        <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor">
+                        <svg
+                          width="12"
+                          height="12"
+                          viewBox="0 0 24 24"
+                          fill="currentColor"
+                        >
                           <polygon points="5 3 19 12 5 21 5 3" />
                         </svg>
                       )}
@@ -346,7 +401,14 @@ function ReservationDetail({
                     </div>
                   </div>
                 </div>
-                <p style={{ color: '#7B828A', fontSize: '13px', lineHeight: '22px', margin: 0 }}>
+                <p
+                  style={{
+                    color: '#7B828A',
+                    fontSize: '13px',
+                    lineHeight: '22px',
+                    margin: 0,
+                  }}
+                >
                   밤편지 · 아이유 | 예약 1건당 한 곡과 별점 등록 완료
                   <br />
                   등록한 예약에는 리뷰 남기기 버튼을 표시하지 않습니다.
@@ -357,7 +419,12 @@ function ReservationDetail({
             {/* 관리 버튼 */}
             <div
               className="actions"
-              style={{ display: 'flex', flexWrap: 'wrap', gap: '12px', marginTop: '4px' }}
+              style={{
+                display: 'flex',
+                flexWrap: 'wrap',
+                gap: '12px',
+                marginTop: '4px',
+              }}
             >
               <Link
                 className="btn"
@@ -402,7 +469,6 @@ function ReservationDetail({
     <main className="reservation-detail-page">
       {/* 1. 상단 타이틀 영역 */}
       <div className="reservation-detail-header">
-    
         <h2>예약 상세</h2>
         <p className="muted" style={{ fontSize: '15px' }}>
           예약번호 {reservation.reservationNo} ·{' '}
@@ -429,7 +495,8 @@ function ReservationDetail({
               {reservation.accommodationName} · {reservation.roomName}
             </h3>
             <p className="detail-address">
-              {accomDetail.data?.address ?? '주소 정보 확인 중'} · 숙소 연락처 064-000-0000
+              {accomDetail.data?.address ?? '주소 정보 확인 중'} · 숙소 연락처
+              064-000-0000
             </p>
           </div>
 
@@ -439,21 +506,28 @@ function ReservationDetail({
           {cancelResult && cancelResult.refundRate !== undefined && (
             <section className="checkout-note" role="status">
               <strong style={{ fontSize: '17px' }}>환불 안내</strong>
-              <div className="price-row" style={{ display: 'flex', justifyContent: 'space-between' }}>
+              <div
+                className="price-row"
+                style={{ display: 'flex', justifyContent: 'space-between' }}
+              >
                 <span>환불 비율</span>
                 <span>{formatRate(cancelResult.refundRate)}</span>
               </div>
-              <div className="price-row" style={{ display: 'flex', justifyContent: 'space-between' }}>
+              <div
+                className="price-row"
+                style={{ display: 'flex', justifyContent: 'space-between' }}
+              >
                 <span>환불 예정 금액</span>
                 <strong>{formatPrice(cancelResult.refundAmount)}</strong>
               </div>
-              <div className="price-row" style={{ display: 'flex', justifyContent: 'space-between' }}>
+              <div
+                className="price-row"
+                style={{ display: 'flex', justifyContent: 'space-between' }}
+              >
                 <span>위약금</span>
                 <span>{formatPrice(cancelResult.penaltyAmount)}</span>
               </div>
-              <small className="muted">
-                환불은 결제 수단으로 처리됩니다.
-              </small>
+              <small className="muted">환불은 결제 수단으로 처리됩니다.</small>
             </section>
           )}
 
@@ -461,11 +535,15 @@ function ReservationDetail({
           <div className="detail-rows">
             <div>
               <span>체크인</span>
-              <strong>{fullDateWithWeekdayAndTime(reservation.checkIn, checkInTime)}</strong>
+              <strong>
+                {fullDateWithWeekdayAndTime(reservation.checkIn, checkInTime)}
+              </strong>
             </div>
             <div>
               <span>체크아웃</span>
-              <strong>{fullDateWithWeekdayAndTime(reservation.checkOut, checkOutTime)}</strong>
+              <strong>
+                {fullDateWithWeekdayAndTime(reservation.checkOut, checkOutTime)}
+              </strong>
             </div>
             <div>
               <span>예약 인원</span>
@@ -493,7 +571,9 @@ function ReservationDetail({
           <div className="refund-section">
             <h4>취소 및 환불 안내</h4>
             {reservation.refundPolicy?.policyText ? (
-              <p className="refund-highlight">{reservation.refundPolicy.policyText}</p>
+              <p className="refund-highlight">
+                {reservation.refundPolicy.policyText}
+              </p>
             ) : (
               <p className="refund-highlight">체크인 7일 전까지 전액 환불</p>
             )}
@@ -508,7 +588,10 @@ function ReservationDetail({
           )}
 
           {/* 관리 버튼 */}
-          <div className="actions" style={{ display: 'flex', flexWrap: 'wrap', gap: '12px' }}>
+          <div
+            className="actions"
+            style={{ display: 'flex', flexWrap: 'wrap', gap: '12px' }}
+          >
             {cancellable && (
               <button
                 type="button"
@@ -571,8 +654,8 @@ function ReservationDetail({
           <div className="checkout-note" style={{ width: '100%' }}>
             <strong>음악 리뷰는 이용 완료 후 등록할 수 있어요</strong>
             <p>
-              본인의 이용 완료 예약에서만 음악 리뷰를 등록할 수 있습니다. Spotify 한 곡과
-              1~5점 별점을 함께 선택해요.
+              본인의 이용 완료 예약에서만 음악 리뷰를 등록할 수 있습니다.
+              Spotify 한 곡과 1~5점 별점을 함께 선택해요.
             </p>
           </div>
 
@@ -580,8 +663,8 @@ function ReservationDetail({
           <div className="checkout-note" style={{ width: '100%' }}>
             <strong>예약 확정 → 시스템 자동 이용 완료</strong>
             <p>
-              숙소 현지 체크아웃 예정 시각 {reservation.checkOut} {checkOutTime} (Asia/Seoul)이 지나면
-              시스템이 이용 완료로 전환합니다.
+              숙소 현지 체크아웃 예정 시각 {reservation.checkOut} {checkOutTime}{' '}
+              (Asia/Seoul)이 지나면 시스템이 이용 완료로 전환합니다.
             </p>
           </div>
         </div>
@@ -604,7 +687,8 @@ function ReservationDetail({
         {wasPaid ? (
           <div className="stack">
             <span>
-              취소 시점에 따라 환불정책이 적용됩니다. 취소 후에는 되돌릴 수 없습니다.
+              취소 시점에 따라 환불정책이 적용됩니다. 취소 후에는 되돌릴 수
+              없습니다.
             </span>
             <RefundPolicyTable
               policyText={reservation.refundPolicy?.policyText}

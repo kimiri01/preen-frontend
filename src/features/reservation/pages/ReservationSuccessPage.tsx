@@ -39,12 +39,19 @@ export function ReservationSuccessPage() {
 }
 
 function ReservationSuccess({ reservation }: { reservation: Reservation }) {
-  if (reservation.status !== 'CONFIRMED' && reservation.status !== 'COMPLETED') {
+  if (
+    reservation.status !== 'CONFIRMED' &&
+    reservation.status !== 'COMPLETED'
+  ) {
     return (
       <main className="narrow">
         <EmptyState
           title="예약 확정 상태를 확인할 수 없어요."
-          action={<Link className="btn" to={`/me/reservations/${reservation.id}`}>예약 상세 보기</Link>}
+          action={
+            <Link className="btn" to={`/me/reservations/${reservation.id}`}>
+              예약 상세 보기
+            </Link>
+          }
         />
       </main>
     )
@@ -83,16 +90,16 @@ function ReservationSuccess({ reservation }: { reservation: Reservation }) {
             {reservation.accommodationName}에서의 하루가 기다리고 있어요.
           </h3>
 
-          <p style={{ fontSize: '18px', fontWeight: 500, color: 'var(--text)' }}>
+          <p
+            style={{ fontSize: '18px', fontWeight: 500, color: 'var(--text)' }}
+          >
             예약번호&nbsp;&nbsp;{reservation.reservationNo}
           </p>
 
           <dl className="checkout-rows" style={{ width: '100%' }}>
             <div>
               <dt>예약 상태</dt>
-              <dd style={{ color: '#4d7764', fontWeight: 500 }}>
-                예약 확정
-              </dd>
+              <dd style={{ color: '#4d7764', fontWeight: 500 }}>예약 확정</dd>
             </div>
             <div>
               <dt>예약자</dt>
@@ -112,11 +119,15 @@ function ReservationSuccess({ reservation }: { reservation: Reservation }) {
           <div className="checkout-note" style={{ width: '100%' }}>
             <strong>예약 안내를 보냈어요</strong>
             <p>
-              등록한 이메일과 휴대전화로 예약 정보를 발송했습니다. 마이페이지에서도 언제든 확인할 수 있어요.
+              등록한 이메일과 휴대전화로 예약 정보를 발송했습니다.
+              마이페이지에서도 언제든 확인할 수 있어요.
             </p>
           </div>
 
-          <div className="actions" style={{ marginTop: '8px', display: 'flex', gap: '12px' }}>
+          <div
+            className="actions"
+            style={{ marginTop: '8px', display: 'flex', gap: '12px' }}
+          >
             <Link
               to={`/me/reservations/${reservation.id}`}
               className="btn btn-primary"

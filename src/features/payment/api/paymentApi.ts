@@ -30,10 +30,8 @@ export const paymentApi = {
   },
 
   confirm(request: ConfirmPaymentRequest) {
-    return http.post<PaymentResult>(
-      '/api/payments/confirm',
-      request,
-      { auth: true },
-    )
+    return http.post<PaymentResult>('/api/payments/confirm', request, {
+      auth: true,
+    })
   },
 }

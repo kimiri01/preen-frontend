@@ -1,4 +1,4 @@
-import type { RefundRule } from "@/features/accommodation/types"
+import type { RefundRule } from '@/features/accommodation/types'
 
 export function RefundPolicyTable({
   policyText,

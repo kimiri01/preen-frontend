@@ -24,7 +24,7 @@ export interface Category {
 /** 지역 (GET /api/regions 응답 항목) */
 export interface Region {
   id: number
-  parentId? : number | null
+  parentId?: number | null
   /** 프론트·백엔드가 약속한 고정 코드 (예: SEOUL) */
   code: string | null
   name: string
@@ -58,9 +58,6 @@ export type AccommodationFilter =
   | { type: 'category'; categoryCode: string }
   | { type: 'region'; regionCode: string | null }
 
-
-
-  
 /** URL 쿼리 스트링이 유일한 상태다. page는 1부터. */
 export interface SearchConditions {
   regionId?: number
@@ -78,14 +75,13 @@ export interface SearchRequest {
   regionId?: number
   keyword?: string
   guestCount?: number
-  checkIn?: string  // yyyy-MM-dd
+  checkIn?: string // yyyy-MM-dd
   checkOut?: string // yyyy-MM-dd
-  page: number      // 0부터
+  page: number // 0부터
   size: number
 }
 
 export type SearchView = 'weekend' | 'region'
-
 
 /** 찜 상태와 토글 핸들러. 카드와 상세는 props로 받는다. */
 export interface FavoriteBinding {
@@ -101,13 +97,11 @@ export interface RefundPolicy {
   rules: RefundRule[]
 }
 
-
 export interface RefundRule {
   /** 체크인 N일 전까지 */
   daysBefore: number
   /** 0~1 */
   refundRate: number
-
 }
 
 /** [kny] 숙소 상세페이지 (GET /api/accommodations/{id} 응답) */
@@ -125,24 +119,22 @@ export interface AccommodationDetailResponse {
   imageUrls: string[]
   /** 시설/서비스 이름 목록 (예: 와이파이). 없으면 빈 배열 */
   amenities: string[]
-    /** HH:mm:ss */
+  /** HH:mm:ss */
   checkInTime: string
   checkOutTime: string
   /** 없으면 null */
   refundPolicy: RefundPolicy | null
-
 }
 
-
-export interface RoomAvailabilityResponse{
+export interface RoomAvailabilityResponse {
   accommodationId: number
-  checkIn: string  //yyyy-mm-dd
+  checkIn: string //yyyy-mm-dd
   checkOut: string
   nights: number
   rooms: RoomAvailability[]
 }
 
-export interface RoomAvailability{
+export interface RoomAvailability {
   roomId: number
   roomName: string
   capacity: number
@@ -153,7 +145,7 @@ export interface RoomAvailability{
   remainingRooms: number | null
   /** 기준 인원 기간 총액. 예약 불가면 null */
   totalPrice: number | null
-    /** 객실 기본 1박 요금 */
+  /** 객실 기본 1박 요금 */
   nightlyPrice: number
   /** 대표 사진. 없으면 null */
   imageUrl: string | null

@@ -301,7 +301,9 @@ main.medium {
   cursor: pointer;
   border-bottom: 2px solid transparent;
   margin-bottom: -1px;
-  transition: color 0.15s ease, border-color 0.15s ease;
+  transition:
+    color 0.15s ease,
+    border-color 0.15s ease;
   white-space: nowrap;
 }
 
@@ -337,7 +339,9 @@ main.medium {
   border-radius: 10px;
   gap: 26px;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
-  transition: border-color 0.2s, box-shadow 0.2s;
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
 }
 
 .list-card:hover {
@@ -722,5 +726,3 @@ main.medium {
   color: var(--muted, #7b828a);
   margin-left: 6px;
 }
-
-
