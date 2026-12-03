@@ -30,7 +30,9 @@ export function StayDetailTabs({ tabs }: { tabs: StayDetailTab[] }) {
   }, [tabs])
 
   const moveTo = (id: string) => {
-    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    document
+      .getElementById(id)
+      ?.scrollIntoView({ behavior: 'smooth', block: 'start' })
     setActiveId(id)
   }
 
