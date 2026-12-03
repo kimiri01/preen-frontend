@@ -8,6 +8,8 @@ import {
 } from '@/features/accommodation/public'
 import { accommodationRoutes } from '@/features/accommodation/public'
 import { mainRoutes } from '@/features/mainPage/public'
+import { FavoriteBindingProvider } from '@/features/favorite/public'
+import { paymentRoutes } from '@/features/payment/public'
 import {
   authRoutes,
   restoreLogin,
@@ -17,21 +19,25 @@ import {
 function AppLayout() {
   const { member, restoring, notice } = useLoginSession()
 
+  // [kny] 메인·검색 목록·찜한 숙소의 하트가 서버 찜(로그인 회원별)과 연결되도록 전체를 감싼다
   return (
-    <Layout
-      headerMenuPanels={{
-        category: <CategoryMenuPanel />,
-        recent: <RecentlyViewedPanel />,
-      }}
-      memberName={member?.name ?? null}
-      restoring={restoring}
-      notice={notice}
-    />
+    <FavoriteBindingProvider>
+      <Layout
+        headerMenuPanels={{
+          category: <CategoryMenuPanel />,
+          recent: <RecentlyViewedPanel />,
+        }}
+        memberName={member?.name ?? null}
+        restoring={restoring}
+        notice={notice}
+      />
+    </FavoriteBindingProvider>
   )
 }
 
 import { reservationRoutes } from './features/reservation/routes'
 import { hostRoute } from './features/host/routes'
+import { myPageRoutes } from '@/features/mypage/public'
 
 
 
@@ -47,6 +53,8 @@ const router = createBrowserRouter([
           ...accommodationRoutes,
           ...authRoutes,
           ...reservationRoutes,
+          ...myPageRoutes,
+          ...paymentRoutes,
           // 없는 주소: 헤더를 남긴 채 404 화면 (없으면 최상위 RouteError가 받아 헤더가 사라짐)
           { path: '*', Component: NotFoundView },
         ],

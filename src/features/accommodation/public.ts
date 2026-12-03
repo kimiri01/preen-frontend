@@ -31,3 +31,15 @@ export {
   handleImageError,
 } from '@/features/accommodation/utils/imageFallback'
 
+// [kny] 찜 기능(features/favorite)과 마이페이지 "찜한 숙소"에서 쓰기 위해 공개
+export { AccommodationCard } from '@/features/accommodation/components/AccommodationCard'
+export { toAccommodation } from '@/features/accommodation/api/accommodationApi'
+export {
+  FavoriteBindingContext,
+  useFavoriteBinding,
+} from '@/features/accommodation/favoriteBinding'
+export type {
+  AccommodationSummaryResponse,
+  FavoriteBinding,
+} from '@/features/accommodation/types'
+

@@ -6,6 +6,7 @@ import {
   useQueryClient,
 } from '@tanstack/react-query'
 import { parseKstDateTime } from '@/common/utils/date'
+import { useLoginSession } from '@/features/auth/public'
 import { reservationApi } from '@/features/reservation/api/reservationApi'
 import { reservationKeys } from '@/features/reservation/queryKeys'
 import type {
@@ -35,10 +36,13 @@ export function useHostReservations(page: number) {
 }
 
 export function useReservation(id: number | undefined) {
+  const { member } = useLoginSession()
+  const userId = member?.userId
+
   return useQuery({
-    queryKey: reservationKeys.detail(id ?? 0),
+    queryKey: reservationKeys.detail(id ?? 0, userId),
     queryFn: () => reservationApi.detail(id as number),
-    enabled: id !== undefined,
+    enabled: id !== undefined && userId !== undefined,
     staleTime: 0,
   })
 }
