@@ -147,7 +147,7 @@ export function HostStayNewPage() {
                         )
                       }
                     >
-                      <RoomFields prefix={[field.name]} />
+                      <RoomFields prefix={[field.name]} listName="rooms" />
                     </Card>
                   ))}
                   <Button

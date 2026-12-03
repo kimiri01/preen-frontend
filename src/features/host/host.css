@@ -896,6 +896,13 @@ button.host-v2-cal-cell.is-selected:hover {
   margin-top: 24px;
 }
 
+.host-v2-refund-row {
+  display: flex;
+}
+.host-v2-refund-input {
+  width: 88px;
+}
+
 @media (max-width: 1080px) {
   .host-v2-form-grid,
   .host-v2-onboarding-grid,

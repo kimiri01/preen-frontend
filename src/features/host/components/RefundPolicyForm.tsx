@@ -75,14 +75,24 @@ export function RefundPolicyForm({
         {(fields, { add, remove }, { errors }) => (
           <>
             {fields.map((field) => (
-              <Space key={field.key} align="baseline" wrap>
+              <Space
+                key={field.key}
+                align="baseline"
+                wrap
+                className="host-v2-refund-row"
+              >
                 <span>체크인</span>
                 <Form.Item
                   name={[field.name, 'daysBefore']}
                   rules={[{ required: true, message: '일수를 입력해 주세요.' }]}
                 >
-                  <InputNumber min={0} precision={0} suffix="일 전까지" />
+                  <InputNumber
+                    min={0}
+                    precision={0}
+                    className="host-v2-refund-input"
+                  />
                 </Form.Item>
+                <span>일 전까지</span>
                 <Form.Item
                   name={[field.name, 'percent']}
                   rules={[{ required: true, message: '비율을 입력해 주세요.' }]}
@@ -91,9 +101,10 @@ export function RefundPolicyForm({
                     min={0}
                     max={100}
                     precision={0}
-                    suffix="% 환불"
+                    className="host-v2-refund-input"
                   />
                 </Form.Item>
+                <span>% 환불</span>
                 <Button
                   type="text"
                   aria-label="규칙 삭제"

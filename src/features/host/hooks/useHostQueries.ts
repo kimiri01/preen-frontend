@@ -32,6 +32,7 @@ import type {
   RoomRequest,
   SetInventoriesRequest,
 } from '@/features/host/types'
+import { applyNewToken } from '@/features/auth/public'
 
 /* 조회 */
 
@@ -150,7 +151,11 @@ export function useUpdateInventories() {
 
 export function useRegisterBusiness() {
   return useMutation({
-    mutationFn: (body: RegisterBusinessRequest) => createHostBusiness(body),
+    mutationFn: async (body: RegisterBusinessRequest) => {
+      const result = await createHostBusiness(body) //1. 사업자 등록
+      await applyNewToken(result.accessToken) //2. 토큰 교체 + me()재조회
+      return result
+    },
   })
 }
 

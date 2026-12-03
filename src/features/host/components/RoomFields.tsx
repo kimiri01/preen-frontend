@@ -18,8 +18,17 @@ export const EMPTY_ROOM: RoomRequest = {
  * 객실 입력 칸 묶음. 숙소 등록(Form.List 안)과 객실 모달에서 같이 쓴다.
  * prefix: Form.List 안이면 [field.name], 모달이면 []
  */
-export function RoomFields({ prefix = [] }: { prefix?: Prefix }) {
+export function RoomFields({
+  prefix = [],
+  listName,
+}: {
+  prefix?: Prefix
+  listName?: string
+}) {
   const name = (field: keyof RoomRequest) => [...prefix, field]
+  // getFieldValue 와 dependencieds는 폼 전체 기준 경로가 List이름까지 붙여야 한다.
+  const fullName = (field: keyof RoomRequest) =>
+    listName ? [listName, ...name(field)] : name(field)
 
   return (
     <>
@@ -57,13 +66,12 @@ export function RoomFields({ prefix = [] }: { prefix?: Prefix }) {
           <Form.Item
             label="최대 인원"
             name={name('maxCapacity')}
-            dependencies={[name('capacity')]}
+            dependencies={[fullName('capacity')]}
             rules={[
               { required: true, message: '최대 인원을 입력해 주세요.' },
               ({ getFieldValue }) => ({
-                validator: (_, value: number | undefined) =>
-                  value === undefined ||
-                  value >= getFieldValue(name('capacity'))
+                validator: (_, value: number | null | undefined) =>
+                  value == null || value >= getFieldValue(fullName('capacity'))
                     ? Promise.resolve()
                     : Promise.reject(new Error('기준 인원 이상이어야 해요.')),
               }),

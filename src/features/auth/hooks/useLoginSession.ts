@@ -129,3 +129,11 @@ function subscribe(listener: () => void) {
 export function useLoginSession() {
   return useSyncExternalStore(subscribe, () => session)
 }
+
+export async function applyNewToken(accessToken: string) {
+  authSession.setToken(accessToken)
+  const startingGeneration = authSession.getVersion()
+  const member = await loginApi.me()
+  if (authSession.getVersion() === startingGeneration)
+    updateSession({ restoring: false, member })
+}

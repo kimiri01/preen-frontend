@@ -9,7 +9,6 @@ import {
 } from 'antd'
 import { ArrowRight, CircleCheck, Clock3 } from 'lucide-react'
 import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom'
-import { authSession } from '@/common/auth/accessToken'
 import { getErrorMessage } from '@/common/http'
 import { useLoginSession } from '@/features/auth/public'
 import { hostErrorMessages } from '@/features/host/errorMessages'
@@ -42,9 +41,7 @@ export function HostOnboardingPage() {
         businessName: values.businessName.trim(),
       },
       {
-        onSuccess: ({ accessToken }) => {
-          // 응답의 HOST 토큰으로 바꿔야 /api/host/** 를 호출할 수 있다 (토큰은 메모리에만 보관)
-          authSession.setToken(accessToken)
+        onSuccess: () => {
           navigate('/host/dashboard', { replace: true })
         },
       },
