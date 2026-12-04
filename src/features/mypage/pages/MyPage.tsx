@@ -31,10 +31,18 @@ export function MyPage() {
   return (
     <main className="mypage">
       <div className="mypage-heading">
-        <h2>마이페이지</h2>
-        <p className="muted">
-          내 예약부터 계정 관리까지, PREEN 이용 정보를 한눈에 확인하세요.
-        </p>
+        <div className="mypage-heading-text">
+          <h2>마이페이지</h2>
+          <p className="muted">
+            내 예약부터 계정 관리까지, PREEN 이용 정보를 한눈에 확인하세요.
+          </p>
+        </div>
+        {/* 호스트 회원만 숙소 관리 화면으로 가는 버튼을 본다. */}
+        {summary.data?.role === 'HOST' && (
+          <Link className="btn btn-small" to="/host/dashboard">
+            내 숙소 관리하기
+          </Link>
+        )}
       </div>
 
       <div className="mypage-layout">
