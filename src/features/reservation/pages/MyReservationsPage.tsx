@@ -27,7 +27,8 @@ function parseTab(value: string | null): FilterStatus {
     : 'ALL'
 }
 
-export function MyReservationsPage() {
+/** 내 예약 목록 (상태 탭 + 목록 + 페이지). 마이페이지 "예약 내역" 화면 안에 들어간다. */
+export function MyReservationList() {
   const [params, setParams] = useSearchParams()
   const page = Math.max(1, Number(params.get('page')) || 1)
   const currentTab = parseTab(params.get('status'))
@@ -54,21 +55,7 @@ export function MyReservationsPage() {
   })
 
   return (
-    <main className="medium">
-      <div
-        style={{
-          display: 'flex',
-          flexDirection: 'column',
-          gap: '8px',
-          marginBottom: '8px',
-        }}
-      >
-        <h2>내 예약</h2>
-        <p className="muted" style={{ fontSize: '15px' }}>
-          숙소명·숙박 일정·예약 상태를 확인하세요.
-        </p>
-      </div>
-
+    <>
       {/* 예약 상태 필터 탭 바 (전체 / 예약 확정 / 이용 완료 / 취소 완료) */}
       <div className="reservation-filter-tabs" role="tablist">
         {FILTER_TABS.map((tab) => (
@@ -165,6 +152,6 @@ export function MyReservationsPage() {
           }}
         />
       </AsyncView>
-    </main>
+    </>
   )
 }
