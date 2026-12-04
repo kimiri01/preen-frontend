@@ -4,12 +4,6 @@ main.mypage {
 }
 .mypage-heading {
   display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: 16px;
-}
-.mypage-heading-text {
-  display: flex;
   flex-direction: column;
   gap: 12px;
 }
