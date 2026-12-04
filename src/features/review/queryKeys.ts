@@ -12,6 +12,11 @@ export const reviewKeys = {
   /** 숙소 리뷰 목록 한 페이지 (GET /api/accommodations/{id}/reviews) */
   accommodation: (accommodationId: number, page: number) =>
     [...reviewKeys.accommodationAll(accommodationId), page] as const,
+  /** 내가 남긴 리뷰 전체 (리뷰 작성 후 무효화용) */
+  mineAll: () => [...reviewKeys.all, 'mine'] as const,
+  /** 내 예약에 남긴 리뷰 (GET /api/reservations/{reservationNo}/review). 회원이 바뀌면 다른 키가 된다. */
+  mine: (reservationNo: string, userId: number | undefined) =>
+    [...reviewKeys.mineAll(), reservationNo, userId ?? null] as const,
   /** 음악 검색 결과 (GET /api/music/search) */
   music: (query: string) => [...reviewKeys.all, 'music', query] as const,
   /**

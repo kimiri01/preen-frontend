@@ -133,7 +133,7 @@ export function MyReservationsPage() {
                           결제하기
                         </Link>
                       )}
-                    {/* 서버가 아직 예약을 COMPLETED로 바꾸지 않아, 체크아웃 날이 된 결제 완료 예약도 포함한다 */}
+                    {/* 체크아웃 시각이 지나 서버가 이용 완료(COMPLETED)로 바꾼 예약에만 보인다 */}
                     {isReviewableReservation(reservation) && (
                       <Link
                         className="btn btn-primary btn-small"

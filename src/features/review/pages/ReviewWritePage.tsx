@@ -2,7 +2,7 @@ import { useState, type FormEvent, type ReactNode } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { QueryPage } from '@/common/components/QueryPage'
 import { NotFoundView } from '@/common/components/Screens'
-import { EmptyState } from '@/common/components/StatusViews'
+import { EmptyState, LoadingBlock } from '@/common/components/StatusViews'
 import { getErrorMessage } from '@/common/http'
 import { formatFullDate } from '@/common/utils/format'
 import {
@@ -17,6 +17,7 @@ import { SpotifyTrackEmbed } from '@/features/review/components/SpotifyTrackEmbe
 import { reviewErrorMessages } from '@/features/review/errorMessages'
 import {
   useCreateReview,
+  useMyReview,
   useReviewTargetReservation,
 } from '@/features/review/hooks/useReviews'
 import type {
@@ -68,6 +69,9 @@ function ReviewWrite({ reservation }: { reservation: ReservationResponse }) {
   const [formError, setFormError] = useState('')
   const [created, setCreated] = useState<ReviewResponse | null>(null)
   const createReview = useCreateReview()
+  const isReviewable = isReviewableReservation(reservation)
+  // 이미 리뷰를 남긴 예약이면 폼 대신 남긴 리뷰를 보여 준다
+  const myReview = useMyReview(reservation.reservationNo, isReviewable)
   const detailPath = `/me/reservations/${reservation.id}`
 
   const header = (
@@ -82,15 +86,18 @@ function ReviewWrite({ reservation }: { reservation: ReservationResponse }) {
     </header>
   )
 
-  if (created) {
+  const doneReview = created ?? myReview.data
+  if (doneReview) {
     return reviewFrame(
       <>
         {header}
         <section className="review-done" aria-labelledby="review-done-title">
-          <h3 id="review-done-title">리뷰를 남겼어요</h3>
-          <StarRating rating={created.rating} showScore />
+          <h3 id="review-done-title">
+            {created ? '리뷰를 남겼어요' : '이미 이 예약에 리뷰를 남겼어요'}
+          </h3>
+          <StarRating rating={doneReview.rating} showScore />
           <SpotifyTrackEmbed
-            trackId={created.spotifyTrackId}
+            trackId={doneReview.spotifyTrackId}
             title="내가 고른 곡"
           />
           <div className="review-actions">
@@ -99,7 +106,7 @@ function ReviewWrite({ reservation }: { reservation: ReservationResponse }) {
             </Link>
             <Link
               className="btn review-btn-primary"
-              to={`/accommodations/${created.accommodationId}`}
+              to={`/accommodations/${doneReview.accommodationId}`}
             >
               숙소 리뷰 보기
             </Link>
@@ -109,7 +116,7 @@ function ReviewWrite({ reservation }: { reservation: ReservationResponse }) {
     )
   }
 
-  if (!isReviewableReservation(reservation)) {
+  if (!isReviewable) {
     const isCancelled = reservation.status === 'CANCELLED'
     return reviewFrame(
       <>
@@ -123,7 +130,7 @@ function ReviewWrite({ reservation }: { reservation: ReservationResponse }) {
           description={
             isCancelled
               ? undefined
-              : `체크아웃 날짜(${formatFullDate(reservation.checkOut)})부터 리뷰를 남길 수 있습니다.`
+              : `체크아웃 시각이 지나 이용 완료로 바뀌면 리뷰를 남길 수 있습니다. (체크아웃 ${formatFullDate(reservation.checkOut)})`
           }
           action={
             <Link className="btn" to={detailPath}>
@@ -131,6 +138,15 @@ function ReviewWrite({ reservation }: { reservation: ReservationResponse }) {
             </Link>
           }
         />
+      </>,
+    )
+  }
+
+  if (myReview.isPending) {
+    return reviewFrame(
+      <>
+        {header}
+        <LoadingBlock label="리뷰를 남겼는지 확인하는 중입니다" />
       </>,
     )
   }

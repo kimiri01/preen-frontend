@@ -10,6 +10,7 @@ import {
   createReview,
   fetchAccommodationReviews,
   fetchMusicTracks,
+  fetchMyReview,
   fetchReviewTargetReservation,
 } from '@/features/review/api/reviewApi'
 import { reviewKeys } from '@/features/review/queryKeys'
@@ -42,6 +43,18 @@ export function useReviewTargetReservation(reservationId: number | undefined) {
   })
 }
 
+/** 내 예약에 남긴 리뷰 (없으면 null). enabled가 false면 조회하지 않는다. */
+export function useMyReview(reservationNo: string, enabled = true) {
+  const { member } = useLoginSession()
+  const userId = member?.userId
+
+  return useQuery({
+    queryKey: reviewKeys.mine(reservationNo, userId),
+    queryFn: ({ signal }) => fetchMyReview(reservationNo, signal),
+    enabled: enabled && userId !== undefined,
+  })
+}
+
 /** 입력한 검색어로 곡을 찾는다. 입력이 멈추고 0.4초 뒤에 검색하고, 빈 검색어는 부르지 않는다. */
 export function useMusicSearch(input: string) {
   const term = useDebouncedValue(input.trim(), MUSIC_SEARCH_DELAY_MS)
@@ -57,7 +70,7 @@ export function useMusicSearch(input: string) {
   return { term, query }
 }
 
-/** 리뷰 작성. 성공하면 그 숙소의 리뷰 목록을 다시 불러온다. */
+/** 리뷰 작성. 성공하면 그 숙소의 리뷰 목록과 내 리뷰를 다시 불러온다. */
 export function useCreateReview() {
   const queryClient = useQueryClient()
   return useMutation({
@@ -71,9 +84,12 @@ export function useCreateReview() {
     }) => createReview(reservationNo, body),
     retry: false,
     onSuccess: (_review, { accommodationId }) =>
-      queryClient.invalidateQueries({
-        queryKey: reviewKeys.accommodationAll(accommodationId),
-      }),
+      Promise.all([
+        queryClient.invalidateQueries({
+          queryKey: reviewKeys.accommodationAll(accommodationId),
+        }),
+        queryClient.invalidateQueries({ queryKey: reviewKeys.mineAll() }),
+      ]),
   })
 }
 

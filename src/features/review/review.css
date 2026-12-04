@@ -294,3 +294,46 @@
   justify-content: space-between;
   gap: 8px;
 }
+
+/* ===== 예약 상세의 내 음악 리뷰 ===== */
+.my-review {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 24px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+.my-review h3 {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 500;
+}
+.my-review-done {
+  border: none;
+  background: #f3f7f4;
+}
+.my-review-done h3 {
+  font-size: 18px;
+  font-weight: 600;
+  color: #4d7764;
+}
+.my-review-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.my-review-desc {
+  margin: 0;
+  font-size: 15px;
+  line-height: 26px;
+  color: var(--muted);
+}
+.my-review-write {
+  align-self: flex-start;
+  padding: 14px 22px;
+  text-decoration: none;
+}

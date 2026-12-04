@@ -2,17 +2,13 @@ import { todayKst } from '@/common/utils/date'
 
 /**
  * 리뷰를 남길 수 있는 예약인지. 서버(ReviewReservationRepository.isStayCompleted)와 같은 규칙이다.
- * 아직 예약을 COMPLETED로 바꾸는 서버 작업이 없어서, 결제 완료(CONFIRMED)이고
- * 체크아웃 날짜(한국 시간)가 된 예약도 이용을 마친 것으로 본다.
+ * 체크아웃 시각이 지나면 서버 스케줄러가 예약을 이용 완료(COMPLETED)로 바꾸므로, COMPLETED만 허용한다.
+ * (이미 리뷰를 남겼는지는 따로 확인한다)
  */
-export function isReviewableReservation(
-  reservation: { status: string; checkOut: string },
-  today: string = todayKst(),
-): boolean {
-  const isCompleted = reservation.status === 'COMPLETED'
-  const isCheckedOut =
-    reservation.status === 'CONFIRMED' && reservation.checkOut <= today
-  return isCompleted || isCheckedOut
+export function isReviewableReservation(reservation: {
+  status: string
+}): boolean {
+  return reservation.status === 'COMPLETED'
 }
 
 /** 서버의 UTC 시각(createdAt)을 한국 날짜 `2026.12.03`으로 보여 준다. */

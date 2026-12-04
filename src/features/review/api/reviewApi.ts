@@ -19,6 +19,19 @@ export function createReview(reservationNo: string, body: ReviewCreateRequest) {
   )
 }
 
+/** 내 예약에 남긴 리뷰. 아직 남기지 않았으면 null. */
+export async function fetchMyReview(
+  reservationNo: string,
+  signal?: AbortSignal,
+) {
+  const review = await http.get<ReviewResponse | null>(
+    `/api/reservations/${encodeURIComponent(reservationNo)}/review`,
+    { auth: true, signal },
+  )
+  // TanStack Query는 undefined를 결과로 받지 않아서 null로 맞춘다
+  return review ?? null
+}
+
 /** 숙소의 평균 별점·리뷰 수·리뷰 한 페이지(최신순). page는 1부터 받아 API의 0부터로 바꾼다. 로그인 없이 볼 수 있다. */
 export function fetchAccommodationReviews(
   accommodationId: number,

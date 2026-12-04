@@ -25,6 +25,7 @@ import {
   RefundPolicyTable,
   useAccommodationDetail,
 } from '@/features/accommodation/public'
+import { ReservationReviewSection } from '@/features/review/public'
 
 import { ReservationSummaryCard } from '@/features/reservation/components/Checkout'
 
@@ -83,8 +84,6 @@ function ReservationDetail({
   const cancelling = cancelReservation.isPending
   const [cancelResult, setCancelResult] = useState<CancelResult | null>(null)
   const [cancelError, setCancelError] = useState('')
-  const [isPlaying, setIsPlaying] = useState(false)
-  const [demoReviewed, setDemoReviewed] = useState(false)
   const expired = remaining === 0
 
   // 숙소 상세 mock (체크인/아웃 시각, 주소, 이미지 등)
@@ -227,194 +226,8 @@ function ReservationDetail({
 
             <hr className="detail-divider" />
 
-            {/* 음악 리뷰 섹션 (미등록 상태 vs 등록 완료 상태) */}
-            {!demoReviewed ? (
-              <div className="music-review-box">
-                <div
-                  style={{
-                    display: 'flex',
-                    justifyContent: 'space-between',
-                    alignItems: 'center',
-                  }}
-                >
-                  <h3>머문 순간을, 한 곡으로.</h3>
-                  <button
-                    type="button"
-                    style={{
-                      background: 'none',
-                      border: 'none',
-                      color: '#7b828a',
-                      fontSize: '12px',
-                      cursor: 'pointer',
-                      textDecoration: 'underline',
-                    }}
-                    onClick={() => setDemoReviewed(true)}
-                  >
-                    등록 완료 화면 예시 보기
-                  </button>
-                </div>
-                <p className="music-review-desc">
-                  그날의 분위기에 어울리는 한 곡과 숙소에 대한 별점을 함께
-                  남겨주세요. 텍스트 리뷰는 작성하지 않습니다.
-                </p>
-                <Link
-                  to={`/reservations/${reservation.id}/review`}
-                  className="btn btn-primary"
-                  style={{
-                    alignSelf: 'flex-start',
-                    padding: '14px 22px',
-                    borderRadius: '7px',
-                    backgroundColor: '#30363D',
-                    color: '#fff',
-                    textDecoration: 'none',
-                    fontSize: '15px',
-                  }}
-                >
-                  음악 리뷰 남기기
-                </Link>
-                <div
-                  className="checkout-note"
-                  style={{ width: '100%', margin: 0 }}
-                >
-                  <strong style={{ color: '#4D7764' }}>
-                    예약 1건당 한 곡만 등록해요
-                  </strong>
-                  <p
-                    style={{
-                      color: '#7B828A',
-                      fontSize: '13px',
-                      lineHeight: '22px',
-                      margin: 0,
-                    }}
-                  >
-                    본인의 이용 완료 예약에만 리뷰 남기기가 표시됩니다. 곡 1개와
-                    별점을 선택한 뒤 등록하면 같은 예약 상세로 돌아옵니다.
-                  </p>
-                </div>
-                <small style={{ color: '#7B828A', fontSize: '12px' }}>
-                  본인 이용 완료 예약 상세에서만 Must 22 진입
-                </small>
-              </div>
-            ) : (
-              <div className="music-review-box reviewed">
-                <div
-                  style={{
-                    display: 'flex',
-                    justifyContent: 'space-between',
-                    alignItems: 'center',
-                  }}
-                >
-                  <div
-                    style={{
-                      color: '#4D7764',
-                      fontSize: '18px',
-                      fontWeight: 600,
-                    }}
-                  >
-                    등록 완료 · 동일한 예약 상세
-                  </div>
-                  <button
-                    type="button"
-                    style={{
-                      background: 'none',
-                      border: 'none',
-                      color: '#7b828a',
-                      fontSize: '12px',
-                      cursor: 'pointer',
-                      textDecoration: 'underline',
-                    }}
-                    onClick={() => setDemoReviewed(false)}
-                  >
-                    미등록 화면 예시 보기
-                  </button>
-                </div>
-                <div className="star-rating-row">
-                  <span className="star-filled">★</span>
-                  <span className="star-filled">★</span>
-                  <span className="star-filled">★</span>
-                  <span className="star-filled">★</span>
-                  <span className="star-empty">☆</span>
-                  <span className="star-score-text">4점</span>
-                </div>
-                <small style={{ color: '#7B828A', fontSize: '13px' }}>
-                  Must 22에서 등록하면 Must 21로 돌아옵니다.
-                </small>
-                <div className="music-track-card">
-                  <div className="music-track-thumb">
-                    <svg
-                      width="26"
-                      height="26"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="2"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    >
-                      <path d="M9 18V5l12-2v13" />
-                      <circle cx="6" cy="18" r="3" />
-                      <circle cx="18" cy="16" r="3" />
-                    </svg>
-                  </div>
-                  <div className="music-track-info">
-                    <div className="music-track-title">밤편지</div>
-                    <div className="music-track-artist">아이유 · Palette</div>
-                  </div>
-                  <div className="music-player-preview">
-                    <button
-                      type="button"
-                      className="music-play-btn"
-                      onClick={() => setIsPlaying(!isPlaying)}
-                    >
-                      {isPlaying ? (
-                        <svg
-                          width="12"
-                          height="12"
-                          viewBox="0 0 24 24"
-                          fill="currentColor"
-                        >
-                          <rect x="6" y="4" width="4" height="16" />
-                          <rect x="14" y="4" width="4" height="16" />
-                        </svg>
-                      ) : (
-                        <svg
-                          width="12"
-                          height="12"
-                          viewBox="0 0 24 24"
-                          fill="currentColor"
-                        >
-                          <polygon points="5 3 19 12 5 21 5 3" />
-                        </svg>
-                      )}
-                    </button>
-                    <div className="music-progress-wrap">
-                      <div className="music-progress-bar">
-                        <div
-                          className="music-progress-fill"
-                          style={{ width: isPlaying ? '65%' : '0%' }}
-                        />
-                      </div>
-                      <div className="music-time-labels">
-                        <span>{isPlaying ? '2:45' : '0:00'}</span>
-                        <span>4:13</span>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-                <p
-                  style={{
-                    color: '#7B828A',
-                    fontSize: '13px',
-                    lineHeight: '22px',
-                    margin: 0,
-                  }}
-                >
-                  밤편지 · 아이유 | 예약 1건당 한 곡과 별점 등록 완료
-                  <br />
-                  등록한 예약에는 리뷰 남기기 버튼을 표시하지 않습니다.
-                </p>
-              </div>
-            )}
+            {/* 음악 리뷰: 아직 없으면 리뷰 남기기, 남겼으면 내가 남긴 리뷰 */}
+            <ReservationReviewSection reservation={reservation} />
 
             {/* 관리 버튼 */}
             <div
