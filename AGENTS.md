@@ -40,6 +40,7 @@ npm run build
 - `src/common/`은 `src/features/`를 import하지 않는다.
 - 다른 기능의 코드는 그 기능의 `public.ts`에서만 가져온다. 다른 기능 내부 파일을 직접 import하지 않는다.
 - import 경로는 항상 `@/`(= `src/`)로 시작한다. `../` 상대 경로를 쓰지 않는다.
+- `antd`, `lucide-react`는 호스트·어드민 화면(`src/features/host/`, `src/features/admin/`)에서만 쓴다. 게스트 화면 스타일과 섞이지 않게 하기 위해서다.
 
 ```ts
 // ✅

@@ -6,6 +6,7 @@ import { Footer } from '@/common/components/Footer'
 interface LayoutProps {
   headerMenuPanels?: HeaderMenuPanels
   memberName: string | null
+  isHost: boolean
   restoring: boolean
   notice?: string
 }
@@ -13,6 +14,7 @@ interface LayoutProps {
 export function Layout({
   headerMenuPanels,
   memberName,
+  isHost,
   restoring,
   notice,
 }: LayoutProps) {
@@ -21,8 +23,9 @@ export function Layout({
       <Header
         menuPanels={headerMenuPanels}
         memberName={memberName}
+        isHost={isHost}
         restoring={restoring}
-      />
+     />
       {notice && (
         <p className="session-notice" role="status">
           {notice}

@@ -15,7 +15,9 @@ type MenuKey = keyof HeaderMenuPanels
 interface HeaderProps {
   menuPanels?: HeaderMenuPanels
   memberName: string | null
+  isHost: boolean
   restoring: boolean
+
 }
 
 const MENU_PANEL_ID = 'header-menu-panel'
@@ -23,6 +25,7 @@ const MENU_PANEL_ID = 'header-menu-panel'
 export function Header({
   menuPanels = {},
   memberName,
+  isHost,
   restoring,
 }: HeaderProps) {
   const [openMenu, setOpenMenu] = useState<MenuKey | null>(null)
@@ -157,6 +160,34 @@ export function Header({
               </svg>
               마이페이지
             </Link>
+            {isHost&& <Link to="/host/dashboard">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                className="lucide lucide-house-cog"
+                aria-hidden="true"
+              >
+                <path d="M10.584 21H5a2 2 0 0 1-2-2v-9a2 2 0 0 1 .709-1.527l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10.001v.583"></path>
+                <path d="M14 12h-4a1 1 0 0 0-1 1v8"></path>
+                <path d="m14.305 19.53.923-.382"></path>
+                <path d="m15.229 16.852-.924-.383"></path>
+                <path d="m16.852 15.228-.383-.923"></path>
+                <path d="m16.852 20.773-.383.924"></path>
+                <path d="m19.148 15.228.383-.923"></path>
+                <path d="m19.53 21.697-.382-.924"></path>
+                <path d="m20.773 16.852.922-.383"></path>
+                <path d="m20.773 19.148.922.383"></path>
+                <circle cx="18" cy="18" r="3"></circle>
+              </svg>
+              숙소 관리
+            </Link> }
             <Link to="/logout">
               <svg
                 xmlns="http://www.w3.org/2000/svg"
