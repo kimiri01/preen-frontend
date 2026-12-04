@@ -29,8 +29,10 @@ function AppLayout() {
           recent: <RecentlyViewedPanel />,
         }}
         memberName={member?.name ?? null}
+        isHost={member?.role ==='HOST'}
         restoring={restoring}
         notice={notice}
+        
       />
     </FavoriteBindingProvider>
   )

@@ -13,7 +13,7 @@ export function Footer() {
               <button type="button">개인정보처리방침</button>
               <button type="button">고객센터</button>
               <Link to="/host/onboarding">사업자 등록</Link>
-              <Link to="/host/dashboard">내 숙소 관리하기</Link>
+              
             </nav>
           </div>
           <small className="company">
