@@ -18,6 +18,11 @@ export function formatReviewDate(createdAt: string): string {
   return todayKst(date).replaceAll('-', '.')
 }
 
+/** 이용을 마친 날(YYYY-MM-DD)을 `2026.10.18`로 보여 준다. */
+export function formatStayDate(checkOut: string): string {
+  return checkOut.replaceAll('-', '.')
+}
+
 /** Spotify 곡 재생 카드(iframe) 주소. 키 없이 트랙 ID만으로 쓸 수 있다. */
 export function spotifyEmbedUrl(trackId: string): string {
   return `https://open.spotify.com/embed/track/${encodeURIComponent(trackId)}`

@@ -262,7 +262,9 @@ export function AccommodationDetailPage() {
               className="stay-detail-section"
               aria-labelledby="stay-detail-review-title"
             >
-              <h2 id="stay-detail-review-title">음악 리뷰</h2>
+              <h2 id="stay-detail-review-title">
+                이곳에 머문 사람들이 고른 음악
+              </h2>
               <AccommodationReviews key={stay.id} accommodationId={stay.id} />
             </section>
           </main>

@@ -14,17 +14,23 @@ import {
   fetchReviewTargetReservation,
 } from '@/features/review/api/reviewApi'
 import { reviewKeys } from '@/features/review/queryKeys'
-import type { ReviewCreateRequest } from '@/features/review/types'
+import type {
+  AccommodationReviewFilter,
+  ReviewCreateRequest,
+} from '@/features/review/types'
 
 /** 입력이 멈춘 뒤에 검색하도록 값을 늦게 바꾼다. (글자마다 Spotify를 부르지 않게) */
 const MUSIC_SEARCH_DELAY_MS = 400
 
-/** 숙소 리뷰 목록 한 페이지. 페이지를 넘기는 동안 이전 목록을 그대로 보여 준다. */
-export function useAccommodationReviews(accommodationId: number, page: number) {
+/** 숙소 리뷰 목록 한 페이지. 페이지·별점·정렬을 바꾸는 동안 이전 목록을 그대로 보여 준다. */
+export function useAccommodationReviews(
+  accommodationId: number,
+  filter: AccommodationReviewFilter,
+) {
   return useQuery({
-    queryKey: reviewKeys.accommodation(accommodationId, page),
+    queryKey: reviewKeys.accommodation(accommodationId, filter),
     queryFn: ({ signal }) =>
-      fetchAccommodationReviews(accommodationId, page, signal),
+      fetchAccommodationReviews(accommodationId, filter, signal),
     placeholderData: keepPreviousData,
   })
 }

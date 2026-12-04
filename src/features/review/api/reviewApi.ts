@@ -1,5 +1,6 @@
 import { http } from '@/common/http'
 import type {
+  AccommodationReviewFilter,
   MusicTrackResponse,
   ReservationResponse,
   ReviewCreateRequest,
@@ -32,16 +33,21 @@ export async function fetchMyReview(
   return review ?? null
 }
 
-/** 숙소의 평균 별점·리뷰 수·리뷰 한 페이지(최신순). page는 1부터 받아 API의 0부터로 바꾼다. 로그인 없이 볼 수 있다. */
+/**
+ * 숙소의 평균 별점·리뷰 수·리뷰 한 페이지. 로그인 없이 볼 수 있다.
+ * page는 1부터 받아 API의 0부터로 바꾸고, rating이 있으면 그 별점 리뷰만 받는다.
+ */
 export function fetchAccommodationReviews(
   accommodationId: number,
-  page: number,
+  { page, rating, sort }: AccommodationReviewFilter,
   signal?: AbortSignal,
 ) {
   const params = new URLSearchParams({
     page: String(page - 1),
     size: String(REVIEW_PAGE_SIZE),
+    sort,
   })
+  if (rating !== null) params.set('rating', String(rating))
   return http.get<ReviewListResponse>(
     `/api/accommodations/${accommodationId}/reviews?${params}`,
     { signal },

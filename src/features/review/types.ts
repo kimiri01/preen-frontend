@@ -24,8 +24,20 @@ export interface ReviewItemResponse {
   rating: number
   spotifyTrackId: string
   reviewerName: string
+  /** 이용을 마친 날 (예약의 체크아웃 날짜, YYYY-MM-DD) */
+  checkOut: string | null
   /** ISO 시각 (UTC) */
   createdAt: string
+}
+
+/** 숙소 리뷰 목록 정렬: 최신순, 별점 높은 순, 별점 낮은 순 (별점이 같으면 최신순) */
+export type ReviewSort = 'LATEST' | 'RATING_DESC' | 'RATING_ASC'
+
+/** 숙소 리뷰 목록 조회 조건. rating이 null이면 전체 별점 */
+export interface AccommodationReviewFilter {
+  page: number
+  rating: number | null
+  sort: ReviewSort
 }
 
 /** 숙소 리뷰 목록 (GET /api/accommodations/{id}/reviews) */

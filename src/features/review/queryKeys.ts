@@ -1,3 +1,5 @@
+import type { AccommodationReviewFilter } from '@/features/review/types'
+
 /**
  * 리뷰 기능의 TanStack Query 키.
  * - 모든 키는 'review'로 시작해서, reviewKeys.all 하나로 리뷰 캐시를 한 번에 새로고침할 수 있다.
@@ -9,9 +11,15 @@ export const reviewKeys = {
   /** 한 숙소의 리뷰 목록 전체 (리뷰 작성 후 무효화용) */
   accommodationAll: (accommodationId: number) =>
     [...reviewKeys.all, 'accommodation', accommodationId] as const,
-  /** 숙소 리뷰 목록 한 페이지 (GET /api/accommodations/{id}/reviews) */
-  accommodation: (accommodationId: number, page: number) =>
-    [...reviewKeys.accommodationAll(accommodationId), page] as const,
+  /** 숙소 리뷰 목록 한 페이지 (GET /api/accommodations/{id}/reviews). 별점 필터·정렬도 응답을 바꾸므로 키에 넣는다. */
+  accommodation: (
+    accommodationId: number,
+    { page, rating, sort }: AccommodationReviewFilter,
+  ) =>
+    [
+      ...reviewKeys.accommodationAll(accommodationId),
+      { page, rating, sort },
+    ] as const,
   /** 내가 남긴 리뷰 전체 (리뷰 작성 후 무효화용) */
   mineAll: () => [...reviewKeys.all, 'mine'] as const,
   /** 내 예약에 남긴 리뷰 (GET /api/reservations/{reservationNo}/review). 회원이 바뀌면 다른 키가 된다. */
