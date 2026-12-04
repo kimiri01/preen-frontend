@@ -4,22 +4,16 @@ import {
   Button,
   Card,
   Descriptions,
-  InputNumber,
-  Layout,
   Modal,
   Select,
   Space,
   Table,
-  Typography,
 } from 'antd'
 import type { TableColumnsType } from 'antd'
 import { getErrorMessage } from '@/common/http'
-import { ForbiddenView } from '@/common/components/Screens'
-import { useLoginSession } from '@/features/auth/public'
 import {
   useAdminAccommodationDetail,
   useAdminAccommodations,
-  useHideReview,
   useUpdateListingStatus,
 } from '@/features/admin/hooks/useAdmin'
 import type {
@@ -50,25 +44,8 @@ const ACTIONS: {
 
 const PAGE_SIZE = 10
 
-/** 관리자 화면: 숙소 검수(목록·상세·상태 변경)와 리뷰 숨김 */
-export function AdminPage() {
-  const { member } = useLoginSession()
-  if (member?.role !== 'ADMIN') return <ForbiddenView />
-
-  return (
-    <Layout style={{ minHeight: '100vh' }}>
-      <Layout.Content style={{ padding: 24 }}>
-        <Space orientation="vertical" size="large" style={{ width: '100%' }}>
-          <Typography.Title level={3}>관리자</Typography.Title>
-          <AccommodationReviewCard />
-          <ReviewHideCard />
-        </Space>
-      </Layout.Content>
-    </Layout>
-  )
-}
-
-function AccommodationReviewCard() {
+/** 숙소 검수: 상태별 목록, 상세 보기, 승인·반려·정지·정지 해제 */
+export function AdminAccommodationsPage() {
   const [status, setStatus] = useState<ListingStatus>('PENDING')
   const [page, setPage] = useState(0)
   const [detailId, setDetailId] = useState<number | null>(null)
@@ -230,42 +207,5 @@ function AccommodationDetailModal({
         </Space>
       )}
     </Modal>
-  )
-}
-
-function ReviewHideCard() {
-  const [reviewId, setReviewId] = useState<number | null>(null)
-  const hideReview = useHideReview()
-
-  return (
-    <Card title="리뷰 숨김">
-      <Space orientation="vertical" style={{ width: '100%' }}>
-        <Space>
-          <InputNumber
-            min={1}
-            placeholder="리뷰 ID"
-            value={reviewId}
-            onChange={setReviewId}
-          />
-          <Button
-            danger
-            disabled={reviewId === null}
-            loading={hideReview.isPending}
-            onClick={() => reviewId !== null && hideReview.mutate(reviewId)}
-          >
-            숨김
-          </Button>
-        </Space>
-        {hideReview.isError && (
-          <Alert type="error" title={getErrorMessage(hideReview.error)} />
-        )}
-        {hideReview.isSuccess && (
-          <Alert
-            type="success"
-            title={`리뷰 ${hideReview.data.reviewId}번 → ${hideReview.data.status}`}
-          />
-        )}
-      </Space>
-    </Card>
   )
 }
