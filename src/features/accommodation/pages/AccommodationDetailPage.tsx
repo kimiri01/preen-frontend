@@ -18,12 +18,14 @@ import { useSearchConditions } from '@/features/accommodation/hooks/useSearchCon
 import { RoomSearchForm } from '@/features/accommodation/components/RoomSearchForm'
 import { formatTime } from '@/common/utils/format'
 import { StayDetailTabs } from '@/features/accommodation/components/StayDetailTabs'
+import { AccommodationReviews } from '@/features/review/public'
 
 const DETAIL_TABS = [
   { id: 'stay-rooms', label: '객실 선택' },
   { id: 'stay-intro', label: '숙소 소개' },
   { id: 'stay-amenities', label: '시설/서비스' },
   { id: 'stay-location', label: '위치·이용 안내' },
+  { id: 'stay-reviews', label: '음악 리뷰' },
 ]
 
 /** 썸네일로 보여 줄 최대 사진 수 */
@@ -253,6 +255,15 @@ export function AccommodationDetailPage() {
                   </div>
                 </dl>
               </div>
+            </section>
+
+            <section
+              id="stay-reviews"
+              className="stay-detail-section"
+              aria-labelledby="stay-detail-review-title"
+            >
+              <h2 id="stay-detail-review-title">음악 리뷰</h2>
+              <AccommodationReviews key={stay.id} accommodationId={stay.id} />
             </section>
           </main>
         )

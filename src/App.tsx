@@ -10,6 +10,7 @@ import { accommodationRoutes } from '@/features/accommodation/public'
 import { mainRoutes } from '@/features/mainPage/public'
 import { FavoriteBindingProvider } from '@/features/favorite/public'
 import { paymentRoutes } from '@/features/payment/public'
+import { reviewRoutes } from '@/features/review/public'
 import {
   authRoutes,
   restoreLogin,
@@ -56,6 +57,7 @@ const router = createBrowserRouter([
           ...reservationRoutes,
           ...myPageRoutes,
           ...paymentRoutes,
+          ...reviewRoutes,
           // 없는 주소: 헤더를 남긴 채 404 화면 (없으면 최상위 RouteError가 받아 헤더가 사라짐)
           { path: '*', Component: NotFoundView },
         ],

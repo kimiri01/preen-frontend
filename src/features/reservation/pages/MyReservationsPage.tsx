@@ -7,6 +7,7 @@ import {
   useMyReservations,
 } from '@/features/reservation/hooks/useReservations'
 import type { ReservationStatus } from '@/features/reservation/types'
+import { isReviewableReservation } from '@/features/review/public'
 import '@/features/reservation/reservation.css'
 
 type FilterStatus =
@@ -132,7 +133,8 @@ export function MyReservationsPage() {
                           결제하기
                         </Link>
                       )}
-                    {reservation.status === 'COMPLETED' && (
+                    {/* 서버가 아직 예약을 COMPLETED로 바꾸지 않아, 체크아웃 날이 된 결제 완료 예약도 포함한다 */}
+                    {isReviewableReservation(reservation) && (
                       <Link
                         className="btn btn-primary btn-small"
                         to={`/reservations/${reservation.id}/review`}
