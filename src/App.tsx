@@ -10,6 +10,7 @@ import { accommodationRoutes } from '@/features/accommodation/public'
 import { mainRoutes } from '@/features/mainPage/public'
 import { FavoriteBindingProvider } from '@/features/favorite/public'
 import { paymentRoutes } from '@/features/payment/public'
+import { adminRoute } from '@/features/admin/public'
 import {
   authRoutes,
   restoreLogin,
@@ -62,6 +63,8 @@ const router = createBrowserRouter([
       },
     ],
   },
+  // 관리자 화면은 게스트 헤더·푸터(AppLayout) 밖에 둔다
+  { ...adminRoute, path: '/admin' },
 ])
 
 export function App() {

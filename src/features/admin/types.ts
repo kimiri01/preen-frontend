@@ -1,0 +1,57 @@
+/** 백엔드 Accommodation.ListingStatus */
+export type ListingStatus =
+  'DRAFT' | 'PENDING' | 'LISTED' | 'HIDDEN' | 'REJECTED' | 'SUSPENDED'
+
+/** 검수 대기 숙소 목록 한 줄 (GET /api/admin/accommodations) */
+export interface AdminAccommodationSummaryResponse {
+  id: number
+  name: string
+  businessName: string
+  regionName: string
+  categoryName: string
+  listingStatus: ListingStatus
+  roomCount: number
+  hasRefundPolicy: boolean
+  createdAt: string
+}
+
+export interface AdminRoomResponse {
+  id: number
+  name: string
+  capacity: number
+  maxCapacity: number
+  nightlyPrice: number
+  status: string
+}
+
+/** 검수용 숙소 상세 (GET /api/admin/accommodations/{id}) = HostAccommodationDetail + business */
+export interface AdminAccommodationDetailResponse {
+  id: number
+  name: string
+  description: string
+  address: string
+  regionName: string
+  categoryName: string
+  checkInTime: string
+  checkOutTime: string
+  listingStatus: ListingStatus
+  imageUrls: string[]
+  amenities: { id: number; name: string }[]
+  rooms: AdminRoomResponse[]
+  refundPolicy: unknown
+  business: { businessName: string; businessRegistrationNo: string }
+}
+
+/** 승인·반려·정지·정지 해제 결과 */
+export interface ListingStatusResponse {
+  accommodationId: number
+  listingStatus: ListingStatus
+}
+
+export type ListingStatusAction = 'approve' | 'reject' | 'suspend' | 'unsuspend'
+
+/** 리뷰 숨김 결과 (POST /api/admin/reviews/{reviewId}/hide) */
+export interface ReviewHideResponse {
+  reviewId: number
+  status: 'HIDDEN'
+}
