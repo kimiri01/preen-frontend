@@ -25,7 +25,7 @@ export function Layout({
         memberName={memberName}
         isHost={isHost}
         restoring={restoring}
-     />
+      />
       {notice && (
         <p className="session-notice" role="status">
           {notice}

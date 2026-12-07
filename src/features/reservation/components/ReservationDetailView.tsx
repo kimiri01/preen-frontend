@@ -1,0 +1,329 @@
+import { useEffect, useState } from 'react'
+import { Link } from 'react-router-dom'
+import { getErrorMessage } from '@/common/http'
+import {
+  formatFullDate,
+  formatPrice,
+  formatRate,
+  formatShortDate,
+} from '@/common/utils/format'
+import {
+  RefundPolicyTable,
+  useAccommodationDetail,
+} from '@/features/accommodation/public'
+import { ReservationSummaryCard } from '@/features/reservation/components/Checkout'
+import { ConfirmDialog } from '@/features/reservation/components/Dialog'
+import { HoldCountdown } from '@/features/reservation/components/ReservationParts'
+import { reservationErrorMessages } from '@/features/reservation/errorMessages'
+import {
+  isHoldExpired,
+  useCancelReservation,
+  useHoldRemaining,
+} from '@/features/reservation/hooks/useReservations'
+import type { CancelResult, Reservation } from '@/features/reservation/types'
+
+function fullDateWithWeekdayAndTime(iso: string, time: string = '15:00') {
+  if (!iso) return ''
+  const dateStr = `${formatFullDate(iso)} ${formatShortDate(iso).slice(6)}`
+  return `${dateStr} ${time}`
+}
+
+/** 예약 상세 (Must 20): 결제 대기·예약 확정·취소된 예약. 결제 대기 남은 시간, 예약 취소, 환불 안내를 다룬다. */
+export function ReservationDetailView({
+  reservation,
+  refetch,
+}: {
+  reservation: Reservation
+  refetch: () => Promise<unknown>
+}) {
+  const remaining = useHoldRemaining(reservation)
+  const [confirmOpen, setConfirmOpen] = useState(false)
+  const cancelReservation = useCancelReservation()
+  const cancelling = cancelReservation.isPending
+  const [cancelResult, setCancelResult] = useState<CancelResult | null>(null)
+  const [cancelError, setCancelError] = useState('')
+  const expired = remaining === 0
+
+  // 숙소 상세 mock (체크인/아웃 시각, 주소, 이미지 등)
+  const accomDetail = useAccommodationDetail(reservation.accommodationId)
+
+  // 제한 시간이 끝나면 예약을 다시 조회한다.
+  useEffect(() => {
+    if (expired) void refetch()
+  }, [expired, refetch])
+
+  const wasPaid = reservation.status === 'CONFIRMED'
+  const isExpired = isHoldExpired(reservation)
+  const cancellable =
+    reservation.status === 'CONFIRMED' ||
+    (reservation.status === 'PENDING' && !isExpired)
+
+  const checkInTime = accomDetail.data?.checkInTime?.slice(0, 5) ?? '15:00'
+  const checkOutTime = accomDetail.data?.checkOutTime?.slice(0, 5) ?? '11:00'
+
+  // 상태 텍스트 & 색상 매핑
+  let statusText = '예약 확정'
+  let statusColor = '#4D7764'
+  if (reservation.status === 'CONFIRMED') {
+    statusText = '예약 확정'
+    statusColor = '#4D7764'
+  } else if (reservation.status === 'COMPLETED') {
+    statusText = '이용 완료'
+    statusColor = 'var(--text, #30363d)'
+  } else if (reservation.status === 'CANCELLED') {
+    statusText = '예약 취소됨'
+    statusColor = '#c5221f'
+  } else if (reservation.status === 'PENDING') {
+    if (isExpired) {
+      statusText = '결제 시간 만료'
+      statusColor = '#c5221f'
+    } else {
+      statusText = '결제 대기'
+      statusColor = '#b06000'
+    }
+  }
+
+  const handleCancel = () => {
+    setCancelError('')
+    cancelReservation.mutate(
+      { id: reservation.id, accommodationId: reservation.accommodationId },
+      {
+        // 성공 안내는 아래 "환불 안내" 박스와 바뀐 예약 상태가 대신한다.
+        onSuccess: (result) => setCancelResult(result),
+        onError: (error) => {
+          setCancelError(getErrorMessage(error, reservationErrorMessages))
+          void refetch()
+        },
+        onSettled: () => setConfirmOpen(false),
+      },
+    )
+  }
+
+  return (
+    <div className="reservation-detail-page">
+      {/* 2. 본문 2단 영역 (좌측 상세 + 우측 요약 카드) */}
+      <div className="reservation-detail-body">
+        <div className="reservation-detail-main">
+          {/* 상태 텍스트 */}
+          <div className="detail-status-text" style={{ color: statusColor }}>
+            {statusText}
+          </div>
+
+          {/* 결제 대기 카운트다운 */}
+          {reservation.status === 'PENDING' && remaining !== null && (
+            <HoldCountdown remaining={remaining} />
+          )}
+
+          {/* 숙소명 & 객실명 */}
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
+            <h3 className="detail-accommodation-title">
+              {reservation.accommodationName} · {reservation.roomName}
+            </h3>
+            <p className="detail-address">
+              {accomDetail.data?.address ?? '주소 정보 확인 중'} · 숙소 연락처
+              064-000-0000
+            </p>
+          </div>
+
+          <hr className="detail-divider" />
+
+          {/* 환불 완료 안내 (취소 직후) */}
+          {cancelResult && cancelResult.refundRate !== undefined && (
+            <section className="checkout-note" role="status">
+              <strong style={{ fontSize: '17px' }}>환불 안내</strong>
+              <div
+                className="price-row"
+                style={{ display: 'flex', justifyContent: 'space-between' }}
+              >
+                <span>환불 비율</span>
+                <span>{formatRate(cancelResult.refundRate)}</span>
+              </div>
+              <div
+                className="price-row"
+                style={{ display: 'flex', justifyContent: 'space-between' }}
+              >
+                <span>환불 예정 금액</span>
+                <strong>{formatPrice(cancelResult.refundAmount)}</strong>
+              </div>
+              <div
+                className="price-row"
+                style={{ display: 'flex', justifyContent: 'space-between' }}
+              >
+                <span>위약금</span>
+                <span>{formatPrice(cancelResult.penaltyAmount)}</span>
+              </div>
+              <small className="muted">환불은 결제 수단으로 처리됩니다.</small>
+            </section>
+          )}
+
+          {/* 예약 정보 행 (양 끝 정렬) */}
+          <div className="detail-rows">
+            <div>
+              <span>체크인</span>
+              <strong>
+                {fullDateWithWeekdayAndTime(reservation.checkIn, checkInTime)}
+              </strong>
+            </div>
+            <div>
+              <span>체크아웃</span>
+              <strong>
+                {fullDateWithWeekdayAndTime(reservation.checkOut, checkOutTime)}
+              </strong>
+            </div>
+            <div>
+              <span>예약 인원</span>
+              <strong>성인 {reservation.guestCount}명</strong>
+            </div>
+            <div>
+              <span>예약자</span>
+              <strong>
+                {reservation.guestName}
+                {reservation.guestPhone && ` · ${reservation.guestPhone}`}
+              </strong>
+            </div>
+            <div>
+              <span>결제 금액</span>
+              <strong>
+                {formatPrice(reservation.totalPrice)} ·{' '}
+                {wasPaid ? '카드 결제 완료' : '결제 대기'}
+              </strong>
+            </div>
+          </div>
+
+          <hr className="detail-divider" />
+
+          {/* 취소 및 환불 안내 */}
+          <div className="refund-section">
+            <h4>취소 및 환불 안내</h4>
+            {reservation.refundPolicy?.policyText ? (
+              <p className="refund-highlight">
+                {reservation.refundPolicy.policyText}
+              </p>
+            ) : (
+              <p className="refund-highlight">체크인 7일 전까지 전액 환불</p>
+            )}
+            <p>이후 취소 시 숙소 규정에 따른 취소 수수료가 발생합니다.</p>
+          </div>
+
+          {/* 예약 취소 실패 안내 */}
+          {cancelError && (
+            <p className="form-error" role="alert">
+              {cancelError}
+            </p>
+          )}
+
+          {/* 관리 버튼 */}
+          <div
+            className="actions"
+            style={{ display: 'flex', flexWrap: 'wrap', gap: '12px' }}
+          >
+            {cancellable && (
+              <button
+                type="button"
+                className="btn"
+                style={{
+                  border: '1px solid var(--border)',
+                  padding: '12px 22px',
+                  borderRadius: '7px',
+                  backgroundColor: '#fff',
+                }}
+                onClick={() => setConfirmOpen(true)}
+              >
+                예약 취소
+              </button>
+            )}
+            <Link
+              className="btn"
+              to={`/accommodations/${reservation.accommodationId}`}
+              style={{
+                border: '1px solid var(--border)',
+                padding: '12px 22px',
+                borderRadius: '7px',
+                backgroundColor: '#fff',
+                textDecoration: 'none',
+                color: 'var(--text)',
+              }}
+            >
+              숙소 상세 보기
+            </Link>
+            {reservation.status === 'PENDING' && !isExpired && (
+              <Link
+                className="btn btn-primary"
+                to={`/reservations/${reservation.id}/payment`}
+                style={{
+                  padding: '12px 22px',
+                  borderRadius: '7px',
+                  textDecoration: 'none',
+                }}
+              >
+                결제하기
+              </Link>
+            )}
+            <Link
+              className="btn"
+              to="/me/reservations"
+              style={{
+                border: '1px solid var(--border)',
+                padding: '12px 22px',
+                borderRadius: '7px',
+                backgroundColor: '#fff',
+                textDecoration: 'none',
+                color: 'var(--text)',
+              }}
+            >
+              목록으로
+            </Link>
+          </div>
+
+          {/* 시안 연녹색 안내 상자 1: 음악 리뷰 안내 */}
+          <div className="checkout-note" style={{ width: '100%' }}>
+            <strong>음악 리뷰는 이용 완료 후 등록할 수 있어요</strong>
+            <p>
+              본인의 이용 완료 예약에서만 음악 리뷰를 등록할 수 있습니다.
+              Spotify 한 곡과 1~5점 별점을 함께 선택해요.
+            </p>
+          </div>
+
+          {/* 시안 연녹색 안내 상자 2: 자동 이용 완료 안내 */}
+          <div className="checkout-note" style={{ width: '100%' }}>
+            <strong>예약 확정 → 시스템 자동 이용 완료</strong>
+            <p>
+              숙소 현지 체크아웃 예정 시각 {reservation.checkOut} {checkOutTime}{' '}
+              (Asia/Seoul)이 지나면 시스템이 이용 완료로 전환합니다.
+            </p>
+          </div>
+        </div>
+
+        {/* 3. 우측 숙소 요약 카드 재사용 */}
+        <ReservationSummaryCard reservation={reservation} />
+      </div>
+
+      {/* 예약 취소 확인 다이얼로그 */}
+      <ConfirmDialog
+        open={confirmOpen}
+        title="예약을 취소할까요?"
+        confirmLabel="예약 취소"
+        cancelLabel="닫기"
+        danger
+        pending={cancelling}
+        onConfirm={handleCancel}
+        onCancel={() => setConfirmOpen(false)}
+      >
+        {wasPaid ? (
+          <div className="stack">
+            <span>
+              취소 시점에 따라 환불정책이 적용됩니다. 취소 후에는 되돌릴 수
+              없습니다.
+            </span>
+            <RefundPolicyTable
+              policyText={reservation.refundPolicy?.policyText}
+              rules={reservation.refundPolicy?.rules}
+            />
+          </div>
+        ) : (
+          '결제 전 예약이라 환불 없이 바로 취소됩니다.'
+        )}
+      </ConfirmDialog>
+    </div>
+  )
+}

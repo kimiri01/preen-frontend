@@ -9,3 +9,9 @@ export {
   stayText,
 } from '@/features/reservation/components/ReservationParts'
 export type { Reservation } from '@/features/reservation/types'
+
+// 마이페이지 "예약 내역" 화면에 넣는 내 예약 목록
+export { MyReservationList } from '@/features/reservation/components/MyReservationList'
+
+// 마이페이지 "예약 내역"의 예약 상세 본문
+export { MyReservationDetail } from '@/features/reservation/components/MyReservationDetail'

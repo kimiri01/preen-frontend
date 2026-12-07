@@ -288,7 +288,7 @@ QueryPage 동작:
 - `frame`: 로딩·404·에러를 감쌀 페이지 틀. 기본 `<main className="narrow">`. 숙소 상세는 "이전으로" 버튼을 유지하려고 직접 넘겨요.
 - **children 함수 안에서는 hook을 못 써요.** 데이터에 의존하는 hook이 있으면 컴포넌트를 분리해요. (`ReservationDetail`, `ReservationSuccess`)
 - `refetch`는 TanStack의 안정된 함수를 그대로 넘겨요. 새 함수로 감싸면 그걸 의존성으로 쓰는 `useEffect`가 매 렌더 다시 돌아요.
-- 사용 중: `ReservationSuccessPage`, `ReservationDetailPage`, `AccommodationDetailPage`
+- 사용 중: `ReservationSuccessPage`, `MyReservationDetail`, `AccommodationDetailPage`
 - 쓰지 않음: `ReservationNewPage` (query 2개 + 폼 페이지)
 
 ### 폼 제출 (mutation)
