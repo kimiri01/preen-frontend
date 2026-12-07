@@ -35,6 +35,8 @@ export interface AdminAccommodationDetailResponse {
   checkInTime: string
   checkOutTime: string
   listingStatus: ListingStatus
+  /** 반려·정지 상태일 때 관리자가 남긴 가장 최근 사유. 그 밖의 상태면 null */
+  statusReason: string | null
   imageUrls: string[]
   amenities: { id: number; name: string }[]
   rooms: AdminRoomResponse[]
@@ -49,6 +51,13 @@ export interface ListingStatusResponse {
 }
 
 export type ListingStatusAction = 'approve' | 'reject' | 'suspend' | 'unsuspend'
+
+/** 숙소 상태 변경 요청. reason은 반려·정지일 때만 보낸다. */
+export interface ListingStatusChange {
+  id: number
+  action: ListingStatusAction
+  reason?: string
+}
 
 /** 리뷰 숨김 결과 (POST /api/admin/reviews/{reviewId}/hide) */
 export interface ReviewHideResponse {

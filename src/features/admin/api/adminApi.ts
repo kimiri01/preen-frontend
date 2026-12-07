@@ -4,7 +4,7 @@ import type {
   AdminAccommodationDetailResponse,
   AdminAccommodationSummaryResponse,
   ListingStatus,
-  ListingStatusAction,
+  ListingStatusChange,
   ListingStatusResponse,
   ReviewHideResponse,
 } from '@/features/admin/types'
@@ -31,10 +31,15 @@ export function fetchAdminAccommodationDetail(
   )
 }
 
-export function updateListingStatus(id: number, action: ListingStatusAction) {
+/** 승인·반려·정지·정지 해제. 반려·정지는 사유를 본문 { reason }으로 보낸다. */
+export function updateListingStatus({
+  id,
+  action,
+  reason,
+}: ListingStatusChange) {
   return http.post<ListingStatusResponse>(
     `/api/admin/accommodations/${id}/${action}`,
-    undefined,
+    reason === undefined ? undefined : { reason },
     { auth: true },
   )
 }

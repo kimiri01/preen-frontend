@@ -4,6 +4,7 @@ import {
   Button,
   Card,
   Descriptions,
+  Input,
   Modal,
   Select,
   Space,
@@ -44,11 +45,26 @@ const ACTIONS: {
 
 const PAGE_SIZE = 10
 
+/** 사유를 꼭 받아야 하는 상태 변경. 사유는 호스트 화면에 그대로 보인다. */
+const REASON_REQUIRED_ACTIONS: ListingStatusAction[] = ['reject', 'suspend']
+
+/** 반려·정지 사유 최대 글자 수 (서버 @Size(max = 500)) */
+const STATUS_REASON_MAX_LENGTH = 500
+
+/** 사유 입력 창을 띄운 숙소와 상태 변경 */
+interface ReasonTarget {
+  id: number
+  name: string
+  action: ListingStatusAction
+  label: string
+}
+
 /** 숙소 검수: 상태별 목록, 상세 보기, 승인·반려·정지·정지 해제 */
 export function AdminAccommodationsPage() {
   const [status, setStatus] = useState<ListingStatus>('PENDING')
   const [page, setPage] = useState(0)
   const [detailId, setDetailId] = useState<number | null>(null)
+  const [reasonTarget, setReasonTarget] = useState<ReasonTarget | null>(null)
   const list = useAdminAccommodations(status, page, PAGE_SIZE)
   const changeStatus = useUpdateListingStatus()
 
@@ -84,7 +100,16 @@ export function AdminAccommodationsPage() {
                 changeStatus.variables?.id === row.id &&
                 changeStatus.variables.action === action
               }
-              onClick={() => changeStatus.mutate({ id: row.id, action })}
+              onClick={() =>
+                REASON_REQUIRED_ACTIONS.includes(action)
+                  ? setReasonTarget({
+                      id: row.id,
+                      name: row.name,
+                      action,
+                      label,
+                    })
+                  : changeStatus.mutate({ id: row.id, action })
+              }
             >
               {label}
             </Button>
@@ -135,7 +160,73 @@ export function AdminAccommodationsPage() {
         id={detailId}
         onClose={() => setDetailId(null)}
       />
+      {reasonTarget && (
+        <StatusReasonModal
+          target={reasonTarget}
+          pending={changeStatus.isPending}
+          error={
+            changeStatus.isError &&
+            changeStatus.variables?.id === reasonTarget.id &&
+            changeStatus.variables.action === reasonTarget.action
+              ? getErrorMessage(changeStatus.error)
+              : null
+          }
+          onSubmit={(reason) =>
+            changeStatus.mutate(
+              { id: reasonTarget.id, action: reasonTarget.action, reason },
+              { onSuccess: () => setReasonTarget(null) },
+            )
+          }
+          onClose={() => setReasonTarget(null)}
+        />
+      )}
     </Card>
+  )
+}
+
+/**
+ * 반려·정지 사유 입력 창. 사유는 호스트에게 그대로 보이므로 비워 둘 수 없다.
+ * 숙소마다 새로 그려서(조건부 렌더링) 이전에 쓰던 사유가 남지 않는다.
+ */
+function StatusReasonModal({
+  target,
+  pending,
+  error,
+  onSubmit,
+  onClose,
+}: {
+  target: ReasonTarget
+  pending: boolean
+  error: string | null
+  onSubmit: (reason: string) => void
+  onClose: () => void
+}) {
+  const [reason, setReason] = useState('')
+  const trimmed = reason.trim()
+
+  return (
+    <Modal
+      open
+      title={`숙소 ${target.label}: ${target.name}`}
+      okText={target.label}
+      cancelText="취소"
+      okButtonProps={{ danger: true, disabled: trimmed.length === 0 }}
+      confirmLoading={pending}
+      onOk={() => onSubmit(trimmed)}
+      onCancel={onClose}
+    >
+      <p>{target.label} 사유는 호스트의 숙소 관리 화면에 그대로 보여요.</p>
+      <Input.TextArea
+        value={reason}
+        onChange={(event) => setReason(event.target.value)}
+        maxLength={STATUS_REASON_MAX_LENGTH}
+        showCount
+        autoSize={{ minRows: 4 }}
+        placeholder={`${target.label} 사유를 입력하세요`}
+        aria-label={`${target.label} 사유`}
+      />
+      {error && <Alert type="error" title={error} style={{ marginTop: 12 }} />}
+    </Modal>
   )
 }
 
@@ -168,6 +259,11 @@ function AccommodationDetailModal({
             <Descriptions.Item label="상태">
               {data.listingStatus}
             </Descriptions.Item>
+            {data.statusReason && (
+              <Descriptions.Item label="반려·정지 사유">
+                {data.statusReason}
+              </Descriptions.Item>
+            )}
             <Descriptions.Item label="사업자명">
               {data.business?.businessName}
             </Descriptions.Item>

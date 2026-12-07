@@ -6,7 +6,7 @@ import {
   updateReviewHidden,
 } from '@/features/admin/api/adminApi'
 import { adminKeys } from '@/features/admin/queryKeys'
-import type { ListingStatus, ListingStatusAction } from '@/features/admin/types'
+import type { ListingStatus, ListingStatusChange } from '@/features/admin/types'
 
 export function useAdminAccommodations(
   status: ListingStatus,
@@ -31,8 +31,7 @@ export function useAdminAccommodationDetail(id: number | null) {
 export function useUpdateListingStatus() {
   const queryClient = useQueryClient()
   return useMutation({
-    mutationFn: ({ id, action }: { id: number; action: ListingStatusAction }) =>
-      updateListingStatus(id, action),
+    mutationFn: (change: ListingStatusChange) => updateListingStatus(change),
     onSuccess: () => queryClient.invalidateQueries({ queryKey: adminKeys.all }),
   })
 }

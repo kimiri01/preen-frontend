@@ -287,6 +287,14 @@ function ListingStatusCard({
         </div>
         {button}
       </div>
+      {stay.statusReason && (
+        <Alert
+          type="error"
+          showIcon
+          title={`${stay.listingStatus === 'SUSPENDED' ? '정지' : '반려'} 사유`}
+          description={stay.statusReason}
+        />
+      )}
       {action.isError && (
         <Alert
           type="error"
