@@ -16,11 +16,14 @@ export type {
   RefundPolicy,
 } from '@/features/accommodation/types'
 
-export { RefundPolicyTable } from '@/features/accommodation/components/RefundPolicyTable'
-export { useRoomAvailability } from '@/features/accommodation/hooks/useRoomAvailability'
 
 export { accommodationDetailPath } from '@/features/accommodation/hooks/useSearchConditions'
 export { useAccommodationDetail } from '@/features/accommodation/hooks/useAccommodationDetail'
+export { useCategories } from '@/features/accommodation/hooks/useCategories'
+export { useRegions } from '@/features/accommodation/hooks/useRegions'
+
+export { RefundPolicyTable } from '@/features/accommodation/components/RefundPolicyTable'
+export { useRoomAvailability } from '@/features/accommodation/hooks/useRoomAvailability'
 
 export { accommodationKeys } from '@/features/accommodation/queryKeys'
 export {
@@ -39,3 +42,4 @@ export type {
   AccommodationSummaryResponse,
   FavoriteBinding,
 } from '@/features/accommodation/types'
+

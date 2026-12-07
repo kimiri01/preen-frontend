@@ -1,3 +1,5 @@
+import { Link } from 'react-router-dom'
+
 export function Footer() {
   return (
     <footer>
@@ -10,7 +12,8 @@ export function Footer() {
               <button type="button">이용약관</button>
               <button type="button">개인정보처리방침</button>
               <button type="button">고객센터</button>
-              <button type="button">입점 문의</button>
+              <Link to="/host/onboarding">사업자 등록</Link>
+              
             </nav>
           </div>
           <small className="company">

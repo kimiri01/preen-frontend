@@ -4,3 +4,13 @@ dist/
 .env
 .env.local
 .DS_Store
+
+# Generated screenshots and viewer documents
+screenshots/
+*.pdf
+preen_screens.html
+capture_all.js
+generate_pdf.js
+*.png
+
+.pen/
