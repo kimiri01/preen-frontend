@@ -391,7 +391,7 @@ function StatusHistoryTable({ id }: { id: number }) {
         {
           title: '시각',
           dataIndex: 'createdAt',
-          render: (value: string) => formatLocalDateTime(value),
+          render: (value: string) => formatDateTime(value),
         },
         {
           title: '변경',
@@ -412,16 +412,4 @@ function StatusHistoryTable({ id }: { id: number }) {
       ]}
     />
   )
-}
-
-/** UTC 시각 문자열을 브라우저 시간대의 `2026. 12. 01. 14:30` 형식으로 바꾼다 */
-function formatLocalDateTime(value: string): string {
-  return new Date(value).toLocaleString('ko-KR', {
-    year: 'numeric',
-    month: '2-digit',
-    day: '2-digit',
-    hour: '2-digit',
-    minute: '2-digit',
-    hour12: false,
-  })
 }

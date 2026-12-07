@@ -160,6 +160,10 @@ export function useReservation(id: number) {
 - `any`를 쓰지 않는다. 모르는 값은 `unknown`으로 받고 좁힌다.
 - 타입만 가져올 때는 `import type`을 쓴다 (`verbatimModuleSyntax` 설정).
 - 주석은 한국어로, "왜 이렇게 했는지"가 필요한 곳에만 단다.
+- 서버 시각은 한국 시간으로 보여 준다. 문자열을 잘라 쓰거나 `new Date(...).toLocaleString()`을 직접 쓰지 않고 공통 유틸을 쓴다.
+  - 화면 표시: `@/common/utils/format`의 `formatDateTime` → `2026.12.07 12:15`. 서버 값이 `+09:00`·`Z`(UTC)·시간대 없음 중 무엇이든 브라우저 시간대와 상관없이 한국 시간으로 바꾼다.
+  - 시각 계산(만료 비교 등): `@/common/utils/date`의 `parseKstDateTime`으로 `Date`를 만든다.
+  - 날짜만 있는 값(`2026-12-07`)은 `formatFullDate`·`formatShortDate`를 쓴다.
 
 ## 8. 환경변수와 보안
 
