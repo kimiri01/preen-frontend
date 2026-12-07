@@ -10,7 +10,9 @@ import { accommodationRoutes } from '@/features/accommodation/public'
 import { mainRoutes } from '@/features/mainPage/public'
 import { FavoriteBindingProvider } from '@/features/favorite/public'
 import { paymentRoutes } from '@/features/payment/public'
+
 import { reviewRoutes } from '@/features/review/public'
+import { hostRoute } from '@/features/host/public'
 import {
   authRoutes,
   restoreLogin,
@@ -29,8 +31,10 @@ function AppLayout() {
           recent: <RecentlyViewedPanel />,
         }}
         memberName={member?.name ?? null}
+        isHost={member?.role ==='HOST'}
         restoring={restoring}
         notice={notice}
+        
       />
     </FavoriteBindingProvider>
   )
@@ -64,6 +68,8 @@ const router = createBrowserRouter([
       },
     ],
   },
+  // 호스트 화면은 게스트 헤더(AppLayout) 밖에 둔다
+  { ...hostRoute, path: '/host' },
 ])
 
 export function App() {
