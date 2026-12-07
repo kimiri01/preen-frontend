@@ -22,6 +22,7 @@ export interface AdminRoomResponse {
   maxCapacity: number
   nightlyPrice: number
   status: string
+  imageUrls: string[]
 }
 
 /** 검수용 숙소 상세 (GET /api/admin/accommodations/{id}) = HostAccommodationDetail + business */

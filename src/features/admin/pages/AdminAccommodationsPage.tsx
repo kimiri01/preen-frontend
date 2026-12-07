@@ -4,6 +4,7 @@ import {
   Button,
   Card,
   Descriptions,
+  Image,
   Input,
   Modal,
   Select,
@@ -286,6 +287,9 @@ function AccommodationDetailModal({
             <Descriptions.Item label="설명">
               {data.description}
             </Descriptions.Item>
+            <Descriptions.Item label="숙소 사진">
+              <PhotoList urls={data.imageUrls} alt={data.name} size={96} />
+            </Descriptions.Item>
           </Descriptions>
           <Table
             rowKey="id"
@@ -298,10 +302,45 @@ function AccommodationDetailModal({
               { title: '최대 인원', dataIndex: 'maxCapacity' },
               { title: '1박 요금', dataIndex: 'nightlyPrice' },
               { title: '상태', dataIndex: 'status' },
+              {
+                title: '사진',
+                render: (_, room) => (
+                  <PhotoList urls={room.imageUrls} alt={room.name} size={48} />
+                ),
+              },
             ]}
           />
         </Space>
       )}
     </Modal>
+  )
+}
+
+/** 검수용 사진 목록. 누르면 크게 보고 넘겨 볼 수 있다. */
+function PhotoList({
+  urls,
+  alt,
+  size,
+}: {
+  urls: string[] | undefined
+  alt: string
+  size: number
+}) {
+  if (!urls || urls.length === 0) return <span>사진 없음</span>
+  return (
+    <Image.PreviewGroup>
+      <Space wrap>
+        {urls.map((url, index) => (
+          <Image
+            key={url}
+            src={url}
+            alt={`${alt} 사진 ${index + 1}`}
+            width={size}
+            height={size}
+            style={{ objectFit: 'cover' }}
+          />
+        ))}
+      </Space>
+    </Image.PreviewGroup>
   )
 }
