@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { getErrorMessage } from '@/common/http'
+import { todayKst } from '@/common/utils/date'
 import {
   formatDateTime,
   formatFullDate,
@@ -29,6 +30,9 @@ const REFUND_STATUS_LABEL: Record<RefundStatus, string> = {
   FAILED: '환불 실패',
 }
 
+/** 백엔드 CancelRequest.reason 최대 길이 (토스 취소 사유 제한) */
+const CANCEL_REASON_MAX_LENGTH = 200
+
 function fullDateWithWeekdayAndTime(iso: string, time: string = '15:00') {
   if (!iso) return ''
   const dateStr = `${formatFullDate(iso)} ${formatShortDate(iso).slice(6)}`
@@ -50,6 +54,7 @@ export function ReservationDetailView({
   // 취소 응답은 환불 내역이 담긴 예약이다. 상세를 다시 불러오기 전에도 환불 내역을 바로 보여 준다.
   const [cancelled, setCancelled] = useState<Reservation | null>(null)
   const [cancelError, setCancelError] = useState('')
+  const [cancelReason, setCancelReason] = useState('')
   const refund = reservation.refund ?? cancelled?.refund
   const expired = remaining === 0
 
@@ -74,9 +79,15 @@ export function ReservationDetailView({
   } else if (reservation.status === 'CANCELLED') {
     paymentText = refund ? '결제 취소' : '결제 전 취소'
   }
+
+  // 백엔드 Reservation.isCancellable()과 같은 기준: 한국 시간으로 체크인 전날까지만 취소할 수 있다.
+  // checkIn은 YYYY-MM-DD라 문자열 비교로 날짜 순서를 알 수 있다.
+  const beforeCheckIn = todayKst() < reservation.checkIn
   const cancellable =
-    reservation.status === 'CONFIRMED' ||
-    (reservation.status === 'PENDING' && !isExpired)
+    beforeCheckIn &&
+    (reservation.status === 'CONFIRMED' ||
+      (reservation.status === 'PENDING' && !isExpired))
+  const checkInDayReached = reservation.status === 'CONFIRMED' && !beforeCheckIn
 
   const checkInTime = accomDetail.data?.checkInTime?.slice(0, 5) ?? '15:00'
   const checkOutTime = accomDetail.data?.checkOutTime?.slice(0, 5) ?? '11:00'
@@ -103,10 +114,19 @@ export function ReservationDetailView({
     }
   }
 
+  const openCancelDialog = () => {
+    setCancelReason('')
+    setConfirmOpen(true)
+  }
+
   const handleCancel = () => {
     setCancelError('')
     cancelReservation.mutate(
-      { id: reservation.id, accommodationId: reservation.accommodationId },
+      {
+        id: reservation.id,
+        accommodationId: reservation.accommodationId,
+        reason: cancelReason,
+      },
       {
         // 성공 안내는 아래 "환불 안내" 박스와 바뀐 예약 상태가 대신한다.
         onSuccess: (result) => setCancelled(result),
@@ -237,6 +257,9 @@ export function ReservationDetailView({
               <p className="refund-highlight">체크인 7일 전까지 전액 환불</p>
             )}
             <p>이후 취소 시 숙소 규정에 따른 취소 수수료가 발생합니다.</p>
+            {checkInDayReached && (
+              <p>체크인 당일부터는 예약을 취소할 수 없습니다.</p>
+            )}
           </div>
 
           {/* 예약 취소 실패 안내 */}
@@ -261,7 +284,7 @@ export function ReservationDetailView({
                   borderRadius: '7px',
                   backgroundColor: '#fff',
                 }}
-                onClick={() => setConfirmOpen(true)}
+                onClick={openCancelDialog}
               >
                 예약 취소
               </button>
@@ -343,20 +366,48 @@ export function ReservationDetailView({
         onConfirm={handleCancel}
         onCancel={() => setConfirmOpen(false)}
       >
-        {wasPaid ? (
-          <div className="stack">
-            <span>
-              취소 시점에 따라 환불정책이 적용됩니다. 취소 후에는 되돌릴 수
-              없습니다.
-            </span>
-            <RefundPolicyTable
-              policyText={reservation.refundPolicy?.policyText}
-              rules={reservation.refundPolicy?.rules}
+        <div className="stack">
+          {wasPaid ? (
+            <>
+              <span>
+                취소 시점에 따라 환불정책이 적용됩니다. 취소 후에는 되돌릴 수
+                없습니다.
+              </span>
+              <RefundPolicyTable
+                policyText={reservation.refundPolicy?.policyText}
+                rules={reservation.refundPolicy?.rules}
+              />
+            </>
+          ) : (
+            <span>결제 전 예약이라 환불 없이 바로 취소됩니다.</span>
+          )}
+          <label
+            htmlFor="cancel-reason"
+            style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}
+          >
+            <span>취소 사유 (선택)</span>
+            <textarea
+              id="cancel-reason"
+              value={cancelReason}
+              onChange={(event) => setCancelReason(event.target.value)}
+              maxLength={CANCEL_REASON_MAX_LENGTH}
+              rows={3}
+              placeholder="예: 일정 변경"
+              disabled={cancelling}
+              style={{
+                width: '100%',
+                padding: '10px 12px',
+                border: '1px solid var(--border)',
+                borderRadius: '7px',
+                font: 'inherit',
+                resize: 'vertical',
+              }}
             />
-          </div>
-        ) : (
-          '결제 전 예약이라 환불 없이 바로 취소됩니다.'
-        )}
+            <small className="muted" style={{ alignSelf: 'flex-end' }}>
+              {cancelReason.length}/{CANCEL_REASON_MAX_LENGTH}
+            </small>
+          </label>
+        </div>
       </ConfirmDialog>
     </div>
   )
