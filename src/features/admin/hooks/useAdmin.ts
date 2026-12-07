@@ -1,5 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import {
+  fetchAccommodationStatusHistory,
   fetchAdminAccommodationDetail,
   fetchAdminAccommodations,
   updateListingStatus,
@@ -25,6 +26,14 @@ export function useAdminAccommodationDetail(id: number | null) {
     queryKey: adminKeys.accommodationDetail(id),
     queryFn: ({ signal }) => fetchAdminAccommodationDetail(id ?? 0, signal),
     enabled: id !== null,
+  })
+}
+
+/** 숙소 상태 변경 이력. 상세 창에서 이력을 펼쳤을 때만 불러온다. */
+export function useAccommodationStatusHistory(id: number) {
+  return useQuery({
+    queryKey: adminKeys.accommodationStatusHistory(id),
+    queryFn: ({ signal }) => fetchAccommodationStatusHistory(id, signal),
   })
 }
 

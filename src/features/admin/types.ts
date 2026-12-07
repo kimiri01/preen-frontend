@@ -65,3 +65,18 @@ export interface ReviewHideResponse {
   reviewId: number
   status: 'HIDDEN'
 }
+
+/** 상태를 바꾼 주체. 숙소 호스트면 HOST, 다른 회원(관리자)이면 ADMIN, 회원 없이 바뀌었으면 SYSTEM */
+export type StatusChangedByType = 'HOST' | 'ADMIN' | 'SYSTEM'
+
+/** 숙소 판매 상태 변경 이력 한 건 (GET /api/admin/accommodations/{id}/status-history) */
+export interface AccommodationStatusHistoryResponse {
+  id: number
+  previousStatus: ListingStatus | null
+  newStatus: ListingStatus
+  reason: string | null
+  changedByType: StatusChangedByType
+  changedBy: number | null
+  /** UTC 시각 (예: "2026-12-01T05:30:00Z") */
+  createdAt: string
+}

@@ -1,6 +1,7 @@
 import { http } from '@/common/http'
 import type { PageResponse } from '@/common/types/api'
 import type {
+  AccommodationStatusHistoryResponse,
   AdminAccommodationDetailResponse,
   AdminAccommodationSummaryResponse,
   ListingStatus,
@@ -27,6 +28,17 @@ export function fetchAdminAccommodationDetail(
 ) {
   return http.get<AdminAccommodationDetailResponse>(
     `/api/admin/accommodations/${id}`,
+    { auth: true, signal },
+  )
+}
+
+/** 숙소 판매 상태 변경 이력 (최근 것부터) */
+export function fetchAccommodationStatusHistory(
+  id: number,
+  signal?: AbortSignal,
+) {
+  return http.get<AccommodationStatusHistoryResponse[]>(
+    `/api/admin/accommodations/${id}/status-history`,
     { auth: true, signal },
   )
 }

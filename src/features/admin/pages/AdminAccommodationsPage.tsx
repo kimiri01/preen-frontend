@@ -3,6 +3,7 @@ import {
   Alert,
   Button,
   Card,
+  Collapse,
   Descriptions,
   Image,
   Input,
@@ -14,14 +15,17 @@ import {
 import type { TableColumnsType } from 'antd'
 import { getErrorMessage } from '@/common/http'
 import {
+  useAccommodationStatusHistory,
   useAdminAccommodationDetail,
   useAdminAccommodations,
   useUpdateListingStatus,
 } from '@/features/admin/hooks/useAdmin'
 import type {
+  AccommodationStatusHistoryResponse,
   AdminAccommodationSummaryResponse,
   ListingStatus,
   ListingStatusAction,
+  StatusChangedByType,
 } from '@/features/admin/types'
 
 const STATUS_OPTIONS: ListingStatus[] = [
@@ -45,6 +49,13 @@ const ACTIONS: {
 ]
 
 const PAGE_SIZE = 10
+
+/** 이력에서 상태를 바꾼 주체 표시 */
+const CHANGED_BY_LABELS: Record<StatusChangedByType, string> = {
+  HOST: '호스트',
+  ADMIN: '관리자',
+  SYSTEM: '시스템',
+}
 
 /** 사유를 꼭 받아야 하는 상태 변경. 사유는 호스트 화면에 그대로 보인다. */
 const REASON_REQUIRED_ACTIONS: ListingStatusAction[] = ['reject', 'suspend']
@@ -310,6 +321,15 @@ function AccommodationDetailModal({
               },
             ]}
           />
+          <Collapse
+            items={[
+              {
+                key: 'status-history',
+                label: '상태 변경 이력',
+                children: <StatusHistoryTable id={data.id} />,
+              },
+            ]}
+          />
         </Space>
       )}
     </Modal>
@@ -343,4 +363,61 @@ function PhotoList({
       </Space>
     </Image.PreviewGroup>
   )
+}
+
+/**
+ * 숙소 상태 변경 이력 (최근 것부터).
+ * Collapse가 펼쳐질 때 처음 그려지므로, 펼쳤을 때만 이력을 불러온다.
+ */
+function StatusHistoryTable({ id }: { id: number }) {
+  const history = useAccommodationStatusHistory(id)
+
+  if (history.isError) {
+    return <Alert type="error" title={getErrorMessage(history.error)} />
+  }
+  return (
+    <Table<AccommodationStatusHistoryResponse>
+      rowKey="id"
+      size="small"
+      pagination={false}
+      loading={history.isLoading}
+      dataSource={history.data ?? []}
+      locale={{ emptyText: '상태 변경 이력이 없어요.' }}
+      columns={[
+        {
+          title: '시각',
+          dataIndex: 'createdAt',
+          render: (value: string) => formatLocalDateTime(value),
+        },
+        {
+          title: '변경',
+          render: (_, row) => `${row.previousStatus ?? '-'} → ${row.newStatus}`,
+        },
+        {
+          title: '변경한 사람',
+          render: (_, row) =>
+            row.changedBy === null
+              ? CHANGED_BY_LABELS[row.changedByType]
+              : `${CHANGED_BY_LABELS[row.changedByType]} #${row.changedBy}`,
+        },
+        {
+          title: '사유',
+          dataIndex: 'reason',
+          render: (value: string | null) => value ?? '-',
+        },
+      ]}
+    />
+  )
+}
+
+/** UTC 시각 문자열을 브라우저 시간대의 `2026. 12. 01. 14:30` 형식으로 바꾼다 */
+function formatLocalDateTime(value: string): string {
+  return new Date(value).toLocaleString('ko-KR', {
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+    hour: '2-digit',
+    minute: '2-digit',
+    hour12: false,
+  })
 }
