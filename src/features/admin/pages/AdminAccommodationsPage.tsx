@@ -8,12 +8,13 @@ import {
   Image,
   Input,
   Modal,
-  Select,
   Space,
   Table,
+  Tabs,
 } from 'antd'
 import type { TableColumnsType } from 'antd'
 import { getErrorMessage } from '@/common/http'
+import { formatDateTime } from '@/common/utils/format'
 import {
   useAccommodationStatusHistory,
   useAdminAccommodationDetail,
@@ -93,7 +94,11 @@ export function AdminAccommodationsPage() {
       dataIndex: 'hasRefundPolicy',
       render: (value: boolean) => (value ? '있음' : '없음'),
     },
-    { title: '등록일', dataIndex: 'createdAt' },
+    {
+      title: '등록일',
+      dataIndex: 'createdAt',
+      render: (value: string) => formatDateTime(value),
+    },
     {
       title: '관리',
       render: (_, row) => (
@@ -134,14 +139,13 @@ export function AdminAccommodationsPage() {
   return (
     <Card title="숙소 검수">
       <Space orientation="vertical" style={{ width: '100%' }}>
-        <Select
-          value={status}
-          options={STATUS_OPTIONS.map((value) => ({ value, label: value }))}
-          onChange={(value) => {
-            setStatus(value)
+        <Tabs
+          activeKey={status}
+          items={STATUS_OPTIONS.map((value) => ({ key: value, label: value }))}
+          onChange={(key) => {
+            setStatus(key as ListingStatus)
             setPage(0)
           }}
-          style={{ width: 160 }}
         />
         {changeStatus.isError && (
           <Alert type="error" title={getErrorMessage(changeStatus.error)} />
