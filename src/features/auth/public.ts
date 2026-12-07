@@ -3,6 +3,7 @@ export {
   clearLoginSession,
   restoreLogin,
   useLoginSession,
+  applyNewToken,
 } from '@/features/auth/hooks/useLoginSession'
 
 export { RequireLogin } from '@/features/auth/components/RequireLogin'

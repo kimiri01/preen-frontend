@@ -51,7 +51,7 @@ export function ForbiddenView({ isGuest = false }: { isGuest?: boolean }) {
       }
     >
       {isGuest && (
-        <Link className="btn btn-primary" to="/host/register">
+        <Link className="btn btn-primary" to="/host/onboarding">
           사업자 등록하기
         </Link>
       )}
