@@ -19,6 +19,8 @@ export const RESERVATION_ERROR = {
   DATE_RANGE_TOO_LONG: 'DATE_RANGE_TOO_LONG',
   NOTHING_TO_UPDATE: 'NOTHING_TO_UPDATE',
   TOTAL_COUNT_TOO_SMALL: 'TOTAL_COUNT_TOO_SMALL',
+  // PaymentErrorCode (예약 취소 때 토스 결제 취소 실패, 502)
+  PAYMENT_TOSS_CANCEL_FAILED: 'PAYMENT_TOSS_CANCEL_FAILED',
 } as const
 
 /** 화면 문구. getErrorMessage(error, reservationErrorMessages)로만 쓴다. */
@@ -40,6 +42,9 @@ export const reservationErrorMessages: Record<string, string> = {
     '수량, 가격, 판매 마감 중 하나 이상을 입력해 주세요.',
   [RESERVATION_ERROR.TOTAL_COUNT_TOO_SMALL]:
     '이미 예약되었거나 선점된 수량보다 적게 설정할 수 없습니다.',
+  // 5xx라 표에 없으면 일반 문구가 나가므로 넣어 둔다. 예약은 취소되지 않은 상태로 남는다.
+  [RESERVATION_ERROR.PAYMENT_TOSS_CANCEL_FAILED]:
+    '결제 취소에 실패해 예약을 취소하지 못했습니다. 잠시 후 다시 시도해 주세요.',
 }
 
 export const RESERVATION_ADULT_ONLY = 'ADULT_ONLY'

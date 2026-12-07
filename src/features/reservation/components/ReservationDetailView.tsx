@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { getErrorMessage } from '@/common/http'
 import {
+  formatDateTime,
   formatFullDate,
   formatPrice,
   formatRate,
@@ -20,7 +21,13 @@ import {
   useCancelReservation,
   useHoldRemaining,
 } from '@/features/reservation/hooks/useReservations'
-import type { CancelResult, Reservation } from '@/features/reservation/types'
+import type { RefundStatus, Reservation } from '@/features/reservation/types'
+
+const REFUND_STATUS_LABEL: Record<RefundStatus, string> = {
+  REQUESTED: '환불 처리 중',
+  COMPLETED: '환불 완료',
+  FAILED: '환불 실패',
+}
 
 function fullDateWithWeekdayAndTime(iso: string, time: string = '15:00') {
   if (!iso) return ''
@@ -40,8 +47,10 @@ export function ReservationDetailView({
   const [confirmOpen, setConfirmOpen] = useState(false)
   const cancelReservation = useCancelReservation()
   const cancelling = cancelReservation.isPending
-  const [cancelResult, setCancelResult] = useState<CancelResult | null>(null)
+  // 취소 응답은 환불 내역이 담긴 예약이다. 상세를 다시 불러오기 전에도 환불 내역을 바로 보여 준다.
+  const [cancelled, setCancelled] = useState<Reservation | null>(null)
   const [cancelError, setCancelError] = useState('')
+  const refund = reservation.refund ?? cancelled?.refund
   const expired = remaining === 0
 
   // 숙소 상세 mock (체크인/아웃 시각, 주소, 이미지 등)
@@ -54,6 +63,17 @@ export function ReservationDetailView({
 
   const wasPaid = reservation.status === 'CONFIRMED'
   const isExpired = isHoldExpired(reservation)
+  const refundRate =
+    refund && reservation.totalPrice > 0
+      ? refund.refundAmount / reservation.totalPrice
+      : 0
+
+  let paymentText = '카드 결제 완료'
+  if (reservation.status === 'PENDING') {
+    paymentText = '결제 대기'
+  } else if (reservation.status === 'CANCELLED') {
+    paymentText = refund ? '결제 취소' : '결제 전 취소'
+  }
   const cancellable =
     reservation.status === 'CONFIRMED' ||
     (reservation.status === 'PENDING' && !isExpired)
@@ -89,7 +109,7 @@ export function ReservationDetailView({
       { id: reservation.id, accommodationId: reservation.accommodationId },
       {
         // 성공 안내는 아래 "환불 안내" 박스와 바뀐 예약 상태가 대신한다.
-        onSuccess: (result) => setCancelResult(result),
+        onSuccess: (result) => setCancelled(result),
         onError: (error) => {
           setCancelError(getErrorMessage(error, reservationErrorMessages))
           void refetch()
@@ -127,32 +147,47 @@ export function ReservationDetailView({
 
           <hr className="detail-divider" />
 
-          {/* 환불 완료 안내 (취소 직후) */}
-          {cancelResult && cancelResult.refundRate !== undefined && (
+          {/* 환불 내역 (결제된 예약을 취소한 뒤) */}
+          {refund && (
             <section className="checkout-note" role="status">
-              <strong style={{ fontSize: '17px' }}>환불 안내</strong>
+              <strong style={{ fontSize: '17px' }}>환불 내역</strong>
               <div
                 className="price-row"
                 style={{ display: 'flex', justifyContent: 'space-between' }}
               >
                 <span>환불 비율</span>
-                <span>{formatRate(cancelResult.refundRate)}</span>
+                <span>{formatRate(refundRate)}</span>
               </div>
               <div
                 className="price-row"
                 style={{ display: 'flex', justifyContent: 'space-between' }}
               >
-                <span>환불 예정 금액</span>
-                <strong>{formatPrice(cancelResult.refundAmount)}</strong>
+                <span>환불 금액</span>
+                <strong>{formatPrice(refund.refundAmount)}</strong>
               </div>
               <div
                 className="price-row"
                 style={{ display: 'flex', justifyContent: 'space-between' }}
               >
                 <span>위약금</span>
-                <span>{formatPrice(cancelResult.penaltyAmount)}</span>
+                <span>{formatPrice(refund.penaltyAmount)}</span>
               </div>
-              <small className="muted">환불은 결제 수단으로 처리됩니다.</small>
+              <div
+                className="price-row"
+                style={{ display: 'flex', justifyContent: 'space-between' }}
+              >
+                <span>상태</span>
+                <span>
+                  {REFUND_STATUS_LABEL[refund.status]}
+                  {refund.refundedAt &&
+                    ` · ${formatDateTime(refund.refundedAt)}`}
+                </span>
+              </div>
+              <small className="muted">
+                {refund.status === 'FAILED'
+                  ? '환불 처리에 실패했습니다. 고객센터로 문의해 주세요.'
+                  : '환불 금액은 결제한 수단으로 돌려드립니다.'}
+              </small>
             </section>
           )}
 
@@ -184,8 +219,7 @@ export function ReservationDetailView({
             <div>
               <span>결제 금액</span>
               <strong>
-                {formatPrice(reservation.totalPrice)} ·{' '}
-                {wasPaid ? '카드 결제 완료' : '결제 대기'}
+                {formatPrice(reservation.totalPrice)} · {paymentText}
               </strong>
             </div>
           </div>

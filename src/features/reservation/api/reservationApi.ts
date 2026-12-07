@@ -1,7 +1,6 @@
 import { http } from '@/common/http'
 import type { PageResponse } from '@/common/types/api'
 import type {
-  CancelResult,
   CreateReservationRequest,
   Reservation,
   ReservationStatus,
@@ -53,8 +52,9 @@ export const reservationApi = {
   detail: (id: number) =>
     http.get<Reservation>(`/api/reservations/${id}`, { auth: true }),
 
+  /** 취소된 예약을 돌려준다. 결제된 예약이었으면 refund에 환불 내역이 들어 있다. */
   cancel: (id: number) =>
-    http.post<CancelResult>(`/api/reservations/${id}/cancel`, undefined, {
+    http.post<Reservation>(`/api/reservations/${id}/cancel`, undefined, {
       auth: true,
     }),
 
