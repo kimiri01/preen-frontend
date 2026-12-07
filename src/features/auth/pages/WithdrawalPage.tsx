@@ -2,7 +2,7 @@ import { useRef, useState } from 'react'
 import { Link, Navigate, useNavigate } from 'react-router-dom'
 import { getErrorMessage } from '@/common/http'
 import { authErrorMessages } from '@/features/auth/errorMessages'
-import { withdrawalApi } from '@/features/auth/api/withdrawal'
+import { useWithdrawal } from '@/features/auth/hooks/useWithdrawal'
 import {
   clearLoginSession,
   useLoginSession,
@@ -13,21 +13,25 @@ import '@/features/auth/withdrawal.css'
 export function WithdrawalPage() {
   const { member, restoring } = useLoginSession()
   const navigate = useNavigate()
+  const withdrawal = useWithdrawal()
 
   const busy = useRef(false)
   const [agreed, setAgreed] = useState(false)
-  const [pending, setPending] = useState(false)
+  const [password, setPassword] = useState('')
   const [error, setError] = useState('')
 
+  const pending = withdrawal.isPending
+
   async function confirmWithdrawal() {
-    if (!member || !agreed || busy.current) return
+    if (!member || !agreed || !password.trim() || busy.current) {
+      return
+    }
 
     busy.current = true
-    setPending(true)
     setError('')
 
     try {
-      await withdrawalApi.withdraw()
+      await withdrawal.mutateAsync(password)
 
       clearLoginSession('회원 탈퇴가 완료되었습니다.')
 
@@ -35,8 +39,9 @@ export function WithdrawalPage() {
     } catch (cause) {
       setError(getErrorMessage(cause, authErrorMessages))
     } finally {
+      setPassword('')
+      withdrawal.reset()
       busy.current = false
-      setPending(false)
     }
   }
 
@@ -71,16 +76,31 @@ export function WithdrawalPage() {
           </ul>
         </div>
 
+        <div className="withdrawal-password">
+          <label htmlFor="withdrawal-password">현재 비밀번호</label>
+
+          <input
+            id="withdrawal-password"
+            type="password"
+            autoComplete="current-password"
+            placeholder="현재 비밀번호를 입력해 주세요."
+            value={password}
+            disabled={pending}
+            required
+            onChange={(event) => {
+              setPassword(event.target.value)
+              setError('')
+            }}
+          />
+        </div>
+
         <label className="withdrawal-agreement">
           <input
             type="checkbox"
             checked={agreed}
             disabled={pending}
-            onChange={(event) =>
-              setAgreed(event.target.checked)
-            }
+            onChange={(event) => setAgreed(event.target.checked)}
           />
-
           위 안내 사항을 확인했으며 회원 탈퇴에 동의합니다.
         </label>
 
@@ -92,10 +112,7 @@ export function WithdrawalPage() {
 
         <div className="withdrawal-actions">
           {!pending && (
-            <Link
-              to="/"
-              className="withdrawal-cancel"
-            >
+            <Link to="/" className="withdrawal-cancel">
               취소
             </Link>
           )}
@@ -103,7 +120,7 @@ export function WithdrawalPage() {
           <button
             type="button"
             className="withdrawal-submit"
-            disabled={!agreed || pending}
+            disabled={!agreed || !password.trim() || pending}
             onClick={() => void confirmWithdrawal()}
           >
             {pending ? '탈퇴 처리 중…' : '회원 탈퇴'}
