@@ -32,10 +32,9 @@ function AppLayout() {
           recent: <RecentlyViewedPanel />,
         }}
         memberName={member?.name ?? null}
-        isHost={member?.role ==='HOST'}
+        isHost={member?.role === 'HOST'}
         restoring={restoring}
         notice={notice}
-        
       />
     </FavoriteBindingProvider>
   )
@@ -73,7 +72,6 @@ const router = createBrowserRouter([
   { ...adminRoute, path: '/admin' },
   // 호스트 화면은 게스트 헤더(AppLayout) 밖에 둔다
   { ...hostRoute, path: '/host' },
-
 ])
 
 export function App() {

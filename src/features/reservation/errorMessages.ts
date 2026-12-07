@@ -1,9 +1,7 @@
-
 /**
  * 백엔드 ReservationErrorCode·InventoryErrorCode 이름.
  * 화면에서 특정 코드로 분기할 때(전용 UI)만 쓴다. 문구는 아래 reservationErrorMessages로.
  */
-
 
 export const RESERVATION_ERROR = {
   // ReservationErrorCode
@@ -40,12 +38,10 @@ export const reservationErrorMessages: Record<string, string> = {
   [RESERVATION_ERROR.DATE_RANGE_TOO_LONG]: '날짜 범위가 너무 깁니다.',
   [RESERVATION_ERROR.NOTHING_TO_UPDATE]:
     '수량, 가격, 판매 마감 중 하나 이상을 입력해 주세요.',
-  [RESERVATION_ERROR.TOTAL_COUNT_TOO_SMALL]: '이미 예약되었거나 선점된 수량보다 적게 설정할 수 없습니다.',
+  [RESERVATION_ERROR.TOTAL_COUNT_TOO_SMALL]:
+    '이미 예약되었거나 선점된 수량보다 적게 설정할 수 없습니다.',
 }
-
-
 
 export const RESERVATION_ADULT_ONLY = 'ADULT_ONLY'
 export const INVENTORY_SOLD_OUT = 'SOLD_OUT'
 export const RESERVATION_ROOM_NOT_AVAILABLE = 'ROOM_NOT_AVAILABLE'
-
