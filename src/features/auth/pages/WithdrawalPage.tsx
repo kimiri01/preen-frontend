@@ -1,17 +1,13 @@
 import { useRef, useState } from 'react'
-import { Link, Navigate, useNavigate } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import { getErrorMessage } from '@/common/http'
 import { authErrorMessages } from '@/features/auth/errorMessages'
 import { useWithdrawal } from '@/features/auth/hooks/useWithdrawal'
-import {
-  clearLoginSession,
-  useLoginSession,
-} from '@/features/auth/hooks/useLoginSession'
+import { clearLoginSession } from '@/features/auth/hooks/useLoginSession'
 
 import '@/features/auth/withdrawal.css'
 
 export function WithdrawalPage() {
-  const { member, restoring } = useLoginSession()
   const navigate = useNavigate()
   const withdrawal = useWithdrawal()
 
@@ -23,7 +19,7 @@ export function WithdrawalPage() {
   const pending = withdrawal.isPending
 
   async function confirmWithdrawal() {
-    if (!member || !agreed || !password.trim() || busy.current) {
+    if (!agreed || !password.trim() || busy.current) {
       return
     }
 
@@ -33,9 +29,9 @@ export function WithdrawalPage() {
     try {
       await withdrawal.mutateAsync(password)
 
-      clearLoginSession('회원 탈퇴가 완료되었습니다.')
-
       navigate('/', { replace: true })
+
+      clearLoginSession('회원 탈퇴가 완료되었습니다.')
     } catch (cause) {
       setError(getErrorMessage(cause, authErrorMessages))
     } finally {
@@ -43,18 +39,6 @@ export function WithdrawalPage() {
       withdrawal.reset()
       busy.current = false
     }
-  }
-
-  if (restoring) {
-    return (
-      <main className="withdrawal-page">
-        <p role="status">로그인 상태 확인 중…</p>
-      </main>
-    )
-  }
-
-  if (!member) {
-    return <Navigate to="/" replace />
   }
 
   return (
