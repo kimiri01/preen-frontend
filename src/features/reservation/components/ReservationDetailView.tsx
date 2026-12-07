@@ -249,13 +249,11 @@ export function ReservationDetailView({
           {/* 취소 및 환불 안내 */}
           <div className="refund-section">
             <h4>취소 및 환불 안내</h4>
-            {reservation.refundPolicy?.policyText ? (
-              <p className="refund-highlight">
-                {reservation.refundPolicy.policyText}
-              </p>
-            ) : (
-              <p className="refund-highlight">체크인 7일 전까지 전액 환불</p>
-            )}
+            {/* 예약 때 저장한 환불정책의 실제 규칙을 보여 준다 (설명이 없을 수 있다) */}
+            <RefundPolicyTable
+              policyText={reservation.refundPolicy?.policyText}
+              rules={reservation.refundPolicy?.rules}
+            />
             <p>이후 취소 시 숙소 규정에 따른 취소 수수료가 발생합니다.</p>
             {checkInDayReached && (
               <p>체크인 당일부터는 예약을 취소할 수 없습니다.</p>

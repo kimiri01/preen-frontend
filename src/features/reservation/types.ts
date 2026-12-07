@@ -48,7 +48,7 @@ export interface RefundInfo {
   refundedAt?: string | null
 }
 
-/** 값이 null인 필드는 응답에서 빠진다. */
+/** 서버는 값이 없는 필드도 null로 보낸다. */
 export interface Reservation {
   id: number
   reservationNo: string
@@ -70,8 +70,8 @@ export interface Reservation {
   approvedAt?: string | null
   priceItems: PriceItem[]
   refundPolicy?: RefundPolicySnapshot
-  /** 환불 내역. 결제 전 취소처럼 환불 기록이 없으면 없다 */
-  refund?: RefundInfo
+  /** 환불 내역. 결제 전 취소처럼 환불 기록이 없으면 null */
+  refund?: RefundInfo | null
 }
 
 export interface CreateReservationRequest {
