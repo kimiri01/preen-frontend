@@ -10,7 +10,13 @@ import {
 } from '@/features/mypage/components/MyPageIcons'
 
 export type MyPageMenuKey =
-  'reservations' | 'account' | 'favorites' | 'recent' | 'support' | 'logout'
+  | 'reservations'
+  | 'account'
+  | 'favorites'
+  | 'recent'
+  | 'support'
+  | 'logout'
+  | 'withdrawal'
 
 /** 마이페이지·계정 관리 왼쪽 메뉴. to가 없는 항목은 아직 화면이 없어서 "준비 중"으로 보여 준다. */
 const MENU_ITEMS: {
@@ -41,6 +47,12 @@ const MENU_ITEMS: {
   },
   { key: 'support', label: '고객센터', icon: <HeadphonesIcon /> },
   { key: 'logout', label: '로그아웃', icon: <LogOutIcon />, to: '/logout' },
+  {
+    key: 'withdrawal',
+    label: '회원 탈퇴',
+    icon: <UserIcon />,
+    to: '/withdrawal',
+  },
 ]
 
 export function MyPageMenu({ active }: { active?: MyPageMenuKey }) {
