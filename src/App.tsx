@@ -2,6 +2,7 @@ import { useEffect } from 'react'
 import { createBrowserRouter, RouterProvider } from 'react-router-dom'
 import { Layout } from '@/common/components/Layout'
 import { NotFoundView, RouteError } from '@/common/components/Screens'
+import { inquiryRoutes } from '@/features/inquiry/public'
 import {
   CategoryMenuPanel,
   RecentlyViewedPanel,
@@ -29,10 +30,9 @@ function AppLayout() {
           recent: <RecentlyViewedPanel />,
         }}
         memberName={member?.name ?? null}
-        isHost={member?.role ==='HOST'}
+        isHost={member?.role === 'HOST'}
         restoring={restoring}
         notice={notice}
-        
       />
     </FavoriteBindingProvider>
   )
@@ -59,6 +59,7 @@ const router = createBrowserRouter([
           ...reservationRoutes,
           ...myPageRoutes,
           ...paymentRoutes,
+          ...inquiryRoutes,
           // 없는 주소: 헤더를 남긴 채 404 화면 (없으면 최상위 RouteError가 받아 헤더가 사라짐)
           { path: '*', Component: NotFoundView },
         ],
