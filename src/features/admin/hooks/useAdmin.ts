@@ -8,6 +8,7 @@ import {
 } from '@/features/admin/api/adminApi'
 import { adminKeys } from '@/features/admin/queryKeys'
 import type { ListingStatus, ListingStatusChange } from '@/features/admin/types'
+import { reviewKeys } from '@/features/review/public'
 
 export function useAdminAccommodations(
   status: ListingStatus,
@@ -45,8 +46,12 @@ export function useUpdateListingStatus() {
   })
 }
 
+/** 리뷰 숨김. 성공하면 리뷰 캐시를 무효화해서 숙소 리뷰 목록에서 숨긴 리뷰가 바로 빠지게 한다. */
 export function useHideReview() {
+  const queryClient = useQueryClient()
   return useMutation({
     mutationFn: (reviewId: number) => updateReviewHidden(reviewId),
+    onSuccess: () =>
+      queryClient.invalidateQueries({ queryKey: reviewKeys.all }),
   })
 }
