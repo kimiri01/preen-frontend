@@ -1,0 +1,13 @@
+# VS Code(EditorConfig 확장)와 IntelliJ가 함께 읽는 기본 편집 설정입니다.
+# 코드 서식(따옴표, 세미콜론 등)은 Prettier(.prettierrc.json)가 맡습니다.
+root = true
+
+[*]
+charset = utf-8
+end_of_line = lf
+insert_final_newline = true
+indent_style = space
+indent_size = 2
+
+[*.md]
+trim_trailing_whitespace = false
