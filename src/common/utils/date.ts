@@ -57,10 +57,14 @@ export function upcomingWeekend(today: string = todayKst()) {
   return { checkIn, checkOut: addDays(checkIn, 1) }
 }
 
-/** 서버의 LocalDateTime(Asia/Seoul, 시간대 표기 없음)을 Date로 바꾼다. */
+/**
+ * 서버 시각을 Date로 바꾼다.
+ * 시간대가 붙은 값(`+09:00`, `Z`)은 그대로 읽고, 시간대가 없는 값은 한국 시간으로 본다.
+ */
 export function parseKstDateTime(value: string): Date {
   const trimmed = value.replace(/(\.\d{3})\d+/, '$1')
-  return new Date(`${trimmed}+09:00`)
+  const hasZone = /(Z|[+-]\d{2}:\d{2})$/i.test(trimmed)
+  return new Date(hasZone ? trimmed : `${trimmed}+09:00`)
 }
 
 /** 라이브러리 없이 달력을 그리기 위한 월 계산: 'YYYY-MM' 기준 */

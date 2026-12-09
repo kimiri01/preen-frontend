@@ -1,6 +1,8 @@
-import { Col, Form, Input, Radio, Row, Select } from 'antd'
+import { Alert, Checkbox, Col, Form, Input, Radio, Row, Select } from 'antd'
+import { getErrorMessage } from '@/common/http'
 import { useCategories, useRegions } from '@/features/accommodation/public'
 import { ImageUploadField } from '@/features/host/components/ImageUploadField'
+import { useAmenities } from '@/features/host/hooks/useHostQueries'
 import type {
   AccommodationUpdateRequest,
   HostAccommodationDetail,
@@ -17,12 +19,14 @@ export interface AccommodationFormValues {
   checkOutTime: string
   description?: string
   imageUrls: string[]
+  amenityIds: number[]
 }
 
 export const EMPTY_ACCOMMODATION: Partial<AccommodationFormValues> = {
   checkInTime: '15:00',
   checkOutTime: '11:00',
   imageUrls: [],
+  amenityIds: [],
 }
 
 export function toFormValues(
@@ -37,6 +41,7 @@ export function toFormValues(
     checkOutTime: toTimeInput(stay.checkOutTime),
     description: stay.description ?? undefined,
     imageUrls: stay.imageUrls,
+    amenityIds: stay.amenities.map((amenity) => amenity.id),
   }
 }
 
@@ -52,6 +57,7 @@ export function toRequest(
     checkOutTime: toServerTime(values.checkOutTime),
     description: values.description?.trim() ?? '',
     imageUrls: values.imageUrls ?? [],
+    amenityIds: values.amenityIds ?? [],
   }
 }
 
@@ -187,5 +193,33 @@ export function AccommodationPhotoFields() {
         />
       </Form.Item>
     </>
+  )
+}
+
+/** 편의시설 선택 칸. 고른 편의시설 id 목록을 amenityIds로 보낸다 */
+export function AccommodationAmenityFields() {
+  const amenities = useAmenities()
+
+  return (
+    <Form.Item
+      label="편의시설"
+      name="amenityIds"
+      extra="숙소에서 이용할 수 있는 편의시설을 모두 골라 주세요."
+    >
+      {amenities.isError ? (
+        <Alert
+          type="error"
+          title={`편의시설 목록을 불러오지 못했어요. ${getErrorMessage(amenities.error)}`}
+        />
+      ) : (
+        <Checkbox.Group
+          options={(amenities.data ?? []).map((amenity) => ({
+            value: amenity.id,
+            label: amenity.name,
+          }))}
+          disabled={amenities.isPending}
+        />
+      )}
+    </Form.Item>
   )
 }

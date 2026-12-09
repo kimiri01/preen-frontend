@@ -1,3 +1,5 @@
+import { parseKstDateTime } from '@/common/utils/date'
+
 const WEEKDAYS = ['일', '월', '화', '수', '목', '금', '토']
 
 function pad(value: number) {
@@ -26,9 +28,28 @@ export function formatFullDate(iso: string): string {
   return iso.slice(0, 10).replaceAll('-', '.')
 }
 
-/** LocalDateTime 문자열 → `2026.11.20 14:30` (서버 시각 그대로 표시) */
+/** 서버 시각을 한국 시간으로 나눠 주는 포맷터 (브라우저 시간대와 상관없이 Asia/Seoul) */
+const KST_DATE_TIME = new Intl.DateTimeFormat('en-CA', {
+  timeZone: 'Asia/Seoul',
+  year: 'numeric',
+  month: '2-digit',
+  day: '2-digit',
+  hour: '2-digit',
+  minute: '2-digit',
+  hourCycle: 'h23',
+})
+
+/**
+ * 서버 시각 → 한국 시간 `2026.11.20 14:30`.
+ * `+09:00`·`Z`(UTC)가 붙은 값은 한국 시간으로 바꾸고, 시간대가 없는 값은 한국 시간으로 본다.
+ */
 export function formatDateTime(value: string): string {
-  return `${formatFullDate(value)} ${value.slice(11, 16)}`
+  const date = parseKstDateTime(value)
+  if (Number.isNaN(date.getTime())) return ''
+  const part = (type: Intl.DateTimeFormatPartTypes) =>
+    KST_DATE_TIME.formatToParts(date).find((item) => item.type === type)
+      ?.value ?? ''
+  return `${part('year')}.${part('month')}.${part('day')} ${part('hour')}:${part('minute')}`
 }
 
 /** `15:00:00` → `15:00` */
