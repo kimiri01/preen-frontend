@@ -80,6 +80,23 @@ export function AdminAccommodationsPage() {
   const [reasonTarget, setReasonTarget] = useState<ReasonTarget | null>(null)
   const list = useAdminAccommodations(status, page, PAGE_SIZE)
   const changeStatus = useUpdateListingStatus()
+  // 반려·정지 오류는 사유 입력 팝업 안에서만 보여 준다.
+  const isReasonActionError =
+    changeStatus.isError &&
+    changeStatus.variables !== undefined &&
+    REASON_REQUIRED_ACTIONS.includes(changeStatus.variables.action)
+
+  /** 사유 입력 팝업을 연다. 이전 상태 변경의 오류·성공 표시는 지운다. */
+  const openReasonModal = (target: ReasonTarget) => {
+    changeStatus.reset()
+    setReasonTarget(target)
+  }
+
+  /** 사유 입력 팝업을 닫고, 팝업에서 난 오류를 지운다. */
+  const closeReasonModal = () => {
+    changeStatus.reset()
+    setReasonTarget(null)
+  }
 
   const columns: TableColumnsType<AdminAccommodationSummaryResponse> = [
     { title: 'ID', dataIndex: 'id' },
@@ -119,7 +136,7 @@ export function AdminAccommodationsPage() {
               }
               onClick={() =>
                 REASON_REQUIRED_ACTIONS.includes(action)
-                  ? setReasonTarget({
+                  ? openReasonModal({
                       id: row.id,
                       name: row.name,
                       action,
@@ -147,7 +164,7 @@ export function AdminAccommodationsPage() {
             setPage(0)
           }}
         />
-        {changeStatus.isError && (
+        {changeStatus.isError && !isReasonActionError && (
           <Alert type="error" title={getErrorMessage(changeStatus.error)} />
         )}
         {changeStatus.isSuccess && (
@@ -181,11 +198,7 @@ export function AdminAccommodationsPage() {
           target={reasonTarget}
           pending={changeStatus.isPending}
           error={
-            changeStatus.isError &&
-            changeStatus.variables?.id === reasonTarget.id &&
-            changeStatus.variables.action === reasonTarget.action
-              ? getErrorMessage(changeStatus.error)
-              : null
+            isReasonActionError ? getErrorMessage(changeStatus.error) : null
           }
           onSubmit={(reason) =>
             changeStatus.mutate(
@@ -193,7 +206,7 @@ export function AdminAccommodationsPage() {
               { onSuccess: () => setReasonTarget(null) },
             )
           }
-          onClose={() => setReasonTarget(null)}
+          onClose={closeReasonModal}
         />
       )}
     </Card>
