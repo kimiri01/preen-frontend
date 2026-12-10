@@ -122,6 +122,21 @@ export function clearLoginSession(notice?: string) {
   clearSession(notice)
 }
 
+/** 앱 승인 로그인(패스워드리스)으로 받은 Access Token으로 로그인 상태를 만든다. */
+export async function signInWithAccessToken(accessToken: string) {
+  await restoreLogin()
+  authSession.replaceToken(accessToken)
+  const currentGeneration = authSession.getVersion()
+  try {
+    const member = await loginApi.me()
+    if (authSession.getVersion() === currentGeneration)
+      updateSession({ restoring: false, member })
+  } catch (error) {
+    if (authSession.getVersion() === currentGeneration) clearSession()
+    throw error
+  }
+}
+
 export async function signOut() {
   await loginApi.logout()
   clearSession()

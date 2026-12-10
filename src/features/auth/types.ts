@@ -49,3 +49,38 @@ export interface CurrentMember {
   name: string
   role: 'GUEST' | 'HOST' | 'ADMIN'
 }
+
+/** 패스워드리스(앱 승인 로그인) 등록 여부 (GET /api/auth/passwordless) */
+export interface PasswordlessStatusResponse {
+  registered: boolean
+}
+
+/** 패스워드리스 등록 정보 (POST /api/auth/passwordless/register). qr은 Base64 이미지, terms는 유효 시간(초) */
+export interface PasswordlessRegisterResponse {
+  qr: string
+  corpId: string
+  registerKey: string
+  terms: number | null
+  serverUrl: string
+}
+
+export interface PasswordlessLoginRequest {
+  email: string
+  rememberMe: boolean
+}
+
+/** 앱 승인 로그인 요청 결과. servicePassword는 앱 화면의 번호와 맞춰 보는 번호, term은 유효 시간(초) */
+export interface PasswordlessLoginResponse {
+  loginToken: string
+  servicePassword: string
+  term: number
+}
+
+export type PasswordlessLoginStatus =
+  'APPROVED' | 'PENDING' | 'CANCELLED' | 'EXPIRED'
+
+/** 앱 승인 결과. APPROVED일 때만 accessToken이 들어 있다 */
+export interface PasswordlessLoginResultResponse {
+  status: PasswordlessLoginStatus
+  accessToken: string | null
+}

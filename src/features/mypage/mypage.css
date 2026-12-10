@@ -274,3 +274,25 @@ main.mypage {
 .account-notice.is-error strong {
   color: #c5221f;
 }
+
+/* ===== 계정 관리 > 앱 승인 로그인 ===== */
+.passwordless-qr {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  font-size: 14px;
+  line-height: 1.6;
+}
+.passwordless-qr img {
+  width: 200px;
+  height: 200px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  image-rendering: pixelated;
+}
+.passwordless-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 4px;
+}

@@ -6,5 +6,13 @@ export {
   applyNewToken,
 } from '@/features/auth/hooks/useLoginSession'
 
+export {
+  usePasswordlessStatus,
+  useRegisterPasswordless,
+  useRemainingSeconds,
+  useUnregisterPasswordless,
+} from '@/features/auth/hooks/usePasswordless'
+export { authErrorMessages } from '@/features/auth/errorMessages'
+
 export { RequireLogin } from '@/features/auth/components/RequireLogin'
 export { HostRoute } from '@/features/auth/components/HostRoute'
