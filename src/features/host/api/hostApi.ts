@@ -3,6 +3,7 @@ import type { PageResponse } from '@/common/types/api'
 import type {
   AccommodationCreateRequest,
   AccommodationUpdateRequest,
+  Amenity,
   HostAccommodationDetail,
   HostAccommodationSummary,
   HostReservationDetail,
@@ -27,6 +28,11 @@ const AUTH = { auth: true } as const
 const STAYS = '/api/host/accommodations'
 
 /* 숙소 */
+
+/** 편의시설 목록 (로그인 없이 조회하는 공개 API) */
+export function fetchAmenities() {
+  return http.get<Amenity[]>('/api/amenities')
+}
 
 export function fetchHostAccommodations() {
   return http.get<HostAccommodationSummary[]>(STAYS, AUTH)

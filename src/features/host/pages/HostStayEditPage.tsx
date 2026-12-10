@@ -12,6 +12,7 @@ import { NotFoundView } from '@/common/components/Screens'
 import { QueryPage } from '@/common/components/QueryPage'
 import { getErrorMessage } from '@/common/http'
 import {
+  AccommodationAmenityFields,
   AccommodationBasicFields,
   AccommodationPhotoFields,
   toFormValues,
@@ -113,10 +114,11 @@ function EditView({ stay }: { stay: HostAccommodationDetail }) {
               <AccommodationBasicFields />
             </Card>
             <Card
-              title={<HostSectionTitle no="02" title="사진·소개" />}
+              title={<HostSectionTitle no="02" title="사진·소개·편의시설" />}
               className="host-v2-gap-top"
             >
               <AccommodationPhotoFields />
+              <AccommodationAmenityFields />
             </Card>
 
             {update.isError && (
@@ -287,6 +289,14 @@ function ListingStatusCard({
         </div>
         {button}
       </div>
+      {stay.statusReason && (
+        <Alert
+          type="error"
+          showIcon
+          title={`${stay.listingStatus === 'SUSPENDED' ? '정지' : '반려'} 사유`}
+          description={stay.statusReason}
+        />
+      )}
       {action.isError && (
         <Alert
           type="error"

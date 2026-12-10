@@ -80,6 +80,8 @@ export interface HostAccommodationDetail {
   checkInTime: string
   checkOutTime: string
   listingStatus: ListingStatus
+  /** 반려·정지 상태일 때 관리자가 남긴 가장 최근 사유. 그 밖의 상태면 null */
+  statusReason: string | null
   imageUrls: string[]
   amenities: Amenity[]
   /** 판매 중지(INACTIVE) 객실도 포함 */

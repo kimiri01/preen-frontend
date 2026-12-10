@@ -9,6 +9,8 @@ export const hostKeys = {
 
   /** 내 숙소 목록 (사이드바 숙소 선택기와 목록 화면이 같이 쓴다) */
   stays: () => [...hostKeys.all, 'stays'] as const,
+  /** 편의시설 목록 (숙소 등록·수정의 선택지) */
+  amenities: () => [...hostKeys.all, 'amenities'] as const,
   /** 숙소 상세 (객실·환불정책 포함) */
   stay: (id: number) => [...hostKeys.all, 'stay', id] as const,
 
