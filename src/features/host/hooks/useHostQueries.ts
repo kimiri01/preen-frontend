@@ -15,6 +15,7 @@ import {
   fetchHostReservation,
   fetchHostReservations,
   fetchInventories,
+  fetchMyBusiness,
   updateHostAccommodation,
   updateInventories,
   updateListingStatus,
@@ -35,7 +36,6 @@ import type {
   RoomStatus,
   SetInventoriesRequest,
 } from '@/features/host/types'
-import { applyNewToken } from '@/features/auth/public'
 
 /* 조회 */
 
@@ -52,6 +52,19 @@ export function useHostAccommodations() {
   return useQuery({
     queryKey: hostKeys.stays(),
     queryFn: fetchHostAccommodations,
+  })
+}
+
+/**
+ * 내 사업자 신청 상태 (심사 중·승인·반려). 아직 호스트가 아닌 회원의 사업자 등록 화면에서 쓴다.
+ * 신청한 적이 없으면 BUSINESS_NOT_FOUND 오류라 다시 시도하지 않는다.
+ */
+export function useMyBusiness(enabled: boolean) {
+  return useQuery({
+    queryKey: hostKeys.myBusiness(),
+    queryFn: ({ signal }) => fetchMyBusiness(signal),
+    enabled,
+    retry: false,
   })
 }
 
@@ -170,13 +183,16 @@ export function useUpdateInventories() {
   })
 }
 
+/**
+ * 사업자 신청. 관리자 승인 전까지 역할이 바뀌지 않으므로 토큰은 바꾸지 않는다.
+ * 응답을 내 신청 상태 캐시에 넣어 화면이 바로 '심사 중'으로 바뀌게 한다.
+ */
 export function useRegisterBusiness() {
+  const queryClient = useQueryClient()
   return useMutation({
-    mutationFn: async (body: RegisterBusinessRequest) => {
-      const result = await createHostBusiness(body) //1. 사업자 등록
-      await applyNewToken(result.accessToken) //2. 토큰 교체 + me()재조회
-      return result
-    },
+    mutationFn: (body: RegisterBusinessRequest) => createHostBusiness(body),
+    onSuccess: (business) =>
+      queryClient.setQueryData(hostKeys.myBusiness(), business),
   })
 }
 

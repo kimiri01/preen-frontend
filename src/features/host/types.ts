@@ -213,17 +213,23 @@ export interface RegisterBusinessRequest {
   businessRegistrationNo: string
 }
 
-export interface RegisterBusinessResponse {
-  business: {
-    id: number
-    businessName: string
-    businessRegistrationNo: string
-    approvalStatus: string
-    createdAt: string
-  }
-  /** role=HOST 토큰. 이 토큰으로 바꿔야 /api/host/** 를 호출할 수 있다 */
-  accessToken: string
-  accessTokenExpiresIn: number
+/** 백엔드 HostBusiness.ApprovalStatus. 관리자가 승인해야 APPROVED가 된다 */
+export type BusinessApprovalStatus = 'PENDING' | 'APPROVED' | 'REJECTED'
+
+/**
+ * 사업자 신청 정보 (POST /api/host-businesses, GET /api/host-businesses/me).
+ * 신청해도 역할은 그대로다. 승인되면 메일 안내에 따라 다시 로그인해야 HOST 토큰을 받는다.
+ */
+export interface BusinessResponse {
+  id: number
+  businessName: string
+  businessRegistrationNo: string
+  approvalStatus: BusinessApprovalStatus
+  /** 반려 사유. REJECTED일 때만 있다 */
+  rejectReason: string | null
+  createdAt: string
+  /** 관리자가 승인·반려한 시각. 심사 전이면 null */
+  reviewedAt: string | null
 }
 
 export interface ImageUploadResponse {

@@ -80,3 +80,35 @@ export interface AccommodationStatusHistoryResponse {
   /** UTC 시각 (예: "2026-12-01T05:30:00Z") */
   createdAt: string
 }
+
+/** 백엔드 HostBusiness.ApprovalStatus */
+export type BusinessApprovalStatus = 'PENDING' | 'APPROVED' | 'REJECTED'
+
+/** 사업자 신청 정보 (백엔드 HostDtos.BusinessResponse) */
+export interface AdminBusinessInfo {
+  id: number
+  businessName: string
+  businessRegistrationNo: string
+  approvalStatus: BusinessApprovalStatus
+  /** 반려 사유. REJECTED일 때만 있다 */
+  rejectReason: string | null
+  createdAt: string
+  /** 관리자가 승인·반려한 시각. 심사 전이면 null */
+  reviewedAt: string | null
+}
+
+/** 사업자 심사 목록·상세 한 건 (GET /api/admin/host-businesses) */
+export interface AdminBusinessResponse {
+  /** 신청한 회원 ID */
+  hostUserId: number
+  business: AdminBusinessInfo
+}
+
+export type BusinessReviewAction = 'approve' | 'reject'
+
+/** 사업자 승인·반려 요청. reason은 반려일 때만 보낸다. */
+export interface BusinessReviewChange {
+  id: number
+  action: BusinessReviewAction
+  reason?: string
+}

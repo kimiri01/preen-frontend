@@ -4,6 +4,9 @@ import type {
   AccommodationStatusHistoryResponse,
   AdminAccommodationDetailResponse,
   AdminAccommodationSummaryResponse,
+  AdminBusinessResponse,
+  BusinessApprovalStatus,
+  BusinessReviewChange,
   ListingStatus,
   ListingStatusChange,
   ListingStatusResponse,
@@ -60,6 +63,32 @@ export function updateReviewHidden(reviewId: number) {
   return http.post<ReviewHideResponse>(
     `/api/admin/reviews/${reviewId}/hide`,
     undefined,
+    { auth: true },
+  )
+}
+
+/** 사업자 신청 목록 (상태별, 먼저 신청한 순서) */
+export function fetchAdminBusinesses(
+  status: BusinessApprovalStatus,
+  page: number,
+  size: number,
+  signal?: AbortSignal,
+) {
+  return http.get<PageResponse<AdminBusinessResponse>>(
+    `/api/admin/host-businesses?status=${status}&page=${page}&size=${size}`,
+    { auth: true, signal },
+  )
+}
+
+/** 사업자 승인·반려. 반려는 사유를 본문 { reason }으로 보낸다. 결과는 신청자에게 메일로 간다. */
+export function updateBusinessReview({
+  id,
+  action,
+  reason,
+}: BusinessReviewChange) {
+  return http.post<AdminBusinessResponse>(
+    `/api/admin/host-businesses/${id}/${action}`,
+    reason === undefined ? undefined : { reason },
     { auth: true },
   )
 }

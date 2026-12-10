@@ -8,6 +8,7 @@ const { Header, Sider, Content } = Layout
 
 const MENU_ITEMS: MenuProps['items'] = [
   { key: '/admin/accommodations', label: '숙소 검수' },
+  { key: '/admin/host-businesses', label: '사업자 심사' },
   { key: '/admin/reviews', label: '리뷰 관리' },
 ]
 
