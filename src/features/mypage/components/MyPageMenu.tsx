@@ -15,6 +15,7 @@ export type MyPageMenuKey =
   | 'favorites'
   | 'recent'
   | 'support'
+  | 'inquiries'
   | 'logout'
   | 'withdrawal'
 
@@ -46,6 +47,12 @@ const MENU_ITEMS: {
     to: '/me?tab=recent',
   },
   { key: 'support', label: '고객센터', icon: <HeadphonesIcon /> },
+  {
+    key: 'inquiries',
+    label: '내 문의 내역',
+    icon: <HeadphonesIcon />,
+    to: '/me/inquiries',
+  },
   { key: 'logout', label: '로그아웃', icon: <LogOutIcon />, to: '/logout' },
   {
     key: 'withdrawal',
