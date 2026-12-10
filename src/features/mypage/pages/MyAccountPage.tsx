@@ -4,6 +4,7 @@ import { AsyncView } from '@/common/components/StatusViews'
 import { fieldErrorsOf, getErrorMessage } from '@/common/http'
 import { MyPageMenu } from '@/features/mypage/components/MyPageMenu'
 import { PasswordlessSettings } from '@/features/mypage/components/PasswordlessSettings'
+import { PasswordlessInUseNotice } from '@/features/auth/public'
 import {
   useChangeMyPassword,
   useMyProfile,
@@ -66,7 +67,11 @@ export function MyAccountPage() {
           {tab === 'profile' && (
             <ProfileTab onPasswordClick={() => changeTab('password')} />
           )}
-          {tab === 'password' && <PasswordTab />}
+          {tab === 'password' && (
+            <PasswordlessInUseNotice action="비밀번호 변경은 해지한 뒤에 할 수 있어요.">
+              <PasswordTab />
+            </PasswordlessInUseNotice>
+          )}
           {tab === 'passwordless' && <PasswordlessSettings />}
         </section>
       </div>

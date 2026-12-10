@@ -11,6 +11,8 @@ export const AUTH_ERROR = {
   CODE_EXPIRED: 'CODE_EXPIRED',
   CODE_ATTEMPTS_EXCEEDED: 'CODE_ATTEMPTS_EXCEEDED',
   CODE_ALREADY_VERIFIED: 'CODE_ALREADY_VERIFIED',
+  /** 비밀번호 로그인 실패 → Passwordless 탭 안내 */
+  INVALID_CREDENTIALS: 'INVALID_CREDENTIALS',
   /** 앱 승인 로그인: 미등록·없는 이메일 → 등록 안내 링크 */
   PASSWORDLESS_LOGIN_UNAVAILABLE: 'PASSWORDLESS_LOGIN_UNAVAILABLE',
   /** 앱 승인 로그인: 요청 만료·이미 사용 → 시간초과 화면 */
@@ -27,5 +29,5 @@ export const authErrorMessages: Record<string, string> = {
   MAIL_SEND_FAILED:
     '인증메일을 발송하지 못했습니다. 잠시 후 다시 시도해 주세요.', // 503
   PASSWORDLESS_UNAVAILABLE:
-    '간편 인증 서버에 연결할 수 없어요. 잠시 후 다시 시도해 주세요.', // 503
+    'Passwordless 인증 서버에 연결할 수 없어요. 잠시 후 다시 시도해 주세요.', // 503
 }

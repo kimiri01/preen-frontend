@@ -1,11 +1,11 @@
 import { useRef, useState, type FormEvent } from 'react'
 import { Link, Navigate, useNavigate, useLocation } from 'react-router-dom'
-import { getErrorMessage } from '@/common/http'
+import { getErrorMessage, isErrorCode } from '@/common/http'
 import {
   PASSWORDLESS_SETUP_PATH,
   PasswordlessLoginForm,
 } from '@/features/auth/components/PasswordlessLoginForm'
-import { authErrorMessages } from '@/features/auth/errorMessages'
+import { AUTH_ERROR, authErrorMessages } from '@/features/auth/errorMessages'
 import { signIn, useLoginSession } from '@/features/auth/hooks/useLoginSession'
 import '@/features/auth/login.css'
 
@@ -25,6 +25,8 @@ export function LoginPage() {
   const busy = useRef(false)
   const [pending, setPending] = useState(false)
   const [error, setError] = useState('')
+  // 비밀번호가 틀렸을 때만 Passwordless 탭을 안내한다 (계정별로 다르게 보이지 않게 모든 실패에 같은 안내)
+  const [credentialsFailed, setCredentialsFailed] = useState(false)
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [rememberMe, setRememberMe] = useState(false)
@@ -38,11 +40,13 @@ export function LoginPage() {
     busy.current = true
     setPending(true)
     setError('')
+    setCredentialsFailed(false)
     try {
       await signIn({ email: email.trim(), password, rememberMe })
       navigate(redirectTo, { replace: true })
     } catch (cause) {
       setError(getErrorMessage(cause, authErrorMessages))
+      setCredentialsFailed(isErrorCode(cause, AUTH_ERROR.INVALID_CREDENTIALS))
     } finally {
       busy.current = false
       setPending(false)
@@ -121,6 +125,18 @@ export function LoginPage() {
           {error && (
             <p className="login-error" role="alert">
               {error}
+            </p>
+          )}
+          {credentialsFailed && (
+            <p className="login-description">
+              Passwordless 로그인을 사용 중이라면 비밀번호로 로그인할 수 없어요.{' '}
+              <button
+                type="button"
+                className="login-link-button"
+                onClick={() => setMethod('app')}
+              >
+                Passwordless 로그인으로 전환
+              </button>
             </p>
           )}
           <button

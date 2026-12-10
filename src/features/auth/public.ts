@@ -13,6 +13,7 @@ export {
   useRegisterPasswordless,
   useRemainingSeconds,
 } from '@/features/auth/hooks/usePasswordless'
+export { PasswordlessInUseNotice } from '@/features/auth/components/PasswordlessInUseNotice'
 export { authErrorMessages } from '@/features/auth/errorMessages'
 
 export { RequireLogin } from '@/features/auth/components/RequireLogin'
