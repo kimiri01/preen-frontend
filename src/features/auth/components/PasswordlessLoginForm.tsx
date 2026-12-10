@@ -124,6 +124,12 @@ export function PasswordlessLoginForm() {
         <br />
         비밀번호로 로그인한 뒤 등록 화면으로 이동해요.
       </p>
+      <p className="login-description">
+        휴대폰을 잃어버렸나요?{' '}
+        <Link to="/password-reset/request">비밀번호 재설정</Link>
+        <br />
+        이메일 인증으로 새 비밀번호를 정하면 앱 승인 로그인이 해지돼요.
+      </p>
     </form>
   )
 }

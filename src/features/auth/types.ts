@@ -84,3 +84,10 @@ export interface PasswordlessLoginResultResponse {
   status: PasswordlessLoginStatus
   accessToken: string | null
 }
+
+/** 앱 승인 로그인 해지 확정: 앱 승인으로 재확인한 토큰과 해지 후 쓸 새 비밀번호 */
+export interface PasswordlessWithdrawalRequest {
+  withdrawalToken: string
+  newPassword: string
+  newPasswordConfirm: string
+}

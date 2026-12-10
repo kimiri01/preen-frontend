@@ -4,6 +4,7 @@ import { isErrorCode } from '@/common/http'
 import { passwordlessApi } from '@/features/auth/api/passwordless'
 import { AUTH_ERROR } from '@/features/auth/errorMessages'
 import {
+  clearLoginSession,
   restoreLogin,
   signInWithAccessToken,
   useLoginSession,
@@ -58,14 +59,127 @@ export function useRegisterPasswordless() {
   })
 }
 
-/** 앱 승인 로그인 해지 */
-export function useUnregisterPasswordless() {
+/**
+ * QR 등록 완료 처리. 서버가 비밀번호를 랜덤값으로 바꾸고 모든 세션을 끊으므로,
+ * 화면의 로그인 상태도 정리해 앱 승인 로그인으로 다시 로그인하게 한다.
+ */
+export function useCompletePasswordless() {
   const queryClient = useQueryClient()
   return useMutation({
-    mutationFn: passwordlessApi.deleteRegistration,
+    mutationFn: passwordlessApi.completeRegistration,
     retry: false,
-    onSettled: () => queryClient.invalidateQueries({ queryKey: authKeys.all }),
+    onSuccess: () => {
+      queryClient.removeQueries({ queryKey: authKeys.all })
+      clearLoginSession(
+        '앱 승인 로그인이 등록되었어요. 이제 앱 승인으로 다시 로그인해 주세요.',
+      )
+    },
   })
+}
+
+export type PasswordlessWithdrawalFlow =
+  | { step: 'idle' }
+  | { step: 'requesting' }
+  | {
+      step: 'waiting'
+      withdrawalToken: string
+      servicePassword: string
+      expiresAt: number
+    }
+  | { step: 'approved'; withdrawalToken: string }
+  | { step: 'ended'; reason: 'CANCELLED' | 'EXPIRED' }
+  | { step: 'failed'; error: unknown }
+
+/**
+ * 앱 승인 로그인 해지: 앱 승인으로 본인 재확인 → 결과 폴링 → 새 비밀번호와 함께 해지 확정.
+ * 확정되면 서버가 모든 세션을 끊으므로 화면의 로그인 상태도 정리한다.
+ */
+export function usePasswordlessWithdrawal() {
+  const queryClient = useQueryClient()
+  const [flow, setFlow] = useState<PasswordlessWithdrawalFlow>({
+    step: 'idle',
+  })
+  const waitingToken = flow.step === 'waiting' ? flow.withdrawalToken : null
+
+  useEffect(() => {
+    if (!waitingToken) return
+    let stopped = false
+    let timer = 0
+
+    async function poll(withdrawalToken: string) {
+      try {
+        const status =
+          await passwordlessApi.fetchWithdrawalResult(withdrawalToken)
+        if (stopped) return
+        if (status === 'PENDING') {
+          timer = window.setTimeout(
+            () => void poll(withdrawalToken),
+            PASSWORDLESS_POLL_INTERVAL_MS,
+          )
+          return
+        }
+        if (status === 'APPROVED') {
+          setFlow({ step: 'approved', withdrawalToken })
+          return
+        }
+        setFlow({
+          step: 'ended',
+          reason: status === 'CANCELLED' ? 'CANCELLED' : 'EXPIRED',
+        })
+      } catch (error) {
+        if (stopped) return
+        if (isErrorCode(error, AUTH_ERROR.PASSWORDLESS_LOGIN_INVALID)) {
+          setFlow({ step: 'ended', reason: 'EXPIRED' })
+          return
+        }
+        setFlow({ step: 'failed', error })
+      }
+    }
+
+    timer = window.setTimeout(
+      () => void poll(waitingToken),
+      PASSWORDLESS_POLL_INTERVAL_MS,
+    )
+    return () => {
+      stopped = true
+      window.clearTimeout(timer)
+    }
+  }, [waitingToken])
+
+  const confirm = useMutation({
+    mutationFn: passwordlessApi.confirmWithdrawal,
+    retry: false,
+    onSuccess: () => {
+      queryClient.removeQueries({ queryKey: authKeys.all })
+      clearLoginSession(
+        '앱 승인 로그인을 해지했어요. 새 비밀번호로 다시 로그인해 주세요.',
+      )
+    },
+  })
+
+  async function start() {
+    if (flow.step === 'requesting' || flow.step === 'waiting') return
+    confirm.reset()
+    setFlow({ step: 'requesting' })
+    try {
+      const response = await passwordlessApi.createWithdrawalRequest()
+      setFlow({
+        step: 'waiting',
+        withdrawalToken: response.loginToken,
+        servicePassword: response.servicePassword,
+        expiresAt: Date.now() + response.term * 1000,
+      })
+    } catch (error) {
+      setFlow({ step: 'failed', error })
+    }
+  }
+
+  function reset() {
+    confirm.reset()
+    setFlow({ step: 'idle' })
+  }
+
+  return { flow, start, reset, confirm }
 }
 
 export type PasswordlessLoginFlow =

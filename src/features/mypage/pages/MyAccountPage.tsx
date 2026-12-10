@@ -59,7 +59,7 @@ export function MyAccountPage() {
               aria-selected={tab === 'passwordless'}
               onClick={() => changeTab('passwordless')}
             >
-              Passwordless  로그인
+              Passwordless 로그인
             </button>
           </div>
 

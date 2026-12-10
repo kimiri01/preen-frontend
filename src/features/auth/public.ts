@@ -7,10 +7,11 @@ export {
 } from '@/features/auth/hooks/useLoginSession'
 
 export {
+  useCompletePasswordless,
   usePasswordlessStatus,
+  usePasswordlessWithdrawal,
   useRegisterPasswordless,
   useRemainingSeconds,
-  useUnregisterPasswordless,
 } from '@/features/auth/hooks/usePasswordless'
 export { authErrorMessages } from '@/features/auth/errorMessages'
 
