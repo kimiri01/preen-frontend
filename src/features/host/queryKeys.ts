@@ -7,6 +7,8 @@ import type { HostReservationFilter } from '@/features/host/types'
 export const hostKeys = {
   all: ['host'] as const,
 
+  /** 내 사업자 신청 상태 (GET /api/host-businesses/me) */
+  myBusiness: () => [...hostKeys.all, 'my-business'] as const,
   /** 내 숙소 목록 (사이드바 숙소 선택기와 목록 화면이 같이 쓴다) */
   stays: () => [...hostKeys.all, 'stays'] as const,
   /** 편의시설 목록 (숙소 등록·수정의 선택지) */
