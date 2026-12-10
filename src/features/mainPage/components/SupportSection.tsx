@@ -1,4 +1,8 @@
+import { useNavigate } from 'react-router-dom'
+
 export function SupportSection() {
+  const navigate = useNavigate()
+
   return (
     <section className="support" aria-label="고객 지원">
       <div>
@@ -15,7 +19,9 @@ export function SupportSection() {
       </div>
       <div>
         <h2>
-          <button type="button">고객센터 문의</button>
+          <button type="button" onClick={() => navigate('/inquiries/new')}>
+            고객센터 문의
+          </button>
         </h2>
         <small>예약·결제·숙소 이용 문의를 남겨주세요.</small>
       </div>
