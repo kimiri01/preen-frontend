@@ -71,7 +71,7 @@ export function useCompletePasswordless() {
     onSuccess: () => {
       queryClient.removeQueries({ queryKey: authKeys.all })
       clearLoginSession(
-        '앱 승인 로그인이 등록되었어요. 이제 앱 승인으로 다시 로그인해 주세요.',
+        'Passwordless 로그인이 등록되었어요. 이제 Passwordless 로그인으로 다시 로그인해 주세요.',
       )
     },
   })
@@ -152,7 +152,7 @@ export function usePasswordlessWithdrawal() {
     onSuccess: () => {
       queryClient.removeQueries({ queryKey: authKeys.all })
       clearLoginSession(
-        '앱 승인 로그인을 해지했어요. 새 비밀번호로 다시 로그인해 주세요.',
+        'Passwordless 로그인을 해지했어요. 새 비밀번호로 다시 로그인해 주세요.',
       )
     },
   })

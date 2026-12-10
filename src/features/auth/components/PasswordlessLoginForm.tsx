@@ -119,7 +119,7 @@ export function PasswordlessLoginForm() {
         {requesting ? '요청 중…' : '앱으로 승인 요청'}
       </button>
       <p className="login-description">
-        Passwodless 로그인을 처음 쓰시나요?{' '}
+        Passwordless 로그인을 처음 쓰시나요?{' '}
         <Link to={PASSWORDLESS_SETUP_PATH}>등록하기</Link>
         <br />
         비밀번호로 로그인한 뒤 등록 화면으로 이동해요.
@@ -128,7 +128,7 @@ export function PasswordlessLoginForm() {
         휴대폰을 잃어버렸나요?{' '}
         <Link to="/password-reset/request">비밀번호 재설정</Link>
         <br />
-        이메일 인증으로 새 비밀번호를 정하면 앱 승인 로그인이 해지돼요.
+        이메일 인증으로 새 비밀번호를 정하면 Passwordless 로그인이 해지돼요.
       </p>
     </form>
   )

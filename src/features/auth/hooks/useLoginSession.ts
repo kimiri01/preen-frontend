@@ -20,9 +20,21 @@ function updateSession(next: Session) {
   listeners.forEach((listener) => listener())
 }
 
+/** 헤더 아래 안내 문구가 보이는 시간 */
+const NOTICE_DURATION_MS = 5000
+let noticeTimer: ReturnType<typeof setTimeout> | undefined
+
 function clearSession(notice?: string) {
   authSession.replaceToken(null)
   updateSession({ restoring: false, member: null, notice })
+  // 안내 문구는 잠시 보여 준 뒤 지운다 (다시 로그인할 때까지 남아 있지 않게)
+  clearTimeout(noticeTimer)
+  if (notice) {
+    noticeTimer = setTimeout(() => {
+      if (session.notice === notice)
+        updateSession({ ...session, notice: undefined })
+    }, NOTICE_DURATION_MS)
+  }
 }
 
 function markSessionInvalid() {

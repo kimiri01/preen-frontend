@@ -294,7 +294,7 @@ main.mypage {
 .passwordless-actions {
   display: flex;
   gap: 8px;
-  margin-top: 4px;
+  margin-top: 12px;
 }
 .passwordless-code {
   font-size: 32px;

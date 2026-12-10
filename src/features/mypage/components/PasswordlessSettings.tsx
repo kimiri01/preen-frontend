@@ -33,7 +33,7 @@ export function PasswordlessSettings() {
     >
       {status.data && (
         <div className="account-form account-password">
-          <h3>앱 승인 로그인</h3>
+          <h3>Passwordless 로그인</h3>
           <p className="muted">
             비밀번호 대신 휴대폰 앱에서 승인해 로그인해요. 등록하면 비밀번호로는
             로그인할 수 없고, 해지할 때 새 비밀번호를 정해요.
@@ -103,8 +103,8 @@ function Registration({
         <p>
           휴대폰 인증 앱으로 QR 코드를 스캔해 주세요.
           <br />
-          등록이 확인되면 자동으로 로그아웃되고, 앱 승인으로 다시 로그인하게
-          돼요.
+          등록이 확인되면 자동으로 로그아웃되고, Passwordless 로그인으로 다시
+          로그인하게 돼요.
         </p>
         <p className="muted">남은 시간 {formatSeconds(remainingSeconds)}</p>
         <button type="button" className="btn btn-small" onClick={onStop}>
@@ -319,7 +319,9 @@ function Withdrawal() {
           disabled={flow.step === 'requesting'}
           onClick={() => void start()}
         >
-          {flow.step === 'requesting' ? '요청 중…' : '해지하기 (앱 승인 필요)'}
+          {flow.step === 'requesting'
+            ? '요청 중…'
+            : '해지하기 (휴대폰 앱 승인 필요)'}
         </button>
       </div>
       <small className="muted">

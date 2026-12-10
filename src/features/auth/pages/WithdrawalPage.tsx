@@ -4,9 +4,12 @@ import { getErrorMessage } from '@/common/http'
 import { authErrorMessages } from '@/features/auth/errorMessages'
 import { useWithdrawal } from '@/features/auth/hooks/useWithdrawal'
 import { clearLoginSession } from '@/features/auth/hooks/useLoginSession'
+import { PasswordlessInUseNotice } from '@/features/auth/components/PasswordlessInUseNotice'
+import { MyPageLayout } from '@/features/mypage/public'
 
 import '@/features/auth/withdrawal.css'
 
+/** 회원 탈퇴. 마이페이지 메뉴 안에서 다른 계정 화면과 같은 모양으로 보여 준다. */
 export function WithdrawalPage() {
   const navigate = useNavigate()
   const withdrawal = useWithdrawal()
@@ -42,75 +45,71 @@ export function WithdrawalPage() {
   }
 
   return (
-    <main className="withdrawal-page">
-      <section className="withdrawal-card">
-        <h1>회원 탈퇴</h1>
-
-        <p className="withdrawal-description">
-          PREEN 회원 탈퇴를 진행하시겠어요?
-        </p>
-
-        <div className="withdrawal-notice">
-          <h2>회원 탈퇴 전 확인해 주세요.</h2>
-
-          <ul>
+    <MyPageLayout
+      active="withdrawal"
+      title="회원 탈퇴"
+      description="PREEN 회원 탈퇴를 진행하시겠어요?"
+    >
+      <PasswordlessInUseNotice action="회원 탈퇴는 해지한 뒤에 할 수 있어요.">
+        <div className="account-form account-password">
+          <h3>회원 탈퇴 전 확인해 주세요</h3>
+          <ul className="withdrawal-notice">
             <li>탈퇴 후에는 기존 계정으로 로그인할 수 없습니다.</li>
             <li>탈퇴가 완료되면 현재 로그인 세션이 종료됩니다.</li>
             <li>탈퇴 요청은 취소할 수 없습니다.</li>
           </ul>
-        </div>
 
-        <div className="withdrawal-password">
-          <label htmlFor="withdrawal-password">현재 비밀번호</label>
+          <label>
+            현재 비밀번호
+            <input
+              type="password"
+              name="currentPassword"
+              autoComplete="current-password"
+              placeholder="현재 비밀번호를 입력해 주세요."
+              value={password}
+              disabled={pending}
+              required
+              onChange={(event) => {
+                setPassword(event.target.value)
+                setError('')
+              }}
+            />
+          </label>
 
-          <input
-            id="withdrawal-password"
-            type="password"
-            autoComplete="current-password"
-            placeholder="현재 비밀번호를 입력해 주세요."
-            value={password}
-            disabled={pending}
-            required
-            onChange={(event) => {
-              setPassword(event.target.value)
-              setError('')
-            }}
-          />
-        </div>
+          <label className="withdrawal-agreement">
+            <input
+              type="checkbox"
+              checked={agreed}
+              disabled={pending}
+              onChange={(event) => setAgreed(event.target.checked)}
+            />
+            위 안내 사항을 확인했으며 회원 탈퇴에 동의합니다.
+          </label>
 
-        <label className="withdrawal-agreement">
-          <input
-            type="checkbox"
-            checked={agreed}
-            disabled={pending}
-            onChange={(event) => setAgreed(event.target.checked)}
-          />
-          위 안내 사항을 확인했으며 회원 탈퇴에 동의합니다.
-        </label>
-
-        {error && (
-          <p className="withdrawal-error" role="alert">
-            {error}
-          </p>
-        )}
-
-        <div className="withdrawal-actions">
-          {!pending && (
-            <Link to="/" className="withdrawal-cancel">
-              취소
-            </Link>
+          {error && (
+            <div className="account-notice is-error" role="alert">
+              <strong>탈퇴하지 못했어요</strong>
+              <p>{error}</p>
+            </div>
           )}
 
-          <button
-            type="button"
-            className="withdrawal-submit"
-            disabled={!agreed || !password.trim() || pending}
-            onClick={() => void confirmWithdrawal()}
-          >
-            {pending ? '탈퇴 처리 중…' : '회원 탈퇴'}
-          </button>
+          <div className="withdrawal-actions">
+            <button
+              type="button"
+              className="btn btn-small withdrawal-submit"
+              disabled={!agreed || !password.trim() || pending}
+              onClick={() => void confirmWithdrawal()}
+            >
+              {pending ? '탈퇴 처리 중…' : '회원 탈퇴'}
+            </button>
+            {!pending && (
+              <Link to="/me" className="btn btn-small">
+                취소
+              </Link>
+            )}
+          </div>
         </div>
-      </section>
-    </main>
+      </PasswordlessInUseNotice>
+    </MyPageLayout>
   )
 }
