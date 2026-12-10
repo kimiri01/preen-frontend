@@ -11,7 +11,10 @@ import { accommodationRoutes } from '@/features/accommodation/public'
 import { mainRoutes } from '@/features/mainPage/public'
 import { FavoriteBindingProvider } from '@/features/favorite/public'
 import { paymentRoutes } from '@/features/payment/public'
+import { adminRoute } from '@/features/admin/public'
+import { reviewRoutes } from '@/features/review/public'
 import { hostRoute } from '@/features/host/public'
+
 import {
   authRoutes,
   restoreLogin,
@@ -60,12 +63,15 @@ const router = createBrowserRouter([
           ...myPageRoutes,
           ...paymentRoutes,
           ...inquiryRoutes,
+          ...reviewRoutes,
           // 없는 주소: 헤더를 남긴 채 404 화면 (없으면 최상위 RouteError가 받아 헤더가 사라짐)
           { path: '*', Component: NotFoundView },
         ],
       },
     ],
   },
+  // 관리자 화면은 게스트 헤더·푸터(AppLayout) 밖에 둔다
+  { ...adminRoute, path: '/admin' },
   // 호스트 화면은 게스트 헤더(AppLayout) 밖에 둔다
   { ...hostRoute, path: '/host' },
 ])

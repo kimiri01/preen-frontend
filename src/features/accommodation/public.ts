@@ -16,7 +16,6 @@ export type {
   RefundPolicy,
 } from '@/features/accommodation/types'
 
-
 export { accommodationDetailPath } from '@/features/accommodation/hooks/useSearchConditions'
 export { useAccommodationDetail } from '@/features/accommodation/hooks/useAccommodationDetail'
 export { useCategories } from '@/features/accommodation/hooks/useCategories'
@@ -42,4 +41,3 @@ export type {
   AccommodationSummaryResponse,
   FavoriteBinding,
 } from '@/features/accommodation/types'
-

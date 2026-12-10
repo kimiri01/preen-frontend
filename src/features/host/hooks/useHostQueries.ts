@@ -9,6 +9,7 @@ import {
   createHostAccommodation,
   createHostBusiness,
   createRoom,
+  fetchAmenities,
   fetchHostAccommodation,
   fetchHostAccommodations,
   fetchHostReservation,
@@ -37,6 +38,15 @@ import type {
 import { applyNewToken } from '@/features/auth/public'
 
 /* 조회 */
+
+/** 편의시설 목록. 거의 바뀌지 않아 한 번 불러오면 다시 받지 않는다 */
+export function useAmenities() {
+  return useQuery({
+    queryKey: hostKeys.amenities(),
+    queryFn: fetchAmenities,
+    staleTime: Infinity,
+  })
+}
 
 export function useHostAccommodations() {
   return useQuery({

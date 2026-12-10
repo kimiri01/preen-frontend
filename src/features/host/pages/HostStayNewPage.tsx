@@ -10,6 +10,7 @@ import {
 import { useNavigate } from 'react-router-dom'
 import { getErrorMessage } from '@/common/http'
 import {
+  AccommodationAmenityFields,
   AccommodationBasicFields,
   AccommodationPhotoFields,
   EMPTY_ACCOMMODATION,
@@ -106,8 +107,9 @@ export function HostStayNewPage() {
             <AccommodationBasicFields />
           </Card>
 
-          <Card title={<HostSectionTitle no="02" title="사진·소개" />}>
+          <Card title={<HostSectionTitle no="02" title="사진·소개·편의시설" />}>
             <AccommodationPhotoFields />
+            <AccommodationAmenityFields />
           </Card>
 
           <Card title={<HostSectionTitle no="03" title="객실" />}>
