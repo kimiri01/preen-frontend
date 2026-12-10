@@ -3,11 +3,18 @@ import {
   fetchAccommodationStatusHistory,
   fetchAdminAccommodationDetail,
   fetchAdminAccommodations,
+  fetchAdminBusinesses,
+  updateBusinessReview,
   updateListingStatus,
   updateReviewHidden,
 } from '@/features/admin/api/adminApi'
 import { adminKeys } from '@/features/admin/queryKeys'
-import type { ListingStatus, ListingStatusChange } from '@/features/admin/types'
+import type {
+  BusinessApprovalStatus,
+  BusinessReviewChange,
+  ListingStatus,
+  ListingStatusChange,
+} from '@/features/admin/types'
 import { reviewKeys } from '@/features/review/public'
 
 export function useAdminAccommodations(
@@ -53,5 +60,25 @@ export function useHideReview() {
     mutationFn: (reviewId: number) => updateReviewHidden(reviewId),
     onSuccess: () =>
       queryClient.invalidateQueries({ queryKey: reviewKeys.all }),
+  })
+}
+
+export function useAdminBusinesses(
+  status: BusinessApprovalStatus,
+  page: number,
+  size: number,
+) {
+  return useQuery({
+    queryKey: adminKeys.businesses({ status, page, size }),
+    queryFn: ({ signal }) => fetchAdminBusinesses(status, page, size, signal),
+  })
+}
+
+/** 사업자 승인·반려. 성공하면 상태별 목록이 모두 바뀌므로 관리자 캐시를 무효화한다. */
+export function useUpdateBusinessReview() {
+  const queryClient = useQueryClient()
+  return useMutation({
+    mutationFn: (change: BusinessReviewChange) => updateBusinessReview(change),
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: adminKeys.all }),
   })
 }
