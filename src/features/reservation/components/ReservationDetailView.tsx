@@ -72,6 +72,8 @@ export function ReservationDetailView({
     refund && reservation.totalPrice > 0
       ? refund.refundAmount / reservation.totalPrice
       : 0
+  // 환불율 0% 취소: 토스 결제는 취소하지 않고 전액이 위약금으로 남는다
+  const hasRefund = (refund?.refundAmount ?? 0) > 0
 
   let paymentText = '카드 결제 완료'
   if (reservation.status === 'PENDING') {
@@ -205,15 +207,18 @@ export function ReservationDetailView({
               >
                 <span>상태</span>
                 <span>
-                  {REFUND_STATUS_LABEL[refund.status]}
-                  {refund.refundedAt &&
+                  {hasRefund ? REFUND_STATUS_LABEL[refund.status] : '환불 없음'}
+                  {hasRefund &&
+                    refund.refundedAt &&
                     ` · ${formatDateTime(refund.refundedAt)}`}
                 </span>
               </div>
               <small className="muted">
-                {refund.status === 'FAILED'
-                  ? '환불 처리에 실패했습니다. 고객센터로 문의해 주세요.'
-                  : '환불 금액은 결제한 수단으로 돌려드립니다.'}
+                {!hasRefund
+                  ? '환불 정책에 따라 위약금 100%가 적용되어 환불 금액이 없습니다.'
+                  : refund.status === 'FAILED'
+                    ? '환불 처리에 실패했습니다. 고객센터로 문의해 주세요.'
+                    : '환불 금액은 결제한 수단으로 돌려드립니다.'}
               </small>
             </section>
           )}
