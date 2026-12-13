@@ -77,7 +77,14 @@ export function ReservationDetailView({
   if (reservation.status === 'PENDING') {
     paymentText = '결제 대기'
   } else if (reservation.status === 'CANCELLED') {
-    paymentText = refund ? '결제 취소' : '결제 전 취소'
+    if (!refund) {
+      paymentText = '결제 전 취소'
+    } else if (refund.refundAmount === 0) {
+      // 환불율 0% 시점 취소: 토스 결제는 취소하지 않고 전액이 위약금으로 남는다
+      paymentText = '환불 없음'
+    } else {
+      paymentText = '결제 취소'
+    }
   }
 
   // 백엔드 Reservation.isCancellable()과 같은 기준: 한국 시간으로 체크인 전날까지만 취소할 수 있다.
