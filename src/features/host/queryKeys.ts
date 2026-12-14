@@ -24,6 +24,6 @@ export const hostKeys = {
   reservations: (filter: HostReservationFilter) =>
     [...hostKeys.all, 'reservations', filter] as const,
   /** 예약 상세 */
-  reservation: (reservationNo: string) =>
-    [...hostKeys.all, 'reservation', reservationNo] as const,
+  reservation: (reservationId: number) =>
+    [...hostKeys.all, 'reservation', reservationId] as const,
 }

@@ -177,6 +177,7 @@ export interface HostReservationFilter {
 }
 
 export interface HostReservationSummary {
+  id: number
   reservationNo: string
   accommodationId: number
   accommodationName: string

@@ -86,11 +86,11 @@ export function useHostReservations(filter: HostReservationFilter) {
   })
 }
 
-export function useHostReservation(reservationNo: string | null) {
+export function useHostReservation(reservationId: number | null) {
   return useQuery({
-    queryKey: hostKeys.reservation(reservationNo ?? ''),
-    queryFn: () => fetchHostReservation(reservationNo as string),
-    enabled: reservationNo !== null,
+    queryKey: hostKeys.reservation(reservationId ?? 0),
+    queryFn: () => fetchHostReservation(reservationId as number),
+    enabled: reservationId !== null,
   })
 }
 

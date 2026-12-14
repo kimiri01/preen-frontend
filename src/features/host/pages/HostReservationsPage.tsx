@@ -38,7 +38,7 @@ function ReservationsView({ stayId }: { stayId: number }) {
   const [from, setFrom] = useState('')
   const [to, setTo] = useState('')
   const [page, setPage] = useState(0)
-  const [openedNo, setOpenedNo] = useState<string | null>(null)
+  const [openedId, setOpenedId] = useState<number | null>(null)
 
   const query = useHostReservations({
     accommodationId: stayId,
@@ -160,12 +160,12 @@ function ReservationsView({ stayId }: { stayId: number }) {
       )}
 
       <Table<HostReservationSummary>
-        rowKey="reservationNo"
+        rowKey="id"
         columns={columns}
         dataSource={query.data?.content ?? []}
         loading={query.isFetching}
         onRow={(item) => ({
-          onClick: () => setOpenedNo(item.reservationNo),
+          onClick: () => setOpenedId(item.id),
           className: 'host-v2-clickable-row',
         })}
         pagination={{
@@ -179,8 +179,8 @@ function ReservationsView({ stayId }: { stayId: number }) {
       />
 
       <ReservationDetailDrawer
-        reservationNo={openedNo}
-        onClose={() => setOpenedNo(null)}
+        reservationId={openedId}
+        onClose={() => setOpenedId(null)}
       />
     </div>
   )

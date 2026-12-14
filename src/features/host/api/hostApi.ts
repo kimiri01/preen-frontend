@@ -142,9 +142,9 @@ export function fetchHostReservations(filter: HostReservationFilter) {
   )
 }
 
-export function fetchHostReservation(reservationNo: string) {
+export function fetchHostReservation(reservationId: number) {
   return http.get<HostReservationDetail>(
-    `/api/host/reservations/${encodeURIComponent(reservationNo)}`,
+    `/api/host/reservations/${reservationId}`,
     AUTH,
   )
 }
