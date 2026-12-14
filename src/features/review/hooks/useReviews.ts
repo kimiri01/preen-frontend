@@ -50,13 +50,13 @@ export function useReviewTargetReservation(reservationId: number | undefined) {
 }
 
 /** 내 예약에 남긴 리뷰 (없으면 null). enabled가 false면 조회하지 않는다. */
-export function useMyReview(reservationNo: string, enabled = true) {
+export function useMyReview(reservationId: number, enabled = true) {
   const { member } = useLoginSession()
   const userId = member?.userId
 
   return useQuery({
-    queryKey: reviewKeys.mine(reservationNo, userId),
-    queryFn: ({ signal }) => fetchMyReview(reservationNo, signal),
+    queryKey: reviewKeys.mine(reservationId, userId),
+    queryFn: ({ signal }) => fetchMyReview(reservationId, signal),
     enabled: enabled && userId !== undefined,
   })
 }
@@ -81,13 +81,13 @@ export function useCreateReview() {
   const queryClient = useQueryClient()
   return useMutation({
     mutationFn: ({
-      reservationNo,
+      reservationId,
       body,
     }: {
-      reservationNo: string
+      reservationId: number
       accommodationId: number
       body: ReviewCreateRequest
-    }) => createReview(reservationNo, body),
+    }) => createReview(reservationId, body),
     retry: false,
     onSuccess: (_review, { accommodationId }) =>
       Promise.all([
