@@ -53,6 +53,8 @@ export interface CurrentMember {
 /** 패스워드리스(앱 승인 로그인) 등록 여부 (GET /api/auth/passwordless) */
 export interface PasswordlessStatusResponse {
   registered: boolean
+  /** QR 스캔은 됐지만 완료 처리(register/complete)가 아직이면 true. 새로고침 후 다시 들어와도 완료를 이어서 한다 */
+  needsCompletion: boolean
 }
 
 /** 패스워드리스 등록 정보 (POST /api/auth/passwordless/register). qr은 Base64 이미지, terms는 유효 시간(초) */
