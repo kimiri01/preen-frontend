@@ -60,9 +60,6 @@ function ReservationSuccess({ reservation }: { reservation: Reservation }) {
   return (
     <main className="checkout">
       <div className="checkout-heading">
-        <small className="muted" style={{ letterSpacing: '1px' }}>
-          Must 16 / 게스트
-        </small>
         <h2>예약이 확정되었습니다</h2>
         <p>결제와 객실 확보가 완료되었어요. 예약번호를 확인해주세요.</p>
       </div>

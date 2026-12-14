@@ -169,8 +169,7 @@ export function ReservationDetailView({
               {reservation.accommodationName} · {reservation.roomName}
             </h3>
             <p className="detail-address">
-              {accomDetail.data?.address ?? '주소 정보 확인 중'} · 숙소 연락처
-              064-000-0000
+              {accomDetail.data?.address ?? '주소 정보 확인 중'}
             </p>
           </div>
 
