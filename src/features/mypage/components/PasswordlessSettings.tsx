@@ -26,7 +26,9 @@ export function PasswordlessSettings() {
 
   // QR 시간이 끝나 폴링이 멈춘 직후 한 번 더 확인한다 (마지막 몇 초에 스캔한 경우)
   const qrExpired =
-    register.data !== undefined && qrExpiresAt !== null && remainingSeconds === 0
+    register.data !== undefined &&
+    qrExpiresAt !== null &&
+    remainingSeconds === 0
   const refetchStatus = status.refetch
   useEffect(() => {
     if (qrExpired) void refetchStatus()
