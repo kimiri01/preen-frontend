@@ -4,7 +4,10 @@ import { nightsBetween } from '@/common/utils/date'
 import { formatDateTime, formatShortDate } from '@/common/utils/format'
 import { hostErrorMessages } from '@/features/host/errorMessages'
 import { useHostReservation } from '@/features/host/hooks/useHostQueries'
-import { RESERVATION_STATUS_TAG } from '@/features/host/utils/stay'
+import {
+  REFUND_STATUS_TAG,
+  RESERVATION_STATUS_TAG,
+} from '@/features/host/utils/stay'
 
 const won = (value: number) => `${Math.round(value).toLocaleString('ko-KR')}원`
 
@@ -109,7 +112,25 @@ export function ReservationDetailDrawer({
                       label: '위약금',
                       children: won(detail.refund.penaltyAmount),
                     },
-                    { label: '상태', children: detail.refund.status },
+                    {
+                      label: '상태',
+                      children: (
+                        <Tag
+                          color={REFUND_STATUS_TAG[detail.refund.status].color}
+                          variant="filled"
+                        >
+                          {REFUND_STATUS_TAG[detail.refund.status].label}
+                        </Tag>
+                      ),
+                    },
+                    ...(detail.refund.refundedAt
+                      ? [
+                          {
+                            label: '환불일시',
+                            children: formatDateTime(detail.refund.refundedAt),
+                          },
+                        ]
+                      : []),
                   ]}
                 />
               </>

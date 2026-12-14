@@ -1,4 +1,5 @@
 import type {
+  HostRefundStatus,
   HostReservationStatus,
   ListingStatus,
   RoomStatus,
@@ -66,6 +67,15 @@ export const RESERVATION_STATUS_TAG: Record<
   CONFIRMED: { color: 'success', label: '확정' },
   CANCELLED: { color: 'error', label: '취소' },
   COMPLETED: { color: 'default', label: '이용 완료' },
+}
+
+export const REFUND_STATUS_TAG: Record<
+  HostRefundStatus,
+  { color: TagColor; label: string }
+> = {
+  REQUESTED: { color: 'processing', label: '처리 중' },
+  COMPLETED: { color: 'success', label: '환불 완료' },
+  FAILED: { color: 'error', label: '환불 실패' },
 }
 
 /** 서버 시각 "15:00:00" ↔ 입력창 "15:00" */

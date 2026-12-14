@@ -88,21 +88,26 @@
   display: flex;
   flex-direction: column;
   align-items: stretch;
-  gap: 6px;
+  gap: 8px;
 }
+/* 로그인 폼(login.css .login-form)과 같은 라벨·입력 모양 */
 .checkout .field > label {
-  font-size: 13px;
-  color: var(--muted);
+  font-size: 14px;
+  color: var(--text);
 }
 .checkout .field > small {
   font-size: 13px;
+  color: var(--muted);
 }
 .checkout .field input:not([type='checkbox']):not([type='radio']) {
   box-sizing: border-box;
   width: 100%;
-  padding: 15px 16px;
+  min-width: 0;
+  padding: 14px 16px;
+  border: 1px solid var(--border);
   border-radius: 6px;
-  font-size: 15px;
+  font: inherit;
+  color: var(--text);
 }
 .checkout .actions {
   gap: 20px;
@@ -733,4 +738,78 @@ main.medium {
   font-size: 13.5px;
   color: var(--muted, #7b828a);
   margin-left: 6px;
+}
+
+/* 예약자 정보 입력 오류 */
+.checkout .field > .field-error {
+  color: #c5221f;
+}
+
+/* ===== 확인 다이얼로그 (예약 취소 등) ===== */
+.dialog {
+  width: min(440px, calc(100vw - 32px));
+  max-height: calc(100vh - 48px);
+  padding: 0;
+  border: 0;
+  border-radius: 12px;
+  background: var(--paper);
+  color: var(--text);
+  box-shadow: 0 12px 32px rgba(48, 54, 61, 0.18);
+}
+.dialog::backdrop {
+  background: rgba(48, 54, 61, 0.45);
+}
+.dialog-body {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 28px 28px 24px;
+}
+.dialog-body h2 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+}
+.dialog-content {
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+.dialog-content .stack {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.dialog-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--border);
+}
+.dialog-footer .btn {
+  padding: 12px 22px;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  background: var(--paper);
+  color: var(--text);
+  font-size: 14px;
+  cursor: pointer;
+}
+.dialog-footer .btn-primary {
+  border-color: var(--text);
+  background: var(--text);
+  color: var(--paper);
+}
+.dialog-footer .btn-danger {
+  border-color: #c5221f;
+  background: #c5221f;
+  color: var(--paper);
+}
+.dialog-footer .btn-danger:hover {
+  background: #a51b17;
+}
+.dialog-footer .btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
 }

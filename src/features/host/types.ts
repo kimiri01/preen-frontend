@@ -191,6 +191,8 @@ export interface HostReservationSummary {
   createdAt: string
 }
 
+export type HostRefundStatus = 'REQUESTED' | 'COMPLETED' | 'FAILED'
+
 export interface HostReservationDetail extends HostReservationSummary {
   guestPhone: string
   cancelledAt: string | null
@@ -199,11 +201,13 @@ export interface HostReservationDetail extends HostReservationSummary {
     name: string
     amount: number
   }[]
-  /** 결제 연동 전이라 지금은 항상 null */
+  /** 결제된 예약을 게스트가 취소했을 때의 환불 내역. 환불 기록이 없으면 null */
   refund: {
     refundAmount: number
     penaltyAmount: number
-    status: string
+    /** FAILED는 수동 처리 대상 */
+    status: HostRefundStatus
+    /** 환불 완료 시각(+09:00) */
     refundedAt: string | null
   } | null
 }
