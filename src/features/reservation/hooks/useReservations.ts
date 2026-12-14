@@ -27,14 +27,6 @@ export function useMyReservations(page: number, status?: ReservationStatus) {
   })
 }
 
-export function useHostReservations(page: number) {
-  return useQuery({
-    queryKey: reservationKeys.host(page),
-    queryFn: () => reservationApi.forHost(page),
-    placeholderData: keepPreviousData,
-  })
-}
-
 export function useReservation(id: number | undefined) {
   const { member } = useLoginSession()
   const userId = member?.userId

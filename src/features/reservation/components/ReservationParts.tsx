@@ -9,7 +9,6 @@ import { isHoldExpired } from '@/features/reservation/hooks/useReservations'
 import '@/features/reservation/reservation.css'
 import { getImageSrc, handleImageError } from '@/features/accommodation/public'
 import type {
-  PriceItem,
   Reservation,
   ReservationSummaryResponse,
 } from '@/features/reservation/types'
@@ -41,32 +40,6 @@ export function stayText(
 ) {
   const nights = nightsBetween(reservation.checkIn, reservation.checkOut)
   return `${formatShortDate(reservation.checkIn)} — ${formatShortDate(reservation.checkOut)} · ${nights}박 · ${reservation.guestCount}명`
-}
-
-/** 요금 항목과 합계. 서버 값만 표시한다. */
-export function PriceBreakdown({
-  items,
-  total,
-  totalLabel = '합계',
-}: {
-  items: PriceItem[]
-  total: number
-  totalLabel?: string
-}) {
-  return (
-    <div className="stack">
-      {items.map((item, index) => (
-        <div key={`${item.itemType}-${index}`} className="price-row">
-          <span>{item.name}</span>
-          <span>{formatPrice(item.amount)}</span>
-        </div>
-      ))}
-      <div className="price-row price-total">
-        <span>{totalLabel}</span>
-        <span>{formatPrice(total)}</span>
-      </div>
-    </div>
-  )
 }
 
 export function HoldCountdown({ remaining }: { remaining: number }) {
