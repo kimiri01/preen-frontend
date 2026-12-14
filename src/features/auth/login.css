@@ -89,3 +89,76 @@
   color: #a22b34;
   font-size: 14px;
 }
+
+/* ===== 로그인 방법 탭 · 앱 승인 로그인 ===== */
+.login-tabs {
+  width: min(100%, 500px);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border-bottom: 1px solid var(--border);
+}
+
+.login-tabs button {
+  padding: 0 0 12px;
+  font-size: 15px;
+  color: var(--muted);
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+}
+
+.login-tabs button[aria-selected='true'] {
+  color: var(--text);
+  border-bottom-color: var(--text);
+}
+
+.login-notice {
+  width: min(100%, 500px);
+  padding: 14px 16px;
+  border-radius: 8px;
+  background: var(--surface);
+  font-size: 14px;
+  text-align: center;
+}
+
+.pwless-card {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  padding: 28px 20px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+.pwless-card-title {
+  font-size: 17px;
+}
+
+.pwless-code {
+  font-size: 40px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  font-variant-numeric: tabular-nums;
+}
+
+.pwless-timer {
+  color: var(--muted);
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+
+.pwless-secondary {
+  padding: 14px 16px;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  font-size: 15px;
+}
+
+.login-link-button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
