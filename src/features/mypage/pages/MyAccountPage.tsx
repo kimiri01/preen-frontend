@@ -3,6 +3,8 @@ import { useSearchParams } from 'react-router-dom'
 import { AsyncView } from '@/common/components/StatusViews'
 import { fieldErrorsOf, getErrorMessage } from '@/common/http'
 import { MyPageMenu } from '@/features/mypage/components/MyPageMenu'
+import { PasswordlessSettings } from '@/features/mypage/components/PasswordlessSettings'
+import { PasswordlessInUseNotice } from '@/features/auth/public'
 import {
   useChangeMyPassword,
   useMyProfile,
@@ -11,15 +13,18 @@ import {
 import type { MyProfile } from '@/features/mypage/types'
 import '@/features/mypage/mypage.css'
 
-type AccountTab = 'profile' | 'password'
+type AccountTab = 'profile' | 'password' | 'passwordless'
+
+function toAccountTab(value: string | null): AccountTab {
+  return value === 'password' || value === 'passwordless' ? value : 'profile'
+}
 
 /** 계정 관리 (Should 02). 탭은 주소(?tab=password)로 기억해서 새로고침해도 유지된다. */
 export function MyAccountPage() {
   const [params, setParams] = useSearchParams()
-  const tab: AccountTab =
-    params.get('tab') === 'password' ? 'password' : 'profile'
+  const tab = toAccountTab(params.get('tab'))
   const changeTab = (next: AccountTab) =>
-    setParams(next === 'password' ? { tab: 'password' } : {})
+    setParams(next === 'profile' ? {} : { tab: next })
 
   return (
     <main className="mypage">
@@ -49,13 +54,25 @@ export function MyAccountPage() {
             >
               비밀번호 변경
             </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={tab === 'passwordless'}
+              onClick={() => changeTab('passwordless')}
+            >
+              Passwordless 로그인
+            </button>
           </div>
 
-          {tab === 'profile' ? (
+          {tab === 'profile' && (
             <ProfileTab onPasswordClick={() => changeTab('password')} />
-          ) : (
-            <PasswordTab />
           )}
+          {tab === 'password' && (
+            <PasswordlessInUseNotice action="비밀번호 변경은 해지한 뒤에 할 수 있어요.">
+              <PasswordTab />
+            </PasswordlessInUseNotice>
+          )}
+          {tab === 'passwordless' && <PasswordlessSettings />}
         </section>
       </div>
     </main>
