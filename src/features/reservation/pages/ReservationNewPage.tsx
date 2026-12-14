@@ -1,7 +1,6 @@
 import { useState, type FormEvent } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 
-import { FormField } from '@/features/reservation/components/FormField'
 import { NotFoundView } from '@/common/components/Screens'
 import { ErrorState, LoadingBlock } from '@/common/components/StatusViews'
 import { addDays, isIsoDate, todayKst } from '@/common/utils/date'
@@ -223,34 +222,48 @@ export function ReservationNewPage() {
     >
       <form className="checkout-form" onSubmit={handleSubmit} noValidate>
         <h3>예약자 정보</h3>
-        <FormField
-          label="예약자 이름"
-          htmlFor="guestName"
-          error={errors.guestName}
-          hint="비워 두면 회원 정보의 이름을 사용합니다."
-        >
+        <div className="field">
+          <label htmlFor="guestName">예약자 이름</label>
           <input
             id="guestName"
             value={guestName}
             maxLength={50}
             autoComplete="name"
+            aria-invalid={errors.guestName ? true : undefined}
+            aria-describedby="guestName-message"
             onChange={(event) => setGuestName(event.target.value)}
           />
-        </FormField>
-        <FormField
-          label="휴대전화"
-          htmlFor="guestPhone"
-          error={errors.guestPhone}
-          hint="비워 두면 회원 정보의 전화번호를 사용합니다."
-        >
+          {errors.guestName ? (
+            <small className="field-error" id="guestName-message" role="alert">
+              {errors.guestName}
+            </small>
+          ) : (
+            <small id="guestName-message">
+              비워 두면 회원 정보의 이름을 사용합니다.
+            </small>
+          )}
+        </div>
+        <div className="field">
+          <label htmlFor="guestPhone">휴대전화</label>
           <input
             id="guestPhone"
             type="tel"
             value={guestPhone}
             autoComplete="tel"
+            aria-invalid={errors.guestPhone ? true : undefined}
+            aria-describedby="guestPhone-message"
             onChange={(event) => setGuestPhone(event.target.value)}
           />
-        </FormField>
+          {errors.guestPhone ? (
+            <small className="field-error" id="guestPhone-message" role="alert">
+              {errors.guestPhone}
+            </small>
+          ) : (
+            <small id="guestPhone-message">
+              비워 두면 회원 정보의 전화번호를 사용합니다.
+            </small>
+          )}
+        </div>
 
         <hr />
         <h3 className="checkout-subtitle">예약 전 확인</h3>
