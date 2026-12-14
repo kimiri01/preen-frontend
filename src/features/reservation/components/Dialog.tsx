@@ -1,4 +1,5 @@
 import { useEffect, useRef, type ReactNode } from 'react'
+import '@/features/reservation/reservation.css'
 
 interface DialogProps {
   open: boolean

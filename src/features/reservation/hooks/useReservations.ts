@@ -71,12 +71,18 @@ export function useCreateReservation(accommodationId: number | undefined) {
   })
 }
 
-/** 예약 취소. 성공하면 목록·상세와 예약 가능 여부를 무효화한다. */
+/** 예약 취소. 성공하면 목록·상세와 예약 가능 여부를 무효화한다. reason은 선택(최대 200자). */
 export function useCancelReservation() {
   const invalidate = useInvalidateReservations()
   return useMutation({
-    mutationFn: ({ id }: { id: number; accommodationId: number }) =>
-      reservationApi.cancel(id),
+    mutationFn: ({
+      id,
+      reason,
+    }: {
+      id: number
+      accommodationId: number
+      reason?: string
+    }) => reservationApi.cancel(id, reason),
     retry: false,
     onSuccess: (_result, { accommodationId }) => invalidate(accommodationId),
   })

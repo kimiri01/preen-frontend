@@ -35,7 +35,20 @@ export interface ReservationSummaryResponse {
   holdExpiresAt?: string
 }
 
-/** 값이 null인 필드는 응답에서 빠진다. */
+/** 환불 진행 상태. FAILED는 수동 처리 대상 */
+export type RefundStatus = 'REQUESTED' | 'COMPLETED' | 'FAILED'
+
+/** 환불 내역 (백엔드 ReservationDtos.RefundInfo) */
+export interface RefundInfo {
+  refundAmount: number
+  /** 위약금 = 결제 금액 - 환불액 */
+  penaltyAmount: number
+  status: RefundStatus
+  /** 환불 완료 시각(+09:00). 완료 전이면 없다 */
+  refundedAt?: string | null
+}
+
+/** 서버는 값이 없는 필드도 null로 보낸다. */
 export interface Reservation {
   id: number
   reservationNo: string
@@ -57,6 +70,8 @@ export interface Reservation {
   approvedAt?: string | null
   priceItems: PriceItem[]
   refundPolicy?: RefundPolicySnapshot
+  /** 환불 내역. 결제 전 취소처럼 환불 기록이 없으면 null */
+  refund?: RefundInfo | null
 }
 
 export interface CreateReservationRequest {
@@ -67,13 +82,4 @@ export interface CreateReservationRequest {
   /** 비우면 회원 정보를 쓴다 */
   guestName?: string
   guestPhone?: string
-}
-
-/** 환불 금액은 취소 응답에만 있다. */
-export interface CancelResult {
-  reservation: Reservation
-  /** 결제 전 취소면 없다 */
-  refundRate?: number
-  refundAmount: number
-  penaltyAmount: number
 }
