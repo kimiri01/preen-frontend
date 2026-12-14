@@ -36,6 +36,7 @@ import type {
   RoomStatus,
   SetInventoriesRequest,
 } from '@/features/host/types'
+import { useLoginSession } from '@/features/auth/public'
 
 /* 조회 */
 
@@ -60,10 +61,12 @@ export function useHostAccommodations() {
  * 신청한 적이 없으면 BUSINESS_NOT_FOUND 오류라 다시 시도하지 않는다.
  */
 export function useMyBusiness(enabled: boolean) {
+  const { member } = useLoginSession()
+  const userId = member?.userId ?? null
   return useQuery({
-    queryKey: hostKeys.myBusiness(),
+    queryKey: hostKeys.myBusiness(userId ?? 0),
     queryFn: ({ signal }) => fetchMyBusiness(signal),
-    enabled,
+    enabled: enabled && userId !== null,
     retry: false,
   })
 }
@@ -189,10 +192,12 @@ export function useUpdateInventories() {
  */
 export function useRegisterBusiness() {
   const queryClient = useQueryClient()
+  const { member } = useLoginSession()
+  const userId = member?.userId ?? 0
   return useMutation({
     mutationFn: (body: RegisterBusinessRequest) => createHostBusiness(body),
     onSuccess: (business) =>
-      queryClient.setQueryData(hostKeys.myBusiness(), business),
+      queryClient.setQueryData(hostKeys.myBusiness(userId), business),
   })
 }
 
