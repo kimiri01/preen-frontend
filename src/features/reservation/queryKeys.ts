@@ -14,7 +14,6 @@ export const reservationKeys = {
   mine: (page: number, status?: ReservationStatus) =>
     [...reservationKeys.all, 'mine', status ?? 'ALL', page] as const,
   /** 호스트 본인 숙소의 예약 목록 (GET /api/host/reservations) */
-  host: (page: number) => [...reservationKeys.all, 'host', page] as const,
   /** 예약 상세 (GET /api/reservations/{id}) */
   detail: (id: number, userId: number | undefined) =>
     [...reservationKeys.all, 'detail', id, userId ?? null] as const,

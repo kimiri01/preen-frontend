@@ -13,18 +13,18 @@ const won = (value: number) => `${Math.round(value).toLocaleString('ko-KR')}원`
 
 /** 예약 목록에서 고른 예약의 상세 (게스트 연락처·요금 내역) */
 export function ReservationDetailDrawer({
-  reservationNo,
+  reservationId,
   onClose,
 }: {
-  reservationNo: string | null
+  reservationId: number | null
   onClose: () => void
 }) {
-  const query = useHostReservation(reservationNo)
+  const query = useHostReservation(reservationId)
   const detail = query.data
 
   return (
     <Drawer
-      open={reservationNo !== null}
+      open={reservationId !== null}
       onClose={onClose}
       title="예약 상세"
       size={480}

@@ -21,7 +21,7 @@ export function ReservationReviewSection({
   reservation: { id: number; reservationNo: string; status: string }
 }) {
   const isReviewable = isReviewableReservation(reservation)
-  const query = useMyReview(reservation.reservationNo, isReviewable)
+  const query = useMyReview(reservation.id, isReviewable)
 
   if (!isReviewable) return null
 

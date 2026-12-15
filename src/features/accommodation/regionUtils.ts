@@ -24,14 +24,6 @@ export function regionOptions(regions: Region[] = []): RegionOption[] {
   return options
 }
 
-/** "제주", "강릉" 같은 짧은 이름으로 지역을 찾는다. 시·군·구를 먼저 본다. */
-export function findRegionByLabel(regions: Region[] = [], label: string) {
-  const sorted = [...regions].sort((a, b) => b.level - a.level)
-  return sorted.find(
-    (region) => region.name === label || region.name.startsWith(label),
-  )
-}
-
 /**
  * [kny] 화면에 보여 줄 지역 이름.
  * 카테고리 바 지역 버튼과 같은 이름(예: 강원도, 제주도)을 고정 코드로 찾아 쓰고,

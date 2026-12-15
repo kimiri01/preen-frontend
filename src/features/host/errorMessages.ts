@@ -19,6 +19,7 @@ export const hostErrorMessages: Record<string, string> = {
   INVALID_LISTING_STATUS_TRANSITION:
     '지금 상태에서는 할 수 없는 작업입니다. 화면을 새로고침해 주세요.',
   DUPLICATE_REFUND_RULE: '같은 일수의 환불 규칙이 중복되었습니다.',
+  INVALID_IMAGE: '사진은 업로드한 이미지만 등록할 수 있습니다.',
 
   // 객실
   ROOM_NOT_FOUND: '객실을 찾을 수 없습니다.',

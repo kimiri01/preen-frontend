@@ -1,6 +1,6 @@
 import type { PageResponse } from '@/common/types/api'
 
-/** 음악 리뷰 작성 요청 (POST /api/reservations/{reservationNo}/review) */
+/** 음악 리뷰 작성 요청 (POST /api/reservations/{reservationId}/review) */
 export interface ReviewCreateRequest {
   /** 1~5 */
   rating: number

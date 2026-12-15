@@ -71,7 +71,7 @@ function ReviewWrite({ reservation }: { reservation: ReservationResponse }) {
   const createReview = useCreateReview()
   const isReviewable = isReviewableReservation(reservation)
   // 이미 리뷰를 남긴 예약이면 폼 대신 남긴 리뷰를 보여 준다
-  const myReview = useMyReview(reservation.reservationNo, isReviewable)
+  const myReview = useMyReview(reservation.id, isReviewable)
   const detailPath = `/me/reservations/${reservation.id}`
 
   const header = (
@@ -162,7 +162,7 @@ function ReviewWrite({ reservation }: { reservation: ReservationResponse }) {
     setFormError('')
     createReview.mutate(
       {
-        reservationNo: reservation.reservationNo,
+        reservationId: reservation.id,
         accommodationId: reservation.accommodationId,
         body: { rating, spotifyTrackId: track.trackId },
       },

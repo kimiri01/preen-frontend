@@ -1,9 +1,6 @@
 import { Pagination } from '@/common/components/Pagination'
 import { AsyncView, EmptyState } from '@/common/components/StatusViews'
-import { SERVER_SUPPORTS_KEYWORD_AND_DATES } from '@/features/accommodation/api/accommodationApi'
 import { AccommodationRow } from '@/features/accommodation/components/AccommodationRow'
-// [kny] 숙박 유형 타일은 메인 카테고리 바와 겹쳐서 숨김 (파일은 그대로 보관)
-// import { CategoryTiles } from '@/features/accommodation/components/CategoryTiles'
 import { SearchBar } from '@/features/accommodation/components/SearchBar'
 import { useFavoriteBinding } from '@/features/accommodation/favoriteBinding'
 import { useAccommodationSearch } from '@/features/accommodation/hooks/useAccommodationSearch'
@@ -76,13 +73,7 @@ export function AccommodationListPage() {
     (item) => item.id === conditions.categoryId,
   )
   const region = regions.data?.find((item) => item.id === conditions.regionId)
-  const province = region?.parentId
-    ? regions.data?.find((item) => item.id === region.parentId)
-    : region
-  const provinces = regions.data?.filter((item) => !item.parentId) ?? []
-  const districts =
-    regions.data?.filter((item) => province && item.parentId === province.id) ??
-    []
+  const regionList = regions.data ?? []
 
   const heading =
     conditions.view === 'weekend'
@@ -106,9 +97,6 @@ export function AccommodationListPage() {
           ? regionLabel(region)
           : '전체 지역'
 
-  const unsupported =
-    !SERVER_SUPPORTS_KEYWORD_AND_DATES &&
-    (conditions.keyword || conditions.checkIn || conditions.checkOut)
   const hasFilter = Boolean(
     conditions.categoryId || conditions.regionId || conditions.guestCount,
   )
@@ -121,48 +109,22 @@ export function AccommodationListPage() {
         <p>{heading.description}</p>
       </div>
 
-      {/* [kny] 숨김: 메인 카테고리 바와 같은 역할이라 화면에서 뺌. 다시 쓰려면 주석 해제 */}
-      {/* <CategoryTiles conditions={conditions} /> */}
-
       {conditions.view === 'region' && (
         <section className="region-picker" aria-label="지역 선택">
           <h3>어디로 떠나고 싶으세요?</h3>
           <div className="chips">
-            {provinces.map((item) => (
+            {regionList.map((item) => (
               <button
                 key={item.id}
                 type="button"
                 className="chip-item"
-                aria-pressed={province?.id === item.id}
+                aria-pressed={region?.id === item.id}
                 onClick={() => update({ regionId: item.id })}
               >
                 {regionLabel(item)}
               </button>
             ))}
           </div>
-          {province && districts.length > 0 && (
-            <div className="chips">
-              <button
-                type="button"
-                className="chip-item"
-                aria-pressed={region?.id === province.id}
-                onClick={() => update({ regionId: province.id })}
-              >
-                {regionLabel(province)} 전체
-              </button>
-              {districts.map((item) => (
-                <button
-                  key={item.id}
-                  type="button"
-                  className="chip-item"
-                  aria-pressed={region?.id === item.id}
-                  onClick={() => update({ regionId: item.id })}
-                >
-                  {item.name}
-                </button>
-              ))}
-            </div>
-          )}
         </section>
       )}
 
@@ -170,12 +132,6 @@ export function AccommodationListPage() {
         key={toSearchParams({ ...conditions, page: 1 }).toString()}
         conditions={conditions}
       />
-      {unsupported && (
-        <p className="form-notice" role="status">
-          숙소명·날짜 조건은 아직 목록 검색에 적용되지 않습니다. 날짜별 예약
-          가능 여부는 숙소 상세에서 확인할 수 있어요.
-        </p>
-      )}
 
       <div className="list-layout">
         <aside className="list-filters" aria-label="검색 필터">
@@ -213,12 +169,12 @@ export function AccommodationListPage() {
               />
               전체 지역
             </label>
-            {provinces.map((item) => (
+            {regionList.map((item) => (
               <label key={item.id} className="check">
                 <input
                   type="radio"
                   name="region"
-                  checked={province?.id === item.id}
+                  checked={region?.id === item.id}
                   onChange={() => update({ regionId: item.id })}
                 />
                 {regionLabel(item)}

@@ -46,7 +46,3 @@ export const reservationErrorMessages: Record<string, string> = {
   [RESERVATION_ERROR.PAYMENT_TOSS_CANCEL_FAILED]:
     '결제 취소에 실패해 예약을 취소하지 못했습니다. 잠시 후 다시 시도해 주세요.',
 }
-
-export const RESERVATION_ADULT_ONLY = 'ADULT_ONLY'
-export const INVENTORY_SOLD_OUT = 'SOLD_OUT'
-export const RESERVATION_ROOM_NOT_AVAILABLE = 'ROOM_NOT_AVAILABLE'

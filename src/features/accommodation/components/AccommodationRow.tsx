@@ -1,8 +1,9 @@
 import { Link } from 'react-router-dom'
 import { formatPrice } from '@/common/utils/format'
-import { FALLBACK_IMAGE } from '@/features/accommodation/components/AccommodationSearchCard'
 import { useRegionLabel } from '@/features/accommodation/hooks/useRegionLabel'
 import type { AccommodationSummaryResponse } from '@/features/accommodation/types'
+
+const FALLBACK_IMAGE = '/images/generated.png'
 
 interface AccommodationRowProps {
   accommodation: AccommodationSummaryResponse
