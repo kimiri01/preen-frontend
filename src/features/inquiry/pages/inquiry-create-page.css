@@ -1,0 +1,130 @@
+.inquiry-create-page {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 48px 24px 80px;
+  color: #222;
+}
+
+.inquiry-heading {
+  margin-bottom: 32px;
+}
+
+.inquiry-create-page h1 {
+  margin: 0 0 12px;
+  font-size: 28px;
+  font-weight: 700;
+}
+
+.inquiry-heading p {
+  color: #666;
+  font-size: 15px;
+}
+
+.inquiry-form fieldset {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.inquiry-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 24px;
+}
+
+.inquiry-field label {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.inquiry-field input,
+.inquiry-field textarea {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 14px;
+  border: 1px solid #d5d5d5;
+  border-radius: 8px;
+  background: #fff;
+  color: #222;
+  font: inherit;
+}
+
+.inquiry-field input:focus,
+.inquiry-field textarea:focus {
+  outline: 2px solid #555;
+  outline-offset: 1px;
+}
+
+.inquiry-field textarea {
+  min-height: 180px;
+  resize: vertical;
+}
+
+.inquiry-count {
+  align-self: flex-end;
+  color: #777;
+  font-size: 12px;
+}
+
+.inquiry-field small,
+.inquiry-error {
+  color: #c62828;
+  font-size: 13px;
+}
+
+.inquiry-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 32px;
+}
+
+.inquiry-actions a,
+.inquiry-actions button,
+.inquiry-success a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  padding: 12px 24px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  color: #222;
+}
+
+.inquiry-actions button,
+.inquiry-success a {
+  border-color: #222;
+  background: #222;
+  color: #fff;
+  cursor: pointer;
+}
+
+.inquiry-actions button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.inquiry-success {
+  padding: 48px 0;
+  text-align: center;
+}
+
+.inquiry-success a {
+  margin-top: 24px;
+}
+
+@media (max-width: 600px) {
+  .inquiry-create-page {
+    padding: 32px 16px 48px;
+  }
+
+  .inquiry-actions > * {
+    flex: 1;
+  }
+}
