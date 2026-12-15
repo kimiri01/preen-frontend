@@ -4,6 +4,7 @@ import { getErrorMessage, isErrorCode } from '@/common/http'
 import { loginApi } from '@/features/auth/api/login'
 import { AUTH_ERROR, authErrorMessages } from '@/features/auth/errorMessages'
 import type { CurrentMember, LoginRequest } from '@/features/auth/types'
+import { queryClient } from '@/common/query/queryClient'
 
 type Session = {
   restoring: boolean
@@ -15,7 +16,11 @@ let refreshRequest: Promise<string> | undefined
 let restoration: Promise<void> | undefined
 const listeners = new Set<() => void>()
 
+// 로그인했던 회원이 로그아웃·세션 만료·탈퇴로 사라지거나 다른 회원으로 바뀌면 이전 회원의 서버 데이터 캐시를 모두 지운다
 function updateSession(next: Session) {
+  const memberChanged =
+    session.member !== null && session.member.userId !== next.member?.userId
+  if (memberChanged) queryClient.clear()
   session = next
   listeners.forEach((listener) => listener())
 }

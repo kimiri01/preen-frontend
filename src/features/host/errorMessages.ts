@@ -2,7 +2,8 @@
 export const hostErrorMessages: Record<string, string> = {
   // 사업자
   INVALID_REGISTRATION_NO: '사업자등록번호 형식이 올바르지 않습니다.',
-  BUSINESS_ALREADY_REGISTERED: '이미 사업자를 등록한 회원입니다.',
+  BUSINESS_ALREADY_REGISTERED:
+    '이미 사업자 신청을 한 회원입니다. 화면을 새로고침해 심사 상태를 확인해 주세요.',
   DUPLICATE_REGISTRATION_NO: '이미 등록된 사업자등록번호입니다.',
   BUSINESS_NOT_FOUND:
     '등록된 사업자 정보가 없습니다. 사업자 등록 후 이용해 주세요.',

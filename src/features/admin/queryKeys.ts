@@ -1,4 +1,7 @@
-import type { ListingStatus } from '@/features/admin/types'
+import type {
+  BusinessApprovalStatus,
+  ListingStatus,
+} from '@/features/admin/types'
 
 /** 관리자 기능의 TanStack Query 키 */
 export const adminKeys = {
@@ -16,4 +19,10 @@ export const adminKeys = {
   /** 숙소 상태 변경 이력 (GET /api/admin/accommodations/{id}/status-history) */
   accommodationStatusHistory: (id: number) =>
     [...adminKeys.all, 'accommodation-status-history', id] as const,
+  /** 사업자 신청 목록 (GET /api/admin/host-businesses) */
+  businesses: (params: {
+    status: BusinessApprovalStatus
+    page: number
+    size: number
+  }) => [...adminKeys.all, 'businesses', params] as const,
 }

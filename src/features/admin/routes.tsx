@@ -4,6 +4,7 @@ import { RouteError } from '@/common/components/Screens'
 import { RequireLogin } from '@/features/auth/public'
 import { AdminLayout } from '@/features/admin/components/AdminLayout'
 import { AdminAccommodationsPage } from '@/features/admin/pages/AdminAccommodationsPage'
+import { AdminHostBusinessesPage } from '@/features/admin/pages/AdminHostBusinessesPage'
 import { AdminReviewsPage } from '@/features/admin/pages/AdminReviewsPage'
 
 /**
@@ -23,6 +24,7 @@ export const adminRoute: RouteObject = {
           children: [
             { index: true, element: <Navigate to="accommodations" replace /> },
             { path: 'accommodations', Component: AdminAccommodationsPage },
+            { path: 'host-businesses', Component: AdminHostBusinessesPage },
             { path: 'reviews', Component: AdminReviewsPage },
           ],
         },

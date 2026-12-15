@@ -4,6 +4,7 @@ import type {
   AccommodationCreateRequest,
   AccommodationUpdateRequest,
   Amenity,
+  BusinessResponse,
   HostAccommodationDetail,
   HostAccommodationSummary,
   HostReservationDetail,
@@ -15,7 +16,6 @@ import type {
   RefundPolicyRequest,
   RefundPolicyResponse,
   RegisterBusinessRequest,
-  RegisterBusinessResponse,
   RoomRequest,
   RoomResponse,
   RoomStatusUpdateRequest,
@@ -152,7 +152,15 @@ export function fetchHostReservation(reservationNo: string) {
 /* 사업자 등록 (로그인 회원이면 누구나) */
 
 export function createHostBusiness(body: RegisterBusinessRequest) {
-  return http.post<RegisterBusinessResponse>('/api/host-businesses', body, AUTH)
+  return http.post<BusinessResponse>('/api/host-businesses', body, AUTH)
+}
+
+/** 내 사업자 신청 상태. 신청한 적이 없으면 BUSINESS_NOT_FOUND 오류 */
+export function fetchMyBusiness(signal?: AbortSignal) {
+  return http.get<BusinessResponse>('/api/host-businesses/me', {
+    ...AUTH,
+    signal,
+  })
 }
 
 /* 이미지 업로드 (숙소·객실 사진) */
