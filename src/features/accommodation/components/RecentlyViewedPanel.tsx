@@ -31,6 +31,9 @@ export function RecentlyViewedPanel() {
               <img
                 src={getImageSrc(accommodation.image)}
                 alt=""
+                loading="lazy"
+                width={64}
+                height={64}
                 onError={handleImageError}
               />
               <div>
