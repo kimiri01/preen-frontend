@@ -1,7 +1,8 @@
-import { useEffect } from 'react'
-import { createBrowserRouter, RouterProvider } from 'react-router-dom'
+import { Suspense, useEffect } from 'react'
+import { createBrowserRouter, Outlet, RouterProvider } from 'react-router-dom'
 import { Layout } from '@/common/components/Layout'
 import { NotFoundView, RouteError } from '@/common/components/Screens'
+import { LoadingBlock } from '@/common/components/StatusViews'
 import {
   CategoryMenuPanel,
   RecentlyViewedPanel,
@@ -13,6 +14,8 @@ import { paymentRoutes } from '@/features/payment/public'
 import { adminRoute } from '@/features/admin/public'
 import { reviewRoutes } from '@/features/review/public'
 import { hostRoute } from '@/features/host/public'
+import { reservationRoutes } from '@/features/reservation/public'
+import { myPageRoutes } from '@/features/mypage/public'
 
 import {
   authRoutes,
@@ -40,8 +43,14 @@ function AppLayout() {
   )
 }
 
-import { reservationRoutes } from './features/reservation/routes'
-import { myPageRoutes } from '@/features/mypage/public'
+/** 페이지 코드를 불러오는 동안 공통 레이아웃을 유지하고 본문에 로딩 화면을 표시한다. */
+function PageLoadingBoundary() {
+  return (
+    <Suspense fallback={<LoadingBlock fullPage />}>
+      <Outlet />
+    </Suspense>
+  )
+}
 
 const router = createBrowserRouter([
   {
@@ -52,6 +61,7 @@ const router = createBrowserRouter([
     ErrorBoundary: RouteError,
     children: [
       {
+        Component: PageLoadingBoundary,
         // 페이지 렌더링 에러: 헤더는 남기고 본문만 RouteError로 바꾼다
         ErrorBoundary: RouteError,
         children: [
@@ -79,5 +89,9 @@ export function App() {
     void restoreLogin()
   }, [])
 
-  return <RouterProvider router={router} />
+  return (
+    <Suspense fallback={<LoadingBlock fullPage />}>
+      <RouterProvider router={router} />
+    </Suspense>
+  )
 }
