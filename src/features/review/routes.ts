@@ -1,6 +1,12 @@
+import { lazy } from 'react'
 import type { RouteObject } from 'react-router-dom'
 import { RequireLogin } from '@/features/auth/public'
-import { ReviewWritePage } from '@/features/review/pages/ReviewWritePage'
+
+const ReviewWritePage = lazy(() =>
+  import('@/features/review/pages/ReviewWritePage').then((module) => ({
+    default: module.ReviewWritePage,
+  })),
+)
 
 export const reviewRoutes: RouteObject[] = [
   {

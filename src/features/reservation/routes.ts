@@ -1,8 +1,21 @@
+import { lazy } from 'react'
 import type { RouteObject } from 'react-router-dom'
 //import { RequireAuth, guarded } from '@/common/auth/guards'
-import { ReservationNewPage } from '@/features/reservation/pages/ReservationNewPage'
-import { ReservationSuccessPage } from '@/features/reservation/pages/ReservationSuccessPage'
 import { RequireLogin } from '@/features/auth/public'
+
+const ReservationNewPage = lazy(() =>
+  import('@/features/reservation/pages/ReservationNewPage').then((module) => ({
+    default: module.ReservationNewPage,
+  })),
+)
+
+const ReservationSuccessPage = lazy(() =>
+  import('@/features/reservation/pages/ReservationSuccessPage').then(
+    (module) => ({
+      default: module.ReservationSuccessPage,
+    }),
+  ),
+)
 
 export const reservationRoutes: RouteObject[] = [
   {

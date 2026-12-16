@@ -1,6 +1,21 @@
+import { lazy } from 'react'
 import type { RouteObject } from 'react-router-dom'
-import { AccommodationDetailPage } from '@/features/accommodation/pages/AccommodationDetailPage'
-import { AccommodationListPage } from '@/features/accommodation/pages/AccommodationListPage'
+
+const AccommodationDetailPage = lazy(() =>
+  import('@/features/accommodation/pages/AccommodationDetailPage').then(
+    (module) => ({
+      default: module.AccommodationDetailPage,
+    }),
+  ),
+)
+
+const AccommodationListPage = lazy(() =>
+  import('@/features/accommodation/pages/AccommodationListPage').then(
+    (module) => ({
+      default: module.AccommodationListPage,
+    }),
+  ),
+)
 
 /** 숙소 검색 목록. 조건은 URL 쿼리 스트링(?categoryId=&regionId=&keyword=…)으로 받는다. */
 export const accommodationRoutes: RouteObject[] = [
