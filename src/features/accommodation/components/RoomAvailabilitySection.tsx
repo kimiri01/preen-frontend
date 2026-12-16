@@ -92,6 +92,9 @@ export function RoomAvailabilitySection({
                     className="stay-room-photo"
                     src={getImageSrc(room.imageUrl ?? undefined)}
                     alt={`${room.roomName} 사진`}
+                    loading="lazy"
+                    width={128}
+                    height={84}
                     onError={handleImageError}
                   />
 
