@@ -29,7 +29,7 @@ export function WithdrawalPage() {
     try {
       await withdrawal.mutateAsync(password)
 
-      navigate('/', { replace: true })
+      void navigate('/', { replace: true })
 
       clearLoginSession('회원 탈퇴가 완료되었습니다.')
     } catch (cause) {

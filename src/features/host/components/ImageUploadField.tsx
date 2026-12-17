@@ -31,8 +31,7 @@ export function ImageUploadField({
     url,
   }))
 
-  const customRequest: UploadProps['customRequest'] = async ({ file }) => {
-    if (!(file instanceof File)) return
+  const uploadImage = async (file: File) => {
     setUploading((count) => count + 1)
     try {
       const { url } = await upload.mutateAsync(file)
@@ -42,6 +41,12 @@ export function ImageUploadField({
     } finally {
       setUploading((count) => count - 1)
     }
+  }
+
+  // antd는 반환값을 쓰지 않으므로 업로드 Promise는 기다리지 않고 넘긴다
+  const customRequest: UploadProps['customRequest'] = ({ file }) => {
+    if (!(file instanceof File)) return
+    void uploadImage(file)
   }
 
   return (

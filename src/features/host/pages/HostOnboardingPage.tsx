@@ -42,7 +42,7 @@ export function HostOnboardingPage() {
       },
       {
         onSuccess: () => {
-          navigate('/host/dashboard', { replace: true })
+          void navigate('/host/dashboard', { replace: true })
         },
       },
     )

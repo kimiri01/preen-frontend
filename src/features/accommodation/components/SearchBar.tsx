@@ -64,7 +64,7 @@ export function SearchBar({ conditions, scope }: SearchBarProps) {
       (conditions?.view === 'weekend' &&
         checkIn === conditions.checkIn &&
         checkOut === conditions.checkOut)
-    navigate(
+    void navigate(
       accommodationListPath({
         view: keepView ? conditions?.view : undefined,
         categoryId: conditions?.categoryId ?? scope?.categoryId,

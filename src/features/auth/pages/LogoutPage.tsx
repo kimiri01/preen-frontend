@@ -19,7 +19,7 @@ export function LogoutPage() {
     setError('')
     try {
       await signOut()
-      navigate('/', { replace: true })
+      void navigate('/', { replace: true })
     } catch (cause) {
       setError(getErrorMessage(cause, authErrorMessages))
     } finally {

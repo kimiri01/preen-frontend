@@ -31,7 +31,7 @@ export function LoginPage() {
     setError('')
     try {
       await signIn({ email: email.trim(), password, rememberMe })
-      navigate(redirectTo, { replace: true })
+      void navigate(redirectTo, { replace: true })
     } catch (cause) {
       setError(getErrorMessage(cause, authErrorMessages))
     } finally {

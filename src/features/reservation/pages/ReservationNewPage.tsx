@@ -168,7 +168,7 @@ export function ReservationNewPage() {
       },
       {
         onSuccess: (reservation) => {
-          navigate(`/reservations/${reservation.id}/payment`, { replace: true })
+          void navigate(`/reservations/${reservation.id}/payment`, { replace: true })
         },
         onError: (error) => {
           // 전용 UI(D): 매진이면 입력값을 유지한 채 매진 안내로 바꾼다.

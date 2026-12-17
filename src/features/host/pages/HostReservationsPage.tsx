@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Alert, Input, Segmented, Table, Tag } from 'antd'
+import { Alert, Button, Input, Segmented, Table, Tag } from 'antd'
 import type { TableColumnsType } from 'antd'
 import { NotFoundView } from '@/common/components/Screens'
 import { getErrorMessage } from '@/common/http'
@@ -155,7 +155,7 @@ function ReservationsView({ stayId }: { stayId: number }) {
           type="error"
           showIcon
           title={getErrorMessage(query.error, hostErrorMessages)}
-          action={<a onClick={() => void query.refetch()}>다시 시도</a>}
+          action={<Button type="link" size="small" onClick={() => void query.refetch()}>다시 시도</Button>}
         />
       )}
 

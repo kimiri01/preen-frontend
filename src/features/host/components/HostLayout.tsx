@@ -103,7 +103,7 @@ export function HostLayout() {
 
   // 숙소를 바꿔도 보던 메뉴는 그대로 두고 숙소만 바꾼다
   const changeStay = (nextId: number) => {
-    navigate(`/host/stays/${nextId}/${section ?? 'rooms'}`)
+    void navigate(`/host/stays/${nextId}/${section ?? 'rooms'}`)
   }
 
   const accountItems: MenuProps['items'] = [
@@ -161,7 +161,7 @@ export function HostLayout() {
                 mode="inline"
                 items={accountItems}
                 selectedKeys={selectedKeys}
-                onClick={({ key }) => navigate(key)}
+                onClick={({ key }) => void navigate(key)}
               />
 
               <section className="host-v2-stay-group">
@@ -232,7 +232,7 @@ export function HostLayout() {
                   mode="inline"
                   items={stayItems}
                   selectedKeys={selectedKeys}
-                  onClick={({ key }) => navigate(key)}
+                  onClick={({ key }) => void navigate(key)}
                   className="host-v2-stay-menu"
                 />
               </section>

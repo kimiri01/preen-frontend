@@ -26,7 +26,7 @@ export function AccommodationSection({ filter }: AccommodationSectionProps) {
   // [kny] 카드를 누르면 "최근 본 숙소"에 기록하고 상세페이지로 이동합니다.
   const viewAccommodation = (id: number) => {
     addRecentlyViewed(id)
-    navigate(accommodationDetailPath(id))
+    void navigate(accommodationDetailPath(id))
   }
   const isAll = filter.type === 'all'
 

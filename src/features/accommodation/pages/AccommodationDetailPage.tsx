@@ -70,8 +70,8 @@ export function AccommodationDetailPage() {
   // 앱 안에서 들어왔으면 이전 화면으로, 주소로 바로 들어왔으면 메인으로 돌아갑니다.
   const goBack = () => {
     const historyIndex = (window.history.state as { idx?: number } | null)?.idx
-    if (historyIndex && historyIndex > 0) navigate(-1)
-    else navigate('/')
+    if (historyIndex && historyIndex > 0) void navigate(-1)
+    else void navigate('/')
   }
 
   const backButton = (
